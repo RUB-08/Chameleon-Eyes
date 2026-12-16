@@ -12,7 +12,7 @@ pantallas de tu máscara o fursuit. Gratis, sin cuenta y de código abierto.
 ## Empieza aquí
 
 1. Abre **[chameleoneyes.com](https://chameleoneyes.com)** y mira la demo.
-2. Entra en el **[editor](https://chameleoneyes.com/editor/)** y elige una plantilla (gato, perro, humano…).
+2. Entra en el **[editor](https://chameleoneyes.com/editor/)** y elige una plantilla (camaleón, gato, perro, humano…).
 3. Cámbialo a tu gusto: forma y colores, tus propias imágenes (también GIF animados), dibujo
    píxel a píxel, expresiones, cuánto y cada cuánto miran y parpadean, y el tamaño y la forma
    de tu pantalla (redonda o rectangular).
@@ -25,6 +25,7 @@ Todo se guarda en tu navegador o en tu móvil; no se sube nada a ningún servido
 - **Android:** [descarga la app](https://chameleoneyes.com/app/ojos.apk) (APK; Android te pide
   permitir instalar apps de fuera de la tienda). Funciona sin conexión.
 - **iPhone y cualquier otro:** usa la web desde el navegador.
+- **En español o en inglés:** sigue el idioma del navegador o del móvil; los botones ES | EN de arriba lo cambian.
 
 ### La máscara
 

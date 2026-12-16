@@ -12,7 +12,7 @@ fursuit's screens. Free, no account, and open source.
 ## Start here
 
 1. Open **[chameleoneyes.com](https://chameleoneyes.com)** and check out the demo.
-2. Go to the **[editor](https://chameleoneyes.com/editor/)** and pick a template (cat, dog, human…).
+2. Go to the **[editor](https://chameleoneyes.com/editor/)** and pick a template (chameleon, cat, dog, human…).
 3. Change it to your taste: shape and colors, your own images (animated GIFs too), pixel-by-pixel
    drawing, expressions, how much and how often they look around and blink, and your screen's size and
    shape (round or rectangular).
@@ -27,6 +27,7 @@ Everything is saved in your browser or on your phone; nothing is uploaded to any
 - **Android:** [download the app](https://chameleoneyes.com/app/ojos.apk) (APK; Android will ask
   you to allow installing apps from outside the store). Works offline.
 - **iPhone and anything else:** use the web app in your browser.
+- **English or Spanish:** it follows your browser or phone language; the ES | EN buttons at the top change it.
 
 ### The mask
 
