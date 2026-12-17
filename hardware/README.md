@@ -370,19 +370,59 @@ already be in use. Open the one you want:
 </details>
 
 <details>
-<summary><b>Eye tracking: the boards that watch your eyes</b> (planned)</summary>
+<summary><b>Eye tracking: the cameras that watch your eyes</b> (planned)</summary>
 
-> **No firmware yet.** The plan: a small board with a camera, inside the mask, looks at one of your
-> eyes and tells the board of the displays where you are looking, so that the eyes of the mask move
-> like yours and blink when you blink. A second board for the other eye makes winks possible.
+> **No firmware yet.** The plan: a small camera, inside the mask, looks at one of your eyes, and
+> that tells the board of the displays where you are looking, so that the eyes of the mask move
+> like yours and blink when you blink. A second camera for the other eye makes winks possible.
 > Parts and pins may change before it works.
+
+There are three ways to build it. What changes is how many boards you carry and how the camera
+reaches the board of the displays:
+
+| Build | Boards | Eyes it follows | Wires between boards |
+|---|---|---|---|
+| **1. All in one board** | 1 XIAO ESP32-S3 Sense, which carries the displays and the camera | 1, no winks | None |
+| **2. All in one, plus another camera board** | 2 XIAO ESP32-S3 Sense: the board of the displays watches one eye and the other board, the other eye | 2, with winks | 1 data wire and ground |
+| **3. Separate camera boards** | The board of the displays, without a camera, and 1 or 2 XIAO ESP32-S3 Sense | 1 or 2 | 1 data wire for each camera board, and ground |
+
+Two cameras cannot be connected to the same board: the chip has only one camera port, and the
+camera takes 14 of its pins. That is why the second eye always needs its own board.
 
 | Part | How many | Notes |
 |---|---|---|
-| Seeed Studio XIAO ESP32-S3 Sense | 1 or 2 | The one with the camera connector. One for each eye you want to follow. |
+| Seeed Studio XIAO ESP32-S3 Sense | Build 1: 1. Build 2: 2. Build 3: 1 or 2, besides the board of the displays. | The one with the camera connector: one for each eye you want to follow. In builds 1 and 2 the board of the displays has to be a Sense. The plain XIAO ESP32-S3 does not have that connector: it is fine for the displays in build 3, not for carrying a camera. |
 | Camera and infrared light | Not decided | The camera sold with the board is meant for normal pictures. Which camera and which light will be used is not decided. |
-| Thin wire | 2 or 3 colours | One data wire for each board, and ground. |
-| 1 kΩ resistor | 1 for each data wire | Recommended. It goes in series, anywhere along the data wire: it stops a powered board from feeding an unpowered one through that wire. |
+| Thin wire | 2 or 3 colours | Only in builds 2 and 3. One data wire for each board, and ground. |
+| 1 kΩ resistor | 1 for each data wire | Only in builds 2 and 3. Recommended. It goes in series, anywhere along the data wire: it stops a powered board from feeding an unpowered one through that wire. |
+
+**Build 1: all in one board**
+
+![Planned build with a single board: XIAO ESP32-S3 Sense with its camera and the two displays](img/en/seguimiento-una.svg)
+
+<!-- gen:sense -->
+| Part of the small board | Chip pins | What it means for you |
+|---|---|---|
+| Camera | GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO38, GPIO39, GPIO40, GPIO47, GPIO48 (14 pins: 1 clock, 8 image, 3 sync and 2 settings) | They run inside, none reaches the edges: they take no pins from the displays or the add-ons. |
+| Microphone | GPIO41, GPIO42 | It runs inside. This project does not use it. |
+| Card slot | GPIO21 (inside) and **D8** (GPIO7), **D9** (GPIO8), **D10** (GPIO9) | Leave it empty. Pins already in use: D8 and D10 (displays), D9 (eye tracking, second board). |
+<!-- /gen -->
+
+- The displays are wired exactly as in combination A. The camera adds no wires: it plugs into the
+  board through its own connector.
+- Leave the card slot empty on that board: some of its lines are pins that the displays use. Seeed
+  warns that the card and those pins cannot be used at the same time. The small camera board has
+  a jumper (J3) that disconnects the slot: do not cut it on your own. With the slot empty it
+  should not be needed, but nobody has tried it yet. If it turns out to be needed, this guide
+  will say so.
+- One camera follows one eye. Both eyes of the mask move and blink together, with no winks.
+- The whole board has to sit where the camera can see your eye, and the wires to the two displays
+  start from there. The camera that comes with the board has a very short cable. Whether a camera
+  with a longer cable will work is not decided.
+- Nobody has measured yet whether a single board can cope with everything: drawing both displays
+  and reading the camera at the same time. If it cannot, fall back to build 3.
+
+**Builds 2 and 3: separate camera boards**
 
 ![Planned wiring of the eye-tracking boards to the board of the displays](img/en/seguimiento.svg)
 
@@ -394,13 +434,16 @@ already be in use. Open the one you want:
 | **GND** | **GND** (tracking board, second board) | black | reference | Common ground of the boards: without it the data cannot be read. |
 <!-- /gen -->
 
+- In build 2, the board of the displays is the one in the drawing of build 1, with its camera, and
+  from this drawing you only add the first tracking board: one data wire and ground.
 - Each board is powered through its own USB port, for example from a power bank with two outputs.
   Do not join the 5V or 3V3 pins of two boards.
-- Do not add infrared LEDs near the eye on your own. Infrared light cannot be seen and does not
-  make you blink, so too much of it does harm without any warning. This guide will give the part,
-  the current and the distance once they are worked out.
-- The second board is planned only where the board of the displays is an ESP32-S3. On a XIAO
-  ESP32-C3 that label is also the BOOT pin.
+- The second tracking board is planned only where the board of the displays is an ESP32-S3. On a
+  XIAO ESP32-C3 that label is also the BOOT pin.
+
+This applies to all three builds. **Do not add infrared LEDs near the eye on your own.** Infrared
+light cannot be seen and does not make you blink, so too much of it does harm without any warning.
+This guide will give the part, the current and the distance once they are worked out.
 
 </details>
 

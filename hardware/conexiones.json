@@ -183,6 +183,16 @@
       ]
     }
   },
+  "sense": {
+    "nota": "La plaquita que lleva encima la XIAO ESP32-S3 Sense: cámara, micrófono y ranura de tarjeta. Pines del chip, de las tablas de Seeed.",
+    "fuente": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
+    "placa": "xiao_s3",
+    "camara": [["XMCLK", 10], ["DVP_Y8", 11], ["DVP_Y7", 12], ["DVP_PCLK", 13], ["DVP_Y6", 14], ["DVP_Y2", 15],
+               ["DVP_Y5", 16], ["DVP_Y3", 17], ["DVP_Y4", 18], ["DVP_VSYNC", 38], ["CAM_SCL", 39], ["CAM_SDA", 40],
+               ["DVP_HREF", 47], ["DVP_Y9", 48]],
+    "micro": [["CLK", 42], ["DATA", 41]],
+    "tarjeta": [["CS", 21], ["SCK", 7], ["MISO", 8], ["MOSI", 9]]
+  },
   "combinaciones": [
     {"id": "a", "placa": "xiao_s3", "estado": "hoy"},
     {"id": "b", "placa": "devkitc1", "estado": "hoy"},

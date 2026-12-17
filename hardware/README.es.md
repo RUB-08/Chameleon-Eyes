@@ -375,19 +375,60 @@ placa pueden estar ya ocupados. Abre el que quieras:
 </details>
 
 <details>
-<summary><b>Seguimiento de ojos: las placas que miran tus ojos</b> (previsto)</summary>
+<summary><b>Seguimiento de ojos: las cámaras que miran tus ojos</b> (previsto)</summary>
 
-> **Aún no hay firmware.** El plan: una placa pequeña con cámara, dentro de la máscara, mira uno de
-> tus ojos y le dice a la placa de las pantallas hacia dónde miras, para que los ojos de la máscara
-> se muevan como los tuyos y parpadeen cuando parpadeas. Con una segunda placa para el otro ojo se
-> pueden copiar los guiños. Las piezas y los pines pueden cambiar antes de que funcione.
+> **Aún no hay firmware.** El plan: una cámara pequeña, dentro de la máscara, mira uno de tus ojos
+> y la placa de las pantallas sabe así hacia dónde miras, para que los ojos de la máscara se muevan
+> como los tuyos y parpadeen cuando parpadeas. Con una segunda cámara para el otro ojo se pueden
+> copiar los guiños. Las piezas y los pines pueden cambiar antes de que funcione.
+
+Hay tres formas de montarlo. Cambia cuántas placas llevas y cómo llega la cámara a la placa de las
+pantallas:
+
+| Montaje | Placas | Ojos que sigue | Cables entre placas |
+|---|---|---|---|
+| **1. Todo en una placa** | 1 XIAO ESP32-S3 Sense, que lleva las pantallas y la cámara | 1, sin guiños | Ninguno |
+| **2. Todo en una, más otra placa con cámara** | 2 XIAO ESP32-S3 Sense: la de las pantallas mira un ojo y la otra, el otro | 2, con guiños | 1 de datos y la masa |
+| **3. Placas con cámara aparte** | La placa de las pantallas, sin cámara, y 1 o 2 XIAO ESP32-S3 Sense | 1 o 2 | 1 de datos por cada placa con cámara, y la masa |
+
+No se pueden conectar dos cámaras a una misma placa: el chip tiene una sola entrada de cámara, y
+la cámara ocupa 14 de sus pines. Por eso el segundo ojo necesita siempre su propia placa.
 
 | Pieza | Cuántas | Notas |
 |---|---|---|
-| Seeed Studio XIAO ESP32-S3 Sense | 1 o 2 | La que tiene conector de cámara. Una por cada ojo que quieras seguir. |
+| Seeed Studio XIAO ESP32-S3 Sense | Montaje 1: 1. Montaje 2: 2. Montaje 3: 1 o 2, además de la placa de las pantallas. | La que tiene conector de cámara: una por cada ojo que quieras seguir. En los montajes 1 y 2 la placa de las pantallas tiene que ser una Sense. La XIAO ESP32-S3 normal no tiene ese conector: vale para las pantallas del montaje 3, no para llevar una cámara. |
 | Cámara y luz infrarroja | Sin decidir | La cámara que se vende con la placa es para fotos normales. No está decidido qué cámara ni qué luz se usarán. |
-| Cable fino | 2 o 3 colores | Un cable de datos por placa, y la masa. |
-| Resistencia de 1 kΩ | 1 por cable de datos | Recomendada. Va en serie, en cualquier punto del cable de datos: evita que una placa encendida alimente por ese cable a otra que está apagada. |
+| Cable fino | 2 o 3 colores | Solo en los montajes 2 y 3. Un cable de datos por placa, y la masa. |
+| Resistencia de 1 kΩ | 1 por cable de datos | Solo en los montajes 2 y 3. Recomendada. Va en serie, en cualquier punto del cable de datos: evita que una placa encendida alimente por ese cable a otra que está apagada. |
+
+**Montaje 1: todo en una placa**
+
+![Montaje previsto con una sola placa: XIAO ESP32-S3 Sense con su cámara y las dos pantallas](img/es/seguimiento-una.svg)
+
+<!-- gen:sense -->
+| Parte de la plaquita | Pines del chip | Qué significa para ti |
+|---|---|---|
+| Cámara | GPIO10, GPIO11, GPIO12, GPIO13, GPIO14, GPIO15, GPIO16, GPIO17, GPIO18, GPIO38, GPIO39, GPIO40, GPIO47, GPIO48 (14 pines: 1 de reloj, 8 de imagen, 3 de sincronía y 2 de ajustes) | Van por dentro, ninguno sale a los bordes: no le quitan pines a las pantallas ni a los añadidos. |
+| Micrófono | GPIO41, GPIO42 | Va por dentro. Este proyecto no lo usa. |
+| Ranura de tarjeta | GPIO21 (por dentro) y **D8** (GPIO7), **D9** (GPIO8), **D10** (GPIO9) | Déjala vacía. Pines que ya tienen uso: D8 y D10 (pantallas), D9 (seguimiento de ojos, segunda placa). |
+<!-- /gen -->
+
+- Las pantallas se conectan igual que en la combinación A. La cámara no añade ningún cable: va
+  enchufada a la placa por su propio conector.
+- Deja vacía la ranura de la tarjeta que trae la placa: algunas de sus líneas son pines que usan
+  las pantallas. Seeed avisa de que la tarjeta y esos pines no se pueden usar a la vez. La
+  plaquita de la cámara tiene un puente (J3) que desconecta la ranura: no lo cortes por tu cuenta.
+  Con la ranura vacía no debería hacer falta, pero está sin probar. Si hiciera falta, esta guía
+  lo dirá.
+- Con una cámara se sigue un ojo. Los dos ojos de la máscara se mueven y parpadean a la vez, sin
+  guiños.
+- La placa entera tiene que ir donde la cámara vea tu ojo, y desde ahí salen los cables a las dos
+  pantallas. La cámara que trae la placa tiene el cable muy corto. No está decidido si valdrá una
+  cámara con el cable más largo.
+- No está medido si una sola placa puede con todo: dibujar las dos pantallas y leer la cámara a
+  la vez. Si no llega, la salida es el montaje 3.
+
+**Montajes 2 y 3: placas con cámara aparte**
 
 ![Cableado previsto de las placas de seguimiento a la placa de las pantallas](img/es/seguimiento.svg)
 
@@ -399,13 +440,16 @@ placa pueden estar ya ocupados. Abre el que quieras:
 | **GND** | **GND** (placa de seguimiento, segunda placa) | negro | referencia | Masa común de las placas: sin ella los datos no se entienden. |
 <!-- /gen -->
 
+- En el montaje 2, la placa de las pantallas es la del dibujo del montaje 1, con su cámara, y de
+  este dibujo solo se añade la primera placa de seguimiento: un cable de datos y la masa.
 - Cada placa se alimenta por su propio USB, por ejemplo desde una batería externa con dos salidas.
   No unas los pines 5V ni 3V3 de dos placas.
-- No pongas LED infrarrojos cerca del ojo por tu cuenta. La luz infrarroja no se ve y no hace
-  parpadear, así que si es demasiada hace daño sin avisar. Esta guía dirá la pieza, la corriente
-  y la distancia cuando estén calculadas.
-- La segunda placa está prevista solo si la placa de las pantallas es un ESP32-S3. En una XIAO
-  ESP32-C3 ese rótulo es también el pin BOOT.
+- La segunda placa de seguimiento está prevista solo si la placa de las pantallas es un ESP32-S3.
+  En una XIAO ESP32-C3 ese rótulo es también el pin BOOT.
+
+Esto vale para los tres montajes. **No pongas LED infrarrojos cerca del ojo por tu cuenta.** La
+luz infrarroja no se ve y no hace parpadear, así que si es demasiada hace daño sin avisar. Esta
+guía dirá la pieza, la corriente y la distancia cuando estén calculadas.
 
 </details>
 
