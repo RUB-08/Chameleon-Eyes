@@ -58,7 +58,11 @@ screens (240 × 240, SPI). Both screens are wired in parallel except CS:
 | CS | D0 left, D1 right |
 | BL / BLK | D6 (brightness) |
 
-Left and right are those of the person wearing the mask.
+Left and right are as seen from the front, facing the mask, like in the editor: the left eye is
+the display on your left when you look at the mask (in front of the wearer's right eye).
+
+The **[build guide](hardware/README.md)** has the parts lists, step-by-step drawings, the schematic
+and other boards that work with the same firmware.
 
 **Install the firmware**, either way:
 

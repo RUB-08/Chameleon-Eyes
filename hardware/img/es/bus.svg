@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" width="880" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Cómo comparten el bus las dos pantallas">
+<title>Cómo comparten el bus las dos pantallas</title>
+<rect width="880" height="600" fill="#f7f5ef"/>
+<text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">Cómo comparten el bus las dos pantallas</text>
+<text x="40" y="66" font-size="14.5" fill="#1d2430">Simplificado. El reloj y los datos llegan a las dos, pero solo hace caso la que tiene su CS a 0.</text>
+<rect x="236" y="96" width="269" height="372" fill="#ece7d8" rx="6"/>
+<text x="370.5" y="119" font-size="14" fill="#1d2430" text-anchor="middle" font-weight="700">Ojo izquierdo</text>
+<text x="278" y="142" font-size="12.5" fill="#5d6673" text-anchor="middle">orden</text>
+<text x="412.5" y="142" font-size="12.5" fill="#5d6673" text-anchor="middle">píxeles</text>
+<path d="M320 128V468" fill="none" stroke="#cfc8b4" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="539" y="96" width="269" height="372" fill="#ece7d8" rx="6"/>
+<text x="673.5" y="119" font-size="14" fill="#1d2430" text-anchor="middle" font-weight="700">Ojo derecho</text>
+<text x="581" y="142" font-size="12.5" fill="#5d6673" text-anchor="middle">orden</text>
+<text x="715.5" y="142" font-size="12.5" fill="#5d6673" text-anchor="middle">píxeles</text>
+<path d="M623 128V468" fill="none" stroke="#cfc8b4" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="40" y="184" font-size="14" fill="#1d2430" font-weight="700">CS_L</text>
+<text x="40" y="202" font-size="12.5" fill="#5d6673">elige el ojo izquierdo</text>
+<text x="200" y="176.5" font-size="12.5" fill="#5d6673" text-anchor="end">1</text>
+<text x="200" y="206.5" font-size="12.5" fill="#5d6673" text-anchor="end">0</text>
+<path d="M212 172H236V202H505V172H832" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="40" y="246" font-size="14" fill="#1d2430" font-weight="700">CS_R</text>
+<text x="40" y="264" font-size="12.5" fill="#5d6673">elige el ojo derecho</text>
+<text x="200" y="238.5" font-size="12.5" fill="#5d6673" text-anchor="end">1</text>
+<text x="200" y="268.5" font-size="12.5" fill="#5d6673" text-anchor="end">0</text>
+<path d="M212 234H539V264H808V234H832" fill="none" stroke="#8b5a2b" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="40" y="308" font-size="14" fill="#1d2430" font-weight="700">DC</text>
+<text x="40" y="326" font-size="12.5" fill="#5d6673">orden o imagen</text>
+<text x="200" y="300.5" font-size="12.5" fill="#5d6673" text-anchor="end">1</text>
+<text x="200" y="330.5" font-size="12.5" fill="#5d6673" text-anchor="end">0</text>
+<path d="M212 296H236V326H320V296H539V326H623V296H832" fill="none" stroke="#1e9e57" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="40" y="370" font-size="14" fill="#1d2430" font-weight="700">SCK</text>
+<text x="40" y="388" font-size="12.5" fill="#5d6673">reloj</text>
+<text x="200" y="362.5" font-size="12.5" fill="#5d6673" text-anchor="end">1</text>
+<text x="200" y="392.5" font-size="12.5" fill="#5d6673" text-anchor="end">0</text>
+<path d="M212 388H240V358H246V388H252V358H258V388H264V358H270V388H276V358H282V388H288V358H294V388H300V358H306V388H312V358H318V388H324V358H330V388H336V358H342V388H348V358H354V388H360V358H366V388H372V358H378V388H384V358H390V388H396V358H402V388H408V358H414V388H420V358H426V388H432V358H438V388H444V358H450V388H456V358H462V388H468V358H474V388H480V358H486V388H492V358H498V388H543V358H549V388H555V358H561V388H567V358H573V388H579V358H585V388H591V358H597V388H603V358H609V388H615V358H621V388H627V358H633V388H639V358H645V388H651V358H657V388H663V358H669V388H675V358H681V388H687V358H693V388H699V358H705V388H711V358H717V388H723V358H729V388H735V358H741V388H747V358H753V388H759V358H765V388H771V358H777V388H783V358H789V388H795V358H801V388H832" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="40" y="432" font-size="14" fill="#1d2430" font-weight="700">MOSI</text>
+<text x="40" y="450" font-size="12.5" fill="#5d6673">datos</text>
+<text x="200" y="424.5" font-size="12.5" fill="#5d6673" text-anchor="end">1</text>
+<text x="200" y="454.5" font-size="12.5" fill="#5d6673" text-anchor="end">0</text>
+<path d="M212 450H832" fill="none" stroke="#1f6fd0" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M238 435L244 420H312L318 435L312 450H244Z" fill="#ffffff" stroke="#1f6fd0" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="278" y="439.5" font-size="12.5" fill="#1d2430" text-anchor="middle">orden</text>
+<path d="M322 435L328 420H497L503 435L497 450H328Z" fill="#ffffff" stroke="#1f6fd0" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="412.5" y="439.5" font-size="12.5" fill="#1d2430" text-anchor="middle">píxeles (RGB565)</text>
+<path d="M541 435L547 420H615L621 435L615 450H547Z" fill="#ffffff" stroke="#1f6fd0" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="581" y="439.5" font-size="12.5" fill="#1d2430" text-anchor="middle">orden</text>
+<path d="M625 435L631 420H800L806 435L800 450H631Z" fill="#ffffff" stroke="#1f6fd0" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="715.5" y="439.5" font-size="12.5" fill="#1d2430" text-anchor="middle">píxeles (RGB565)</text>
+<text x="40" y="508" font-size="13" fill="#1d2430">1. CS a 0 elige la pantalla. La otra tiene su CS a 1 y no hace caso de lo que pasa por el bus.</text>
+<text x="40" y="530" font-size="13" fill="#1d2430">2. DC a 0: lo que llega es una orden («aquí va este trozo de imagen»). DC a 1: son los datos, los píxeles.</text>
+<text x="40" y="552" font-size="13" fill="#1d2430">3. Cada pulso del reloj (SCK) es un bit de MOSI. A 80 MHz, un ojo entero (240 × 240 × 16 bits) tarda al menos 11,5 ms.</text>
+<text x="40" y="574" font-size="13" fill="#1d2430">4. El firmware manda cada ojo en trozos de 24 filas y después hace lo mismo con el otro.</text>
+</svg>

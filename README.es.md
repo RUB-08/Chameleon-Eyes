@@ -59,7 +59,11 @@ salvo el CS:
 | CS | D0 la izquierda, D1 la derecha |
 | BL / BLK | D6 (brillo) |
 
-Izquierda y derecha son las de quien lleva la máscara.
+Izquierda y derecha son vistas desde fuera, mirando a la máscara, como en el editor: el ojo
+izquierdo es la pantalla que ves a tu izquierda (delante del ojo derecho de quien la lleva).
+
+La **[guía de montaje](hardware/README.es.md)** tiene las listas de piezas, los dibujos paso a paso, el
+esquema eléctrico y otras placas que valen con el mismo firmware.
 
 **Instalar el firmware**, de una de estas dos formas:
 

@@ -1,0 +1,414 @@
+# Guía de montaje: cómo conectar los ojos
+
+[English](README.md)
+
+Cómo conectar una placa y dos pantallas redondas para que una máscara tenga Chameleon Eyes: qué
+comprar, dónde va cada cable y para qué sirve cada uno. Primero van los dibujos sencillos y después
+los técnicos.
+
+> **Aún sin probar en una placa real.** El firmware compila y su lógica se prueba en un ordenador,
+> pero todavía nadie ha encendido una placa con él. Lee cada dibujo como «esto es lo que espera el
+> firmware», no como «esto se sabe que funciona». Este aviso se irá quitando, combinación por
+> combinación, según se vayan probando.
+
+## Qué vas a montar
+
+Una placa pequeña mueve los ojos y cada pantalla redonda enseña un ojo. Las dos pantallas comparten
+todos los cables menos uno, así que el trabajo entero son nueve pines en la placa y ocho en cada
+pantalla.
+
+Izquierda y derecha son siempre vistas desde fuera, mirando a la máscara de frente, igual que en la
+vista previa del editor. El ojo izquierdo es la pantalla que ves a tu izquierda cuando miras la
+máscara; queda delante del ojo derecho de quien la lleva.
+
+En el móvil los dibujos se ven pequeños: toca uno para abrirlo en grande. La tabla que hay junto a
+cada dibujo dice lo mismo con texto.
+
+## Elige tu combinación
+
+| | Placa | Pantallas | Estado |
+|---|---|---|---|
+| **A** | Seeed Studio XIAO ESP32-S3 (normal o Sense) | 2 × GC9A01, redonda, 1,28", 240 × 240 | El firmware de hoy está hecho para ella. Todavía sin probar en una placa. |
+| **B** | Otra placa ESP32-S3 con 8 MB de PSRAM, por ejemplo ESP32-S3-DevKitC-1 N16R8 | 2 × GC9A01, redonda, 1,28", 240 × 240 | El mismo archivo de firmware que A, cableada por número de GPIO. Todavía sin probar en una placa. |
+| **C** | Placa ESP32-C3, pequeña y barata | 2 × GC9A01, redonda, 1,28", 240 × 240 | Más adelante. Aún no hay firmware. |
+| **D** | ESP32-P4-WIFI6 | 2 × ST77916, redonda, 1,85" | Más adelante. Aún no hay firmware. |
+| **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Incluida en cada placa | Más adelante. Aún no hay firmware. |
+
+Abre la que tengas:
+
+<details>
+<summary><b>A. XIAO ESP32-S3 + 2 × GC9A01 de 1,28"</b> (la recomendada para empezar)</summary>
+
+> **Aún sin probar en una placa real.** Es la combinación para la que se escribió el firmware y la
+> primera que se va a probar.
+
+### A1. Qué comprar
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Seeed Studio XIAO ESP32-S3, normal o Sense | 1 | Las dos tienen los 8 MB de PSRAM que necesitan los ojos. La Sense añade una cámara y un micrófono que el firmware todavía no usa. Las otras XIAO (C3, C6, RP2040, SAMD21) llevan otro chip y el firmware de hoy no funciona en ellas. La C3 está prevista: mira la combinación C. |
+| Pantalla redonda GC9A01 de 1,28", 240 × 240, SPI | 2 | Tiene que tener pin **CS**. Con pin **BLK** (o BL) el firmware puede bajar el brillo; sin él, la luz suele quedarse siempre al máximo. Si su tira de pines viene suelta en la bolsa, hay que soldarla. |
+| Cable USB-C que lleve datos | 1 | Con los cables que solo cargan no se puede instalar el firmware. |
+
+El cable, las herramientas y la alimentación están más abajo, en [Piezas para todo lo demás](#piezas-para-todo-lo-demás).
+
+### A2. Todo de un vistazo
+
+![Esquema sencillo de la XIAO ESP32-S3 con las dos pantallas GC9A01](img/es/a-general.svg)
+
+<!-- gen:cables-a -->
+| Pin de la placa | Pin de la pantalla | A qué pantalla | Cable en los dibujos |
+|---|---|---|---|
+| **3V3** | **VCC** | las dos | rojo |
+| **GND** | **GND** | las dos | negro |
+| **D8** (GPIO7) | **SCL** | las dos | amarillo |
+| **D10** (GPIO9) | **SDA** | las dos | azul |
+| **D2** (GPIO3) | **DC** | las dos | verde |
+| **D3** (GPIO4) | **RES** | las dos | morado |
+| **D0** (GPIO1) | **CS** | la izquierda | naranja |
+| **D1** (GPIO2) | **CS** | la derecha | marrón |
+| **D6** (GPIO43) | **BLK** | las dos | gris |
+<!-- /gen -->
+
+Antes de empezar:
+
+- El dibujo enseña qué pin va con qué pin, no cómo quedan las piezas dentro de la máscara.
+- El orden de los pines cambia de un módulo de pantalla a otro. Guíate por el nombre escrito junto a
+  cada pin, nunca por su posición. Algunos módulos ponen SCK o CLK en vez de SCL, MOSI o DIN en vez
+  de SDA, RST en vez de RES y BL en vez de BLK: son los mismos pines.
+- La XIAO está dibujada desde arriba con el conector USB-C arriba, igual que en el patillaje de Seeed.
+- Los colores de los cables son solo una sugerencia, pero usar un color por señal ayuda a ver los fallos.
+
+### A3. Paso a paso
+
+#### Antes de cablear
+
+1. Instala el firmware con la placa sola, sin nada conectado. Las dos maneras (desde el navegador o
+   con esptool) están en [Móntalo tú](../README.es.md#móntalo-tú). Hacerlo primero te confirma que
+   la placa y el cable USB están bien.
+2. Desenchufa el cable USB. Haz todo el cableado con la placa sin alimentar.
+
+#### Paso 1 de 5: alimentación
+
+![Paso 1: 3V3 a VCC y GND a GND en las dos pantallas](img/es/a-paso-1.svg)
+
+Usa el pin **3V3**, no el de 5V: no todos los módulos de pantalla aceptan 5 V.
+
+#### Paso 2 de 5: datos
+
+![Paso 2: D8 a SCL y D10 a SDA en las dos pantallas](img/es/a-paso-2.svg)
+
+Los nombres SCL y SDA parecen de I²C, pero esto es SPI: SCL es el reloj y SDA son los datos.
+
+#### Paso 3 de 5: control
+
+![Paso 3: D2 a DC y D3 a RES en las dos pantallas](img/es/a-paso-3.svg)
+
+#### Paso 4 de 5: CS, uno para cada pantalla
+
+![Paso 4: D0 al CS de la pantalla izquierda y D1 al CS de la pantalla derecha](img/es/a-paso-4.svg)
+
+Estos dos cables deciden cuál es cada pantalla: la que va a D0 es el ojo izquierdo, la pantalla que
+queda a tu izquierda cuando miras la máscara de frente, desde fuera.
+
+#### Paso 5 de 5: luz
+
+![Paso 5: D6 a BLK en las dos pantallas](img/es/a-paso-5.svg)
+
+En casi todos estos módulos BLK es solo la entrada de un transistor pequeño que enciende la luz,
+así que un pin de la placa puede mandar en las dos pantallas. Hay dos casos distintos:
+
+- Tus módulos no tienen pin BLK: sáltate este paso. Su luz está siempre encendida.
+- El vendedor dice que ese pin (muchas veces lo llaman LED) alimenta la luz directamente: no lo
+  conectes a D6, porque un pin de la placa no puede dar tanta corriente. Conéctalo como diga el
+  vendedor, normalmente a 3V3. La luz se queda al máximo y el ajuste de brillo no hace nada.
+
+#### Primer encendido
+
+1. Repasa cada cable una vez más, por su nombre. Con un polímetro, comprueba que 3V3 y GND no están unidos.
+2. Enchufa el cable USB. En un par de segundos las dos pantallas deberían encenderse con los ojos
+   del camaleón, que parpadean y miran a los lados ellos solos.
+3. Antes de fijar las pantallas en la máscara, gira cada una hasta que su ojo quede derecho. Desde
+   la app todavía no se puede girar la imagen.
+4. Mira las pantallas de frente y compáralas con la vista previa del editor: el ojo que allí está
+   a la izquierda tiene que ser la pantalla que queda a tu izquierda. Si están al revés,
+   intercambia los dos cables de CS (D0 y D1).
+
+Si no se ve así, mira [Si algo no funciona](#si-algo-no-funciona).
+
+### A4. Esquema técnico
+
+![Esquema eléctrico de la XIAO ESP32-S3 con las dos pantallas GC9A01](img/es/a-esquema.svg)
+
+- El pin 3V3 es la salida del regulador de la XIAO (hasta 700 mA, según Seeed).
+- Pines que quedan libres para lo que viene: D4 y D5 (I²C, giroscopio), D7 (UART, placa de
+  seguimiento de ojos) y D9.
+- En la Sense, la ranura de la tarjeta SD usa las mismas líneas de reloj y datos (GPIO7 y GPIO9).
+  Déjala vacía por ahora.
+- El GPIO3 (DC) es un pin de arranque del ESP32-S3. La entrada de una pantalla no lo fuerza, así que
+  no debería afectar al arranque; tenlo en cuenta si conectas algo más a esa línea.
+
+</details>
+
+<details>
+<summary><b>B. Otra placa ESP32-S3 con 8 MB de PSRAM + 2 × GC9A01 de 1,28"</b> (ejemplo: ESP32-S3-DevKitC-1 N16R8)</summary>
+
+> **Aún sin probar en una placa real.** El chip y la memoria son los mismos que en A, así que se
+> espera que el mismo archivo de firmware funcione si las pantallas van a los mismos números de
+> GPIO. Nadie lo ha probado.
+
+### B1. Qué comprar
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Placa ESP32-S3 cuyo módulo sea un **N8R8** o un **N16R8** (8 MB de PSRAM octal y 8 o 16 MB de flash) | 1 | Ejemplo: Espressif ESP32-S3-DevKitC-1 con el módulo N16R8. Tiene que sacar los GPIO 1, 2, 3, 4, 7, 9 y 43 y tener el puerto USB propio del chip. Las copias de esta placa de otros fabricantes pueden llevar los pines en otro sitio: guíate por el número de GPIO impreso en la tuya. |
+| Pantalla redonda GC9A01 de 1,28", 240 × 240, SPI | 2 | Como en A: tiene que tener pin **CS**. |
+| Cable USB que lleve datos | 1 | Para el puerto marcado **USB**. |
+
+Con este archivo de firmware no valen: las placas sin PSRAM (N8, N16), las de 2 MB de PSRAM (N8R2,
+N4R2), la N32R8V y la N32R16V (su flash es de otro tipo) ni los chips que no son un ESP32-S3
+(ESP32, S2, C3, C6). La N16R16V está sin mirar.
+
+### B2. Todo de un vistazo
+
+![Esquema sencillo de la ESP32-S3-DevKitC-1 con las dos pantallas GC9A01](img/es/b-general.svg)
+
+<!-- gen:cables-b -->
+| Pin de la placa | Pin de la pantalla | A qué pantalla | Cable en los dibujos |
+|---|---|---|---|
+| **3V3** (J1, pin 1) | **VCC** | las dos | rojo |
+| **G** (GND; J3, pin 1) | **GND** | las dos | negro |
+| **GPIO7** (J1, pin 7) | **SCL** | las dos | amarillo |
+| **GPIO9** (J1, pin 15) | **SDA** | las dos | azul |
+| **GPIO3** (J1, pin 13) | **DC** | las dos | verde |
+| **GPIO4** (J1, pin 4) | **RES** | las dos | morado |
+| **GPIO1** (J3, pin 4) | **CS** | la izquierda | naranja |
+| **GPIO2** (J3, pin 5) | **CS** | la derecha | marrón |
+| **TX** (GPIO43; J3, pin 2) | **BLK** | las dos | gris |
+<!-- /gen -->
+
+Antes de empezar:
+
+- La placa está dibujada desde arriba con la antena arriba, igual que en el patillaje de Espressif.
+  Sus pines llevan escrito el número de GPIO.
+- Tiene dos puertos USB. Usa el marcado **USB** (borde naranja en el dibujo) para instalar desde el
+  navegador y para leer el registro. El puerto **UART** también alimenta la placa y sirve con
+  esptool, pero el instalador del navegador no lo ofrece.
+- El GPIO43 es también la línea TX que va al chip USB-UART de la placa. Compartirla con la luz no
+  hace daño.
+- Todo lo dicho en A sobre las pantallas vale también aquí: los nombres de los pines, su orden y el pin BLK.
+
+### B3. Paso a paso
+
+#### Antes de cablear
+
+1. Instala el firmware con la placa sola, por el puerto marcado **USB**. Es el mismo archivo que
+   para la XIAO; mira [Móntalo tú](../README.es.md#móntalo-tú).
+2. Desenchufa el cable USB. Haz todo el cableado con la placa sin alimentar.
+
+#### Paso 1 de 5: alimentación
+
+![Paso 1: 3V3 a VCC y G a GND en las dos pantallas](img/es/b-paso-1.svg)
+
+Usa un pin **3V3**, no el de 5V: no todos los módulos de pantalla aceptan 5 V.
+
+#### Paso 2 de 5: datos
+
+![Paso 2: GPIO7 a SCL y GPIO9 a SDA en las dos pantallas](img/es/b-paso-2.svg)
+
+#### Paso 3 de 5: control
+
+![Paso 3: GPIO3 a DC y GPIO4 a RES en las dos pantallas](img/es/b-paso-3.svg)
+
+#### Paso 4 de 5: CS, uno para cada pantalla
+
+![Paso 4: GPIO1 al CS de la pantalla izquierda y GPIO2 al CS de la pantalla derecha](img/es/b-paso-4.svg)
+
+#### Paso 5 de 5: luz
+
+![Paso 5: TX (GPIO43) a BLK en las dos pantallas](img/es/b-paso-5.svg)
+
+#### Primer encendido
+
+1. Repasa cada cable una vez más, por su nombre. Con un polímetro, comprueba que 3V3 y G no están unidos.
+2. Enchufa el cable USB. En un par de segundos las dos pantallas deberían encenderse con los ojos
+   del camaleón, que parpadean y miran a los lados ellos solos.
+3. Antes de fijar las pantallas en la máscara, gira cada una hasta que su ojo quede derecho.
+4. Mira las pantallas de frente y compáralas con la vista previa del editor: el ojo que allí está
+   a la izquierda tiene que ser la pantalla que queda a tu izquierda. Si están al revés,
+   intercambia los dos cables de CS (GPIO1 y GPIO2).
+
+### B4. Esquema técnico
+
+![Esquema eléctrico de la ESP32-S3-DevKitC-1 con las dos pantallas GC9A01](img/es/b-esquema.svg)
+
+- J1 y J3 son las dos tiras de pines, numeradas desde el lado de la antena, como en la documentación de Espressif.
+- El LED RGB de la placa no se usa.
+
+</details>
+
+<details>
+<summary><b>C. Placa ESP32-C3 + 2 × GC9A01 de 1,28"</b> (más adelante)</summary>
+
+> **Aún no hay firmware.** El firmware de hoy no arranca en un ESP32-C3: necesita los 8 MB de PSRAM
+> de las placas de A y B, y un C3 no tiene. Está prevista una versión para el C3. Sus pines no
+> están decididos y la lista puede cambiar antes de que funcione, así que todavía no compres nada
+> de esta lista para este proyecto.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Placa ESP32-C3, por ejemplo XIAO ESP32-C3 o ESP32-C3 SuperMini | Sin decidir | Más pequeña y barata que un ESP32-S3, con mucha menos memoria. No está decidido si una sola placa lleva las dos pantallas o si cada pantalla lleva la suya. |
+| Pantalla redonda GC9A01 de 1,28", 240 × 240, SPI | 2 | Las mismas pantallas que en A y B. |
+
+No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
+
+</details>
+
+<details>
+<summary><b>D. ESP32-P4-WIFI6 + 2 × ST77916 de 1,85"</b> (más adelante)</summary>
+
+> **Aún no hay firmware.** Es el plan para unos ojos más grandes y nítidos. Las piezas, los pines y
+> hasta la placa pueden cambiar antes de que funcione, así que todavía no compres nada de esta
+> lista para este proyecto.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Placa ESP32-P4-WIFI6 | 1 | Mucho más rápida que el ESP32-S3 y con acelerador 2D. |
+| Pantalla redonda ST77916 de 1,85" | 2 | Más grande que la GC9A01 y conectada por QSPI. |
+| Cámara con conector CSI | 1 | Para el seguimiento de ojos, en la misma placa. |
+
+No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
+
+</details>
+
+<details>
+<summary><b>E. 2 × ESP32-P4-WIFI6-Touch-LCD-4C</b> (más adelante)</summary>
+
+> **Aún no hay firmware.** Es el plan para los ojos más grandes. Todo puede cambiar antes de que
+> funcione, así que todavía no compres nada de esta lista para este proyecto.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| ESP32-P4-WIFI6-Touch-LCD-4C | 2 | Una placa con su propia pantalla redonda táctil. Una para cada ojo, sincronizadas entre sí. |
+
+No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
+
+</details>
+
+## Piezas para todo lo demás
+
+Estas listas valen igual para las combinaciones A y B.
+
+### Para probarlo antes en la mesa
+
+Aquí no se suelda nada a las pantallas, así que puedes comprobar que todo funciona antes de meterlo
+en la máscara.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Placa de pruebas (protoboard) | 1 grande o 2 pequeñas | La placa va pinchada en ella. Cada señal compartida tiene su fila: ahí se juntan el pin de la placa y un cable a cada pantalla. |
+| Cables puente macho-hembra | Un paquete de 40 | Hacen falta 16. El lado macho va a la protoboard y el lado hembra a un pin de una pantalla. |
+| Cables puente macho-macho | 7, solo con una placa ancha | Una DevKitC-1 ocupa casi todo el ancho de la protoboard y no deja sitio para dos cables junto a un pin: lleva cada señal compartida a una fila vacía con uno de estos. Si en un lado no queda ningún agujero libre, pon la placa a caballo entre dos protoboards. |
+| Tiras de pines para la placa | 1 juego | En la protoboard la placa necesita sus pines soldados. La XIAO se vende sin soldarlos, o con ellos si el anuncio dice «pre-soldered». La DevKitC-1 los trae soldados. |
+
+### Para montarlo en la máscara
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Cable fino y flexible de hilos (28 a 30 AWG, funda de silicona) | 9 colores si puedes | Un color por señal. |
+| Tubo termorretráctil | 1 surtido | Para tapar cada soldadura. |
+| Conectores pequeños | Opcional | Para poder desenchufar las pantallas de la placa. |
+| Algo para sujetar las pantallas | Depende de la máscara | Cola caliente, cinta de espuma o un aro impreso. |
+
+- Un cable compartido puede ir de la placa a la primera pantalla y de ahí a la segunda, o partirse
+  en dos cerca de la placa. Las dos formas valen.
+- Deja los cables tan cortos como permita la máscara. Los cables largos pueden notarse como ruido o
+  rayas en la imagen; el arreglo está en [Si algo no funciona](#si-algo-no-funciona).
+- Vista desde dentro de la máscara, los lados van al revés: el ojo izquierdo queda a tu derecha.
+
+### Alimentación
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Batería externa USB (power bank) | 1 | Lo más sencillo: se enchufa al puerto USB de la placa. |
+| Batería de litio de 3,7 V y una celda | Opcional, solo XIAO | Se suelda a los contactos de batería de la parte de atrás de la XIAO, que la carga por USB. Comprueba la polaridad en [la página de Seeed](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) antes de soldar. |
+
+- El consumo todavía no se ha medido. Por las cifras típicas de estas piezas (una estimación, no una
+  medida), cuenta con entre 100 y 300 mA.
+- Algunas baterías externas se apagan solas cuando el consumo es pequeño. Si la tuya lo hace, prueba con otra.
+
+### Herramientas
+
+| Herramienta | Notas |
+|---|---|
+| Soldador de punta fina y estaño | Para la máscara. En la prueba de mesa solo hace falta para las tiras de pines. |
+| Alicates de corte y pelacables | |
+| Pinzas | Los contactos son pequeños. |
+| Polímetro | Opcional, pero encuentra un cable mal puesto o roto en segundos. |
+| Un ordenador con Chrome o Edge | Para instalar el firmware desde el navegador. Con esptool, cualquier ordenador con Python. |
+
+### Más adelante
+
+Nada de esto funciona todavía y todo puede cambiar. Está aquí para que sepas qué pines se están
+reservando.
+
+| Para qué | Pieza prevista | Dónde se conectará |
+|---|---|---|
+| Ojos que siguen el movimiento de la cabeza | Giroscopio (BMI160) | I²C en D4 y D5 |
+| Seguimiento de ojos | Una segunda XIAO ESP32-S3 Sense con cámara infrarroja | UART en D7 |
+| Botones y guante para cambiar de expresión | Placas ESP32-C3 pequeñas, sin cables | Sin cables |
+
+## Cómo comparten los cables las dos pantallas
+
+![Cómo comparten el bus las dos pantallas: cronograma de CS, DC, reloj y datos](img/es/bus.svg)
+
+<!-- gen:senales -->
+| Red | Pin de la pantalla | Otros nombres | GPIO | Sentido | Para qué sirve |
+|---|---|---|---|---|---|
+| `+3V3` | **VCC** | VIN, 3V3 | – | alimentación | Alimenta las dos pantallas con 3,3 V. |
+| `GND` | **GND** | G | – | alimentación | Masa común de la placa y las pantallas. |
+| `SCK` | **SCL** | SCK, CLK | 7 | placa → pantallas | Reloj del SPI: marca cuándo se lee cada bit. Común a las dos pantallas. |
+| `MOSI` | **SDA** | MOSI, DIN | 9 | placa → pantallas | Datos del SPI: por aquí van las órdenes y la imagen. Común a las dos pantallas. |
+| `DC` | **DC** | D/C | 3 | placa → pantallas | Dice si lo que llega por los datos es una orden (0) o imagen (1). Común. |
+| `RST` | **RES** | RST, RESET | 4 | placa → pantallas | Reinicia las dos pantallas al arrancar. Común. |
+| `CS_L` | **CS** | SS | 1 | placa → pantalla izquierda | Elige la pantalla izquierda: solo escucha mientras está a 0. Un cable para ella sola. |
+| `CS_R` | **CS** | SS | 2 | placa → pantalla derecha | Elige la pantalla derecha: solo escucha mientras está a 0. Un cable para ella sola. |
+| `BL` | **BLK** | BL, LED | 43 | placa → pantallas | Luz de fondo de las dos pantallas; el brillo se regula por PWM. Común. |
+<!-- /gen -->
+
+Los valores del dibujo y de la tabla (pines, velocidad del SPI, frecuencia de la luz) son los que
+usa el firmware: una prueba los compara cada vez.
+
+## Si algo no funciona
+
+Estas son las causas que cabe esperar por cómo funciona el firmware. Se irán cambiando por casos
+reales según lo pruebe la gente.
+
+| Lo que ves | Causa probable | Qué hacer |
+|---|---|---|
+| No se enciende nada | Sin alimentación, o VCC y GND cambiados | Desenchufa enseguida. Revisa 3V3 y GND. |
+| La luz se enciende pero no hay imagen | Un cable de datos o de control está mal o suelto, o el firmware no está instalado | Revisa SCL, SDA, DC, RES y CS por su nombre. Instala el firmware otra vez. |
+| Solo funciona un ojo | El cable CS de la otra pantalla, o una de sus soldaduras | Revisa los ocho pines de esa pantalla. |
+| Las dos pantallas enseñan exactamente el mismo ojo | Los dos pines CS están unidos | Cada CS necesita su propio cable. |
+| Los ojos salen en el lado contrario | Los cables de CS están cambiados | Intercámbialos. |
+| Hay imagen pero la luz está apagada o muy floja | En este módulo BLK no es la entrada que espera el firmware | Mira los dos casos del paso 5 de A. |
+| El rojo y el azul salen cambiados | El módulo usa el otro orden de colores | Pon `kBgr = false` en el perfil de placa y compila el firmware otra vez. |
+| Los colores parecen el negativo de una foto | El módulo no necesita los colores invertidos | Pon `kInvertColors = false` y compila otra vez. |
+| Ruido, rayas o parpadeo en la imagen | Cables demasiado largos para la velocidad del SPI | Acórtalos, o pon `kSpiHz` a 40 MHz y compila otra vez. |
+| La luz da un destello al encender | Ese pin también lleva los mensajes de arranque del chip | Nada: por ahora es lo esperado. |
+| Un ojo sale del revés o torcido | La pantalla está montada girada | Gira la pantalla. Girarla desde la app llegará más adelante. |
+| El navegador no encuentra la placa | Cable que solo carga, un navegador que no es Chrome ni Edge, o la placa necesita ayuda para entrar en modo de instalación | Desenchúfala, mantén pulsado su botón **B** (BOOT) y vuelve a enchufarla. |
+
+El perfil de placa y las instrucciones para compilar el firmware están en el zip de código de cada
+versión.
+
+## De dónde salen los pines de esta guía
+
+Todos los pines, tablas y dibujos de esta guía se generan de un solo archivo, [conexiones.json](conexiones.json).
+Una prueba compara ese archivo con el perfil de placa del firmware
+(`firmware/boards/xiao_s3_gc9a01x2.h`), así que la guía y el firmware no pueden decir cosas
+distintas. Para cambiar un pin, cámbialo en los dos sitios y ejecuta `tools/esquemas.py`: redibuja
+todo en los dos idiomas. El perfil de placa y esa herramienta van en el zip del código de cada
+versión.
+
+Volver a la [página principal](../README.es.md).
