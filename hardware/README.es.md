@@ -30,7 +30,7 @@ cada dibujo dice lo mismo con texto.
 |---|---|---|---|
 | **A** | Seeed Studio XIAO ESP32-S3 (normal o Sense) | 2 × GC9A01, redonda, 1,28", 240 × 240 | El firmware de hoy está hecho para ella. Todavía sin probar en una placa. |
 | **B** | Otra placa ESP32-S3 con 8 MB de PSRAM, por ejemplo ESP32-S3-DevKitC-1 N16R8 | 2 × GC9A01, redonda, 1,28", 240 × 240 | El mismo archivo de firmware que A, cableada por número de GPIO. Todavía sin probar en una placa. |
-| **C** | Placa ESP32-C3, pequeña y barata | 2 × GC9A01, redonda, 1,28", 240 × 240 | Más adelante. Aún no hay firmware. |
+| **C** | Seeed Studio XIAO ESP32-C3, pequeña y barata | 2 × GC9A01, redonda, 1,28", 240 × 240 | Más adelante. Aún no hay firmware. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, redonda, 1,85" | Más adelante. Aún no hay firmware. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Incluida en cada placa | Más adelante. Aún no hay firmware. |
 
@@ -248,19 +248,44 @@ Usa un pin **3V3**, no el de 5V: no todos los módulos de pantalla aceptan 5 V.
 </details>
 
 <details>
-<summary><b>C. Placa ESP32-C3 + 2 × GC9A01 de 1,28"</b> (más adelante)</summary>
+<summary><b>C. XIAO ESP32-C3 + 2 × GC9A01 de 1,28"</b> (más adelante)</summary>
 
 > **Aún no hay firmware.** El firmware de hoy no arranca en un ESP32-C3: necesita los 8 MB de PSRAM
-> de las placas de A y B, y un C3 no tiene. Está prevista una versión para el C3. Sus pines no
-> están decididos y la lista puede cambiar antes de que funcione, así que todavía no compres nada
-> de esta lista para este proyecto.
+> de las placas de A y B, y un C3 no tiene. Está prevista una versión para el C3. Los dibujos
+> enseñan dónde se espera que vayan los cables; los pines y las piezas pueden cambiar antes de que
+> funcione.
 
 | Pieza | Cuántas | Notas |
 |---|---|---|
-| Placa ESP32-C3, por ejemplo XIAO ESP32-C3 o ESP32-C3 SuperMini | Sin decidir | Más pequeña y barata que un ESP32-S3, con mucha menos memoria. No está decidido si una sola placa lleva las dos pantallas o si cada pantalla lleva la suya. |
+| Seeed Studio XIAO ESP32-C3 | 1 | Más barata que la XIAO ESP32-S3, con un chip más lento y mucha menos memoria. Otras placas ESP32-C3, como la SuperMini, llevan los pines en otro sitio: para ellas todavía no hay dibujo. |
 | Pantalla redonda GC9A01 de 1,28", 240 × 240, SPI | 2 | Las mismas pantallas que en A y B. |
 
-No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
+![Cableado previsto de la XIAO ESP32-C3 con las dos pantallas GC9A01](img/es/c-general.svg)
+
+<!-- gen:cables-c -->
+| Pin de la placa | Pin de la pantalla | A qué pantalla | Cable en los dibujos |
+|---|---|---|---|
+| **3V3** | **VCC** | las dos | rojo |
+| **GND** | **GND** | las dos | negro |
+| **D8** (GPIO8) | **SCL** | las dos | amarillo |
+| **D10** (GPIO10) | **SDA** | las dos | azul |
+| **D2** (GPIO4) | **DC** | las dos | verde |
+| **D3** (GPIO5) | **RES** | las dos | morado |
+| **D0** (GPIO2) | **CS** | la izquierda | naranja |
+| **D1** (GPIO3) | **CS** | la derecha | marrón |
+| **D6** (GPIO21) | **BLK** | las dos | gris |
+<!-- /gen -->
+
+![Esquema eléctrico previsto de la XIAO ESP32-C3 con las dos pantallas GC9A01](img/es/c-esquema.svg)
+
+- La XIAO ESP32-C3 tiene la misma forma y los mismos rótulos que la XIAO ESP32-S3, así que el plan
+  es el mismo cable en el mismo rótulo que en A. Solo cambian los números propios del chip (GPIO).
+- Tres de esos rótulos son pines de arranque del ESP32-C3, que el chip mira al arrancar:
+  D0, D8 y D9. La entrada de una pantalla no debería molestarlos, pero es lo primero que habrá que
+  comprobar cuando exista el firmware.
+- D6 lleva también los mensajes de arranque del chip, así que se espera el mismo destello de la luz
+  que en A.
+- Todavía no se sabe si un solo C3 puede mover las dos pantallas con fluidez.
 
 </details>
 
@@ -292,6 +317,130 @@ No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
 | ESP32-P4-WIFI6-Touch-LCD-4C | 2 | Una placa con su propia pantalla redonda táctil. Una para cada ojo, sincronizadas entre sí. |
 
 No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
+
+</details>
+
+## El sistema entero
+
+Los ojos funcionan solo con una placa y dos pantallas. Este mapa enseña todo lo que se le puede ir
+añadiendo a la máscara:
+
+![Mapa del sistema: en el centro, la placa de las pantallas; alrededor, las dos pantallas, los sensores, las placas de seguimiento de ojos, el mando y el móvil u ordenador](img/es/sistema.svg)
+
+En verde («hoy»), lo que el firmware ya hace: mover las dos pantallas, y se instala por USB. En
+naranja («más adelante»), los planes. **Ninguno de los planes tiene firmware todavía.** Están
+dibujados para que los pines queden reservados y se vea dónde irá cada pieza.
+
+Los dibujos de los añadidos están hechos para las placas XIAO. En otra placa, como la de la
+combinación B, sus pines están por decidir: no los copies por su número de GPIO, porque en esa
+placa pueden estar ya ocupados. Abre el que quieras:
+
+<details>
+<summary><b>Sensores: giroscopio y sensor de luz</b> (previsto)</summary>
+
+> **Aún no hay firmware.** El plan: un giroscopio para que los ojos sigan el movimiento de la cabeza
+> y un sensor de luz para que las pupilas y el brillo de las pantallas reaccionen a la luz que hay
+> alrededor. Las piezas y los pines pueden cambiar antes de que funcione.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Módulo BMI160, giroscopio y acelerómetro, I²C | 1 | Tiene que ir bien sujeto a la máscara, en cualquier sitio. |
+| Módulo sensor de luz BH1750 o VEML7700, I²C | 1 | Tiene que ver la luz de fuera de la máscara, no la de las pantallas. |
+| Cable fino | 4 colores | El mismo cable que para las pantallas. |
+
+![Cableado del giroscopio y del sensor de luz a la placa](img/es/sensores.svg)
+
+<!-- gen:anadido-sensores -->
+| Pin de la placa | A qué pin va | Cable en el dibujo | Sentido | Para qué sirve |
+|---|---|---|---|---|
+| **3V3** | **VIN** (giroscopio), **CS** (giroscopio), **VCC** (sensor de luz) | rojo | alimentación | Alimenta los dos sensores con 3,3 V. En el giroscopio va también a CS, que así se queda hablando por I²C. |
+| **GND** | **GND** (giroscopio), **SAO** (giroscopio), **GND** (sensor de luz), **ADDR** (sensor de luz) | negro | alimentación | Masa común de la placa y los sensores. SAO y ADDR a masa dejan fija la dirección de cada sensor en el bus. |
+| **D5** (GPIO6) | **SCL** (giroscopio, sensor de luz) | turquesa | placa → sensores | Reloj del bus I²C. Lo comparten los dos sensores. |
+| **D4** (GPIO5) | **SDA** (giroscopio, sensor de luz) | rosa | en los dos sentidos | Datos del bus I²C: la placa pregunta y cada sensor contesta. Lo comparten los dos. |
+<!-- /gen -->
+
+- Los dos sensores cuelgan de los mismos cuatro cables. Puedes poner uno, el otro o los dos.
+- En el giroscopio, CS va a 3V3 y SAO va a GND. En el sensor de luz BH1750, ADDR va a GND. Son los
+  pines que eligen cómo habla el sensor y con qué dirección: si se quedan al aire, puede que el
+  sensor no conteste. Lo más cómodo es hacer esos puentes en el propio módulo, con un trocito de
+  cable hasta su pin de alimentación o de masa.
+- Si tu módulo no tiene alguno de esos pines (el VEML7700 no tiene ADDR), no hay que hacer nada.
+  Cualquier otro pin que tenga, como INT, se queda sin conectar.
+- Los nombres de los pines cambian de un módulo a otro: la alimentación puede llamarse VIN, VCC o
+  3V3. Guíate por el nombre, igual que con las pantallas. Si tu módulo tiene a la vez VIN y 3V3,
+  usa solo el 3V3 y deja VIN sin conectar.
+- Aliméntalos desde 3V3, no desde 5V.
+- En una XIAO ESP32-C3 los rótulos impresos en la placa son los mismos.
+
+</details>
+
+<details>
+<summary><b>Seguimiento de ojos: las placas que miran tus ojos</b> (previsto)</summary>
+
+> **Aún no hay firmware.** El plan: una placa pequeña con cámara, dentro de la máscara, mira uno de
+> tus ojos y le dice a la placa de las pantallas hacia dónde miras, para que los ojos de la máscara
+> se muevan como los tuyos y parpadeen cuando parpadeas. Con una segunda placa para el otro ojo se
+> pueden copiar los guiños. Las piezas y los pines pueden cambiar antes de que funcione.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Seeed Studio XIAO ESP32-S3 Sense | 1 o 2 | La que tiene conector de cámara. Una por cada ojo que quieras seguir. |
+| Cámara y luz infrarroja | Sin decidir | La cámara que se vende con la placa es para fotos normales. No está decidido qué cámara ni qué luz se usarán. |
+| Cable fino | 2 o 3 colores | Un cable de datos por placa, y la masa. |
+| Resistencia de 1 kΩ | 1 por cable de datos | Recomendada. Va en serie, en cualquier punto del cable de datos: evita que una placa encendida alimente por ese cable a otra que está apagada. |
+
+![Cableado previsto de las placas de seguimiento a la placa de las pantallas](img/es/seguimiento.svg)
+
+<!-- gen:anadido-seguimiento -->
+| Pin de la placa | A qué pin va | Cable en el dibujo | Sentido | Para qué sirve |
+|---|---|---|---|---|
+| **D7** (GPIO44) | **D6 (TX)** (placa de seguimiento) | verde lima | seguimiento → placa | Por aquí llega la mirada: dónde está la pupila y si el ojo está abierto. |
+| **D9** (GPIO8) | **D6 (TX)** (segunda placa) | azul claro | segunda placa → placa | Lo mismo, del otro ojo. Con las dos se pueden copiar los guiños. |
+| **GND** | **GND** (placa de seguimiento, segunda placa) | negro | referencia | Masa común de las placas: sin ella los datos no se entienden. |
+<!-- /gen -->
+
+- Cada placa se alimenta por su propio USB, por ejemplo desde una batería externa con dos salidas.
+  No unas los pines 5V ni 3V3 de dos placas.
+- No pongas LED infrarrojos cerca del ojo por tu cuenta. La luz infrarroja no se ve y no hace
+  parpadear, así que si es demasiada hace daño sin avisar. Esta guía dirá la pieza, la corriente
+  y la distancia cuando estén calculadas.
+- La segunda placa está prevista solo si la placa de las pantallas es un ESP32-S3. En una XIAO
+  ESP32-C3 ese rótulo es también el pin BOOT.
+
+</details>
+
+<details>
+<summary><b>Mando y guante</b> (previsto)</summary>
+
+> **Aún no hay firmware.** El plan: un mando pequeño en la mano, o contactos en los dedos de un
+> guante, para cambiar de expresión sin tocar el móvil. Habla con la máscara por radio, así que no
+> va ningún cable de la mano a la máscara. Las piezas y los pines pueden cambiar antes de que
+> funcione.
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Seeed Studio XIAO ESP32-C3 | 1 | Hay que enchufarle su antena pequeña para que la radio llegue. |
+| Pulsadores | 3 | En un guante: un contacto en tres dedos y otro en el pulgar. |
+| Batería de litio de 3,7 V, de una celda | 1 | Que lleve circuito de protección (las que se venden con cables y conector suelen llevarlo). Soldada a los pads de batería de debajo de la placa, que la carga por USB. Comprueba la polaridad en [la página de Seeed](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) antes de soldar. |
+| Cable fino | 4 colores | |
+
+![Cableado previsto del mando: una XIAO ESP32-C3 con tres botones](img/es/mando.svg)
+
+<!-- gen:anadido-mando -->
+| Pin de la placa | A qué pin va | Cable en el dibujo | Sentido | Para qué sirve |
+|---|---|---|---|---|
+| **D1** (GPIO3) | **A** (botón 1) | naranja | botón → placa | Al pulsar el botón 1, este pin queda unido a masa. También despierta al mando. |
+| **D2** (GPIO4) | **A** (botón 2) | verde | botón → placa | Lo mismo para el botón 2. |
+| **D3** (GPIO5) | **A** (botón 3) | morado | botón → placa | Lo mismo para el botón 3. |
+| **GND** | **B** (botón 1, botón 2, botón 3) | negro | referencia | La otra pata de los tres botones. |
+<!-- /gen -->
+
+- Está previsto que cada botón haga tres cosas: pulsación corta, pulsación larga y doble pulsación.
+- Los botones van a pines que pueden despertar al chip, para que el mando duerma entre pulsaciones
+  y la batería dure.
+- Deja D0, D8 y D9 sin botones: el chip los mira al arrancar, y un botón pulsado ahí podría
+  impedirle arrancar.
+- La placa no puede medir su propia batería. Cómo enseñar lo que queda está sin diseñar.
 
 </details>
 
@@ -346,17 +495,6 @@ en la máscara.
 | Pinzas | Los contactos son pequeños. |
 | Polímetro | Opcional, pero encuentra un cable mal puesto o roto en segundos. |
 | Un ordenador con Chrome o Edge | Para instalar el firmware desde el navegador. Con esptool, cualquier ordenador con Python. |
-
-### Más adelante
-
-Nada de esto funciona todavía y todo puede cambiar. Está aquí para que sepas qué pines se están
-reservando.
-
-| Para qué | Pieza prevista | Dónde se conectará |
-|---|---|---|
-| Ojos que siguen el movimiento de la cabeza | Giroscopio (BMI160) | I²C en D4 y D5 |
-| Seguimiento de ojos | Una segunda XIAO ESP32-S3 Sense con cámara infrarroja | UART en D7 |
-| Botones y guante para cambiar de expresión | Placas ESP32-C3 pequeñas, sin cables | Sin cables |
 
 ## Cómo comparten los cables las dos pantallas
 

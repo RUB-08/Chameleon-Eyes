@@ -63,7 +63,9 @@ Izquierda y derecha son vistas desde fuera, mirando a la máscara, como en el ed
 izquierdo es la pantalla que ves a tu izquierda (delante del ojo derecho de quien la lleva).
 
 La **[guía de montaje](hardware/README.es.md)** tiene las listas de piezas, los dibujos paso a paso, el
-esquema eléctrico y otras placas que valen con el mismo firmware.
+esquema eléctrico y otras placas que valen con el mismo firmware. También enseña
+[lo que viene después](hardware/README.es.md#el-sistema-entero): giroscopio, sensor de luz, seguimiento
+de ojos y mando, todavía sin firmware.
 
 **Instalar el firmware**, de una de estas dos formas:
 

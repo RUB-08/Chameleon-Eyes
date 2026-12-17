@@ -78,12 +78,115 @@
                   ["47", 47], ["21", 21], ["20", 20], ["19", 19], ["G", null], ["G", null]],
       "vcc": ["izquierda", 0],
       "gnd": ["derecha", 0]
+    },
+    "xiao_c3": {
+      "nombre": "Seeed Studio XIAO ESP32-C3",
+      "corto": "XIAO ESP32-C3",
+      "chip": "ESP32-C3",
+      "botones": false,
+      "orientacion": "usb-arriba",
+      "como": "xiao_s3",
+      "izquierda": [["D0", 2], ["D1", 3], ["D2", 4], ["D3", 5], ["D4", 6], ["D5", 7], ["D6", 21]],
+      "derecha": [["5V", null], ["GND", null], ["3V3", null], ["D10", 10], ["D9", 9], ["D8", 8], ["D7", 20]],
+      "vcc": ["derecha", 2],
+      "gnd": ["derecha", 1]
+    }
+  },
+  "anadidos": {
+    "seguimiento": {
+      "placa": "xiao_s3",
+      "modulos": [
+        {"id": "ojo1", "es_placa": "xiao_s3",
+         "nombre": {"es": "Placa de seguimiento: XIAO ESP32-S3 Sense", "en": "Eye-tracking board: XIAO ESP32-S3 Sense"},
+         "corto": {"es": "placa de seguimiento", "en": "tracking board"}, "pines": ["GND", "D6 (TX)"]},
+        {"id": "ojo2", "es_placa": "xiao_s3",
+         "nombre": {"es": "Segunda placa, para el otro ojo (opcional)", "en": "Second board, for the other eye (optional)"},
+         "corto": {"es": "segunda placa", "en": "second board"}, "pines": ["GND", "D6 (TX)"]}
+      ],
+      "cables": [
+        {"id": "rx1", "pin": "D7", "etq": "RX", "color": "#5f9a16", "color_nombre": {"es": "verde lima", "en": "lime green"},
+         "sentido": {"es": "seguimiento → placa", "en": "tracking board → board"},
+         "corto": {"es": "la mirada de un ojo, por UART", "en": "the gaze of one eye, over UART"},
+         "para": {"es": "Por aquí llega la mirada: dónde está la pupila y si el ojo está abierto.", "en": "The gaze arrives here: where the pupil is and whether the eye is open."},
+         "a": [["ojo1", "D6 (TX)"]]},
+        {"id": "rx2", "pin": "D9", "etq": "RX 2", "color": "#0e7fb8", "color_nombre": {"es": "azul claro", "en": "light blue"},
+         "sentido": {"es": "segunda placa → placa", "en": "second board → board"},
+         "corto": {"es": "la mirada del otro ojo (opcional)", "en": "the gaze of the other eye (optional)"},
+         "para": {"es": "Lo mismo, del otro ojo. Con las dos se pueden copiar los guiños.", "en": "The same, from the other eye. With both, winks can be copied."},
+         "a": [["ojo2", "D6 (TX)"]]},
+        {"id": "gnd", "pin": "GND", "etq": "GND", "color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"},
+         "sentido": {"es": "referencia", "en": "reference"},
+         "corto": {"es": "masa común", "en": "common ground"},
+         "para": {"es": "Masa común de las placas: sin ella los datos no se entienden.", "en": "Common ground of the boards: without it the data cannot be read."},
+         "a": [["ojo1", "GND"], ["ojo2", "GND"]]}
+      ]
+    },
+    "mando": {
+      "placa": "xiao_c3",
+      "modulos": [
+        {"id": "b1", "nombre": {"es": "Botón 1", "en": "Button 1"}, "corto": {"es": "botón 1", "en": "button 1"}, "pines": ["A", "B"]},
+        {"id": "b2", "nombre": {"es": "Botón 2", "en": "Button 2"}, "corto": {"es": "botón 2", "en": "button 2"}, "pines": ["A", "B"]},
+        {"id": "b3", "nombre": {"es": "Botón 3", "en": "Button 3"}, "corto": {"es": "botón 3", "en": "button 3"}, "pines": ["A", "B"]}
+      ],
+      "cables": [
+        {"id": "b1", "pin": "D1", "etq": "B1", "color": "#f07a1a", "color_nombre": {"es": "naranja", "en": "orange"},
+         "sentido": {"es": "botón → placa", "en": "button → board"},
+         "corto": {"es": "botón 1", "en": "button 1"},
+         "para": {"es": "Al pulsar el botón 1, este pin queda unido a masa. También despierta al mando.", "en": "Pressing button 1 joins this pin to ground. It also wakes the remote up."},
+         "a": [["b1", "A"]]},
+        {"id": "b2", "pin": "D2", "etq": "B2", "color": "#1e9e57", "color_nombre": {"es": "verde", "en": "green"},
+         "sentido": {"es": "botón → placa", "en": "button → board"},
+         "corto": {"es": "botón 2", "en": "button 2"},
+         "para": {"es": "Lo mismo para el botón 2.", "en": "The same for button 2."},
+         "a": [["b2", "A"]]},
+        {"id": "b3", "pin": "D3", "etq": "B3", "color": "#8a45c2", "color_nombre": {"es": "morado", "en": "purple"},
+         "sentido": {"es": "botón → placa", "en": "button → board"},
+         "corto": {"es": "botón 3", "en": "button 3"},
+         "para": {"es": "Lo mismo para el botón 3.", "en": "The same for button 3."},
+         "a": [["b3", "A"]]},
+        {"id": "gnd", "pin": "GND", "etq": "GND", "color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"},
+         "sentido": {"es": "referencia", "en": "reference"},
+         "corto": {"es": "masa, la otra pata de cada botón", "en": "ground, the other leg of each button"},
+         "para": {"es": "La otra pata de los tres botones.", "en": "The other leg of the three buttons."},
+         "a": [["b1", "B"], ["b2", "B"], ["b3", "B"]]}
+      ]
+    },
+    "sensores": {
+      "placa": "xiao_s3",
+      "modulos": [
+        {"id": "giro", "nombre": {"es": "Giroscopio BMI160", "en": "BMI160 gyroscope"},
+         "corto": {"es": "giroscopio", "en": "gyroscope"}, "pines": ["VIN", "GND", "SCL", "SDA", "CS", "SAO"]},
+        {"id": "luz", "nombre": {"es": "Sensor de luz BH1750 o VEML7700", "en": "BH1750 or VEML7700 light sensor"},
+         "corto": {"es": "sensor de luz", "en": "light sensor"}, "pines": ["VCC", "GND", "SCL", "SDA", "ADDR"]}
+      ],
+      "cables": [
+        {"id": "vcc", "pin": "3V3", "etq": "3V3", "color": "#d62828", "color_nombre": {"es": "rojo", "en": "red"},
+         "sentido": {"es": "alimentación", "en": "power"},
+         "corto": {"es": "3,3 V para los dos sensores", "en": "3.3 V for both sensors"},
+         "para": {"es": "Alimenta los dos sensores con 3,3 V. En el giroscopio va también a CS, que así se queda hablando por I²C.", "en": "Powers both sensors with 3.3 V. On the gyroscope it also goes to CS, which keeps it talking over I²C."},
+         "a": [["giro", "VIN"], ["giro", "CS"], ["luz", "VCC"]]},
+        {"id": "gnd", "pin": "GND", "etq": "GND", "color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"},
+         "sentido": {"es": "alimentación", "en": "power"},
+         "corto": {"es": "masa, el negativo", "en": "ground, the negative"},
+         "para": {"es": "Masa común de la placa y los sensores. SAO y ADDR a masa dejan fija la dirección de cada sensor en el bus.", "en": "Common ground of the board and the sensors. SAO and ADDR to ground fix the address of each sensor on the bus."},
+         "a": [["giro", "GND"], ["giro", "SAO"], ["luz", "GND"], ["luz", "ADDR"]]},
+        {"id": "scl", "pin": "D5", "etq": "SCL", "color": "#12908e", "color_nombre": {"es": "turquesa", "en": "teal"},
+         "sentido": {"es": "placa → sensores", "en": "board → sensors"},
+         "corto": {"es": "reloj del I²C", "en": "I²C clock"},
+         "para": {"es": "Reloj del bus I²C. Lo comparten los dos sensores.", "en": "Clock of the I²C bus. Shared by both sensors."},
+         "a": [["giro", "SCL"], ["luz", "SCL"]]},
+        {"id": "sda", "pin": "D4", "etq": "SDA", "color": "#c2347f", "color_nombre": {"es": "rosa", "en": "pink"},
+         "sentido": {"es": "en los dos sentidos", "en": "both ways"},
+         "corto": {"es": "datos del I²C", "en": "I²C data"},
+         "para": {"es": "Datos del bus I²C: la placa pregunta y cada sensor contesta. Lo comparten los dos.", "en": "Data of the I²C bus: the board asks and each sensor answers. Shared by both."},
+         "a": [["giro", "SDA"], ["luz", "SDA"]]}
+      ]
     }
   },
   "combinaciones": [
     {"id": "a", "placa": "xiao_s3", "estado": "hoy"},
     {"id": "b", "placa": "devkitc1", "estado": "hoy"},
-    {"id": "c", "placa": null, "estado": "pronto"},
+    {"id": "c", "placa": "xiao_c3", "estado": "pronto"},
     {"id": "d", "placa": null, "estado": "pronto"},
     {"id": "e", "placa": null, "estado": "pronto"}
   ]

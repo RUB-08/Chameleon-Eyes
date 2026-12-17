@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 765" width="880" height="765" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Eye tracking: camera boards to the display board">
+<title>Eye tracking: camera boards to the display board</title>
+<rect width="880" height="765" fill="#f7f5ef"/>
+<text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">Eye tracking: camera boards to the display board</text>
+<text x="40" y="66" font-size="14.5" fill="#1d2430">Each camera board watches one eye and sends where it looks through a single wire.</text>
+<text x="40" y="90" font-size="13.5" fill="#a8480f" font-weight="700">Plan: there is no firmware for this yet. Pins and parts may change.</text>
+<path d="M264.9 504L264.9 415Q264.9 408 271.9 408L621 408Q628 408 628 401L628 352Q628 345 621 345L539 345" fill="none" stroke="#5f9a16" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539 285L637 285Q644 285 644 292L644 419Q644 426 651 426L685.7 426Q692.7 426 692.7 433L692.7 504" fill="none" stroke="#0e7fb8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M187.6 504L187.6 451Q187.6 444 194.6 444L653 444Q660 444 660 437L660 202Q660 195 653 195L539 195" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615.4 444L615.4 504" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M264.9 417V504" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M264.9 417V504" fill="none" stroke="#5f9a16" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M628 399V354" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M628 399V354" fill="none" stroke="#5f9a16" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M644 417V294" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M644 417V294" fill="none" stroke="#0e7fb8" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M692.7 435V504" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M692.7 435V504" fill="none" stroke="#0e7fb8" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M187.6 453V504" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M187.6 453V504" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M615.4 448V504" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M615.4 448V504" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M660 435V204" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M660 435V204" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="615.4" cy="444" r="5.2" fill="#1e1e1e" stroke="#f7f5ef" stroke-width="1.2"/>
+<rect x="335" y="132" width="210" height="246" fill="#22262d" rx="16"/>
+<rect x="407" y="118" width="66" height="58" fill="#cfd3d9" rx="10" stroke="#8b929b" stroke-width="1"/>
+<text x="440" y="152" font-size="12.5" fill="#2b3038" text-anchor="middle" font-weight="700">USB-C</text>
+<rect x="385" y="141" width="16" height="11" fill="#e9e9e9" rx="2"/>
+<text x="373" y="151.5" font-size="12.5" fill="#c4ccd6" text-anchor="middle">R</text>
+<rect x="479" y="141" width="16" height="11" fill="#e9e9e9" rx="2"/>
+<text x="507" y="151.5" font-size="12.5" fill="#c4ccd6" text-anchor="middle">B</text>
+<rect x="394" y="206" width="92" height="116" fill="#cfd3d9" rx="7" stroke="#8b929b" stroke-width="1"/>
+<text x="440" y="259" font-size="15" fill="#2b3038" text-anchor="middle" font-weight="700">XIAO</text>
+<text x="440" y="278" font-size="12.5" fill="#2b3038" text-anchor="middle">ESP32-S3</text>
+<rect x="332" y="158" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="169.5" font-size="13" fill="#8f9bab">D0</text>
+<rect x="332" y="188" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="199.5" font-size="13" fill="#8f9bab">D1</text>
+<rect x="332" y="218" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="229.5" font-size="13" fill="#8f9bab">D2</text>
+<rect x="332" y="248" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="259.5" font-size="13" fill="#8f9bab">D3</text>
+<rect x="332" y="278" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="289.5" font-size="13" fill="#8f9bab">D4</text>
+<rect x="332" y="308" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="319.5" font-size="13" fill="#8f9bab">D5</text>
+<rect x="332" y="338" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="349.5" font-size="13" fill="#8f9bab">D6</text>
+<rect x="530" y="158" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="169.5" font-size="13" fill="#8f9bab" text-anchor="end">5V</text>
+<rect x="530" y="188" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="539" cy="195" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="523" y="199.5" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">GND</text>
+<rect x="530" y="218" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="229.5" font-size="13" fill="#8f9bab" text-anchor="end">3V3</text>
+<rect x="530" y="248" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="259.5" font-size="13" fill="#8f9bab" text-anchor="end">D10</text>
+<rect x="530" y="278" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="539" cy="285" r="3.8" fill="#0e7fb8" stroke="#1d2430" stroke-width="0.8"/>
+<text x="523" y="289.5" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">D9</text>
+<rect x="530" y="308" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="319.5" font-size="13" fill="#8f9bab" text-anchor="end">D8</text>
+<rect x="530" y="338" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="539" cy="345" r="3.8" fill="#5f9a16" stroke="#1d2430" stroke-width="0.8"/>
+<text x="523" y="349.5" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">D7</text>
+<rect x="159.6" y="496" width="133.3" height="46" fill="#27405e" rx="9"/>
+<rect x="180.6" y="492" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="187.6" cy="505" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="187.6" y="534" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="257.9" y="492" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="264.9" cy="505" r="3.8" fill="#5f9a16" stroke="#1d2430" stroke-width="0.8"/>
+<text x="264.9" y="534" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">D6 (TX)</text>
+<text x="226.3" y="568" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">Eye-tracking board: XIAO ESP32-S3 Sense</text>
+<rect x="587.4" y="496" width="133.3" height="46" fill="#27405e" rx="9"/>
+<rect x="608.4" y="492" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="615.4" cy="505" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="615.4" y="534" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="685.7" y="492" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="692.7" cy="505" r="3.8" fill="#0e7fb8" stroke="#1d2430" stroke-width="0.8"/>
+<text x="692.7" y="534" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">D6 (TX)</text>
+<text x="654" y="568" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">Second board, for the other eye (optional)</text>
+<rect x="557" y="336" width="29.8" height="18" fill="#5f9a16" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="571.9" y="349.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">RX</text>
+<rect x="250.6" y="466" width="28.7" height="18" fill="#5f9a16" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="264.9" y="479.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">D7</text>
+<rect x="557" y="276" width="43" height="18" fill="#0e7fb8" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="578.5" y="289.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">RX 2</text>
+<rect x="678.4" y="466" width="28.7" height="18" fill="#0e7fb8" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="692.7" y="479.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">D9</text>
+<rect x="557" y="186" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="576.8" y="199.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="167.7" y="466" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="187.6" y="479.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="595.5" y="466" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="615.4" y="479.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<path d="M40 609.5H64" fill="none" stroke="#5f9a16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="614" font-size="13" fill="#1d2430"><tspan font-weight="700">RX</tspan><tspan dx="7">the gaze of one eye, over UART</tspan></text>
+<path d="M440 609.5H464" fill="none" stroke="#0e7fb8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="473" y="614" font-size="13" fill="#1d2430"><tspan font-weight="700">RX 2</tspan><tspan dx="7">the gaze of the other eye (optional)</tspan></text>
+<path d="M40 635.5H64" fill="none" stroke="#1e1e1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="640" font-size="13" fill="#1d2430"><tspan font-weight="700">GND</tspan><tspan dx="7">common ground</tspan></text>
+<text x="40" y="676" font-size="13" fill="#5d6673">Wires only join where there is a dot. If they cross without a dot, they do not touch.</text>
+<text x="40" y="697" font-size="13" fill="#5d6673">Above: the board of the displays. Below: only the two pins of each camera board that are used.</text>
+<text x="40" y="718" font-size="13" fill="#5d6673">Each board is powered through its own USB port. Do not join the 5V or 3V3 pins of two boards.</text>
+<text x="40" y="739" font-size="13" fill="#5d6673">Camera and infrared light are not decided. Do not add infrared LEDs near the eye on your own.</text>
+</svg>

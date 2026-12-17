@@ -29,7 +29,7 @@ says the same in text.
 |---|---|---|---|
 | **A** | Seeed Studio XIAO ESP32-S3 (plain or Sense) | 2 × GC9A01, round, 1.28", 240 × 240 | Supported by today's firmware. Not tried on a board yet. |
 | **B** | Another ESP32-S3 board with 8 MB of PSRAM, for example ESP32-S3-DevKitC-1 N16R8 | 2 × GC9A01, round, 1.28", 240 × 240 | Same firmware file as A, wired by GPIO number. Not tried on a board yet. |
-| **C** | ESP32-C3 board, small and cheap | 2 × GC9A01, round, 1.28", 240 × 240 | Coming later. No firmware yet. |
+| **C** | Seeed Studio XIAO ESP32-C3, small and cheap | 2 × GC9A01, round, 1.28", 240 × 240 | Coming later. No firmware yet. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, round, 1.85" | Coming later. No firmware yet. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Built into each board | Coming later. No firmware yet. |
 
@@ -247,19 +247,42 @@ Use a **3V3** pin, not 5V: not every display module accepts 5 V.
 </details>
 
 <details>
-<summary><b>C. ESP32-C3 board + 2 × GC9A01 1.28"</b> (coming later)</summary>
+<summary><b>C. XIAO ESP32-C3 + 2 × GC9A01 1.28"</b> (coming later)</summary>
 
 > **No firmware yet.** Today's firmware does not start on an ESP32-C3: it needs the 8 MB of PSRAM
-> of the boards in A and B, and a C3 has none. A version for the C3 is planned. Its pins are not
-> decided and the parts may change before it works, so do not buy anything for this project from
-> this list yet.
+> of the boards in A and B, and a C3 has none. A version for the C3 is planned. The drawings show
+> where the wires are expected to go; pins and parts may change before it works.
 
 | Part | How many | Notes |
 |---|---|---|
-| ESP32-C3 board, for example XIAO ESP32-C3 or ESP32-C3 SuperMini | Not decided | Smaller and cheaper than an ESP32-S3, with much less memory. Whether one board drives both displays or each display gets its own board is not decided. |
+| Seeed Studio XIAO ESP32-C3 | 1 | Cheaper than the XIAO ESP32-S3, with a slower chip and much less memory. Other ESP32-C3 boards, such as the SuperMini, have their pins in other places: there is no drawing for them yet. |
 | Round GC9A01 display, 1.28", 240 × 240, SPI | 2 | The same displays as in A and B. |
 
-There is no wiring drawing until there is firmware to check it against.
+![Planned wiring of the XIAO ESP32-C3 with the two GC9A01 displays](img/en/c-general.svg)
+
+<!-- gen:cables-c -->
+| Board pin | Display pin | Which display | Wire in the drawings |
+|---|---|---|---|
+| **3V3** | **VCC** | both | red |
+| **GND** | **GND** | both | black |
+| **D8** (GPIO8) | **SCL** | both | yellow |
+| **D10** (GPIO10) | **SDA** | both | blue |
+| **D2** (GPIO4) | **DC** | both | green |
+| **D3** (GPIO5) | **RES** | both | purple |
+| **D0** (GPIO2) | **CS** | left | orange |
+| **D1** (GPIO3) | **CS** | right | brown |
+| **D6** (GPIO21) | **BLK** | both | grey |
+<!-- /gen -->
+
+![Planned schematic of the XIAO ESP32-C3 with the two GC9A01 displays](img/en/c-esquema.svg)
+
+- The XIAO ESP32-C3 has the same shape and the same labels as the XIAO ESP32-S3, so the plan is the
+  same wire on the same label as in A. Only the chip's own numbers (GPIO) are different.
+- Three of those labels are strapping pins of the ESP32-C3, which the chip reads when it starts:
+  D0, D8 and D9. A display input should not disturb them, but it is the first thing to check when
+  the firmware exists.
+- D6 also carries the chip's start-up messages, so expect the same flash of the backlight as in A.
+- Whether one C3 can move both displays smoothly is not known yet.
 
 </details>
 
@@ -290,6 +313,128 @@ There is no wiring drawing until there is firmware to check it against.
 | ESP32-P4-WIFI6-Touch-LCD-4C | 2 | A board with its own round touch display. One for each eye, kept in step with each other. |
 
 There is no wiring drawing until there is firmware to check it against.
+
+</details>
+
+## The whole system
+
+The eyes work with just a board and two displays. This map shows everything the mask can grow
+into:
+
+![System map: the display board in the centre; around it, the two displays, the sensors, the eye tracking boards, the remote and the phone or computer](img/en/sistema.svg)
+
+In green ("today"), what the firmware already does: drive the two displays, and it is installed
+over USB. In orange ("later"), the plans. **None of the plans has firmware yet.** They are drawn
+so that the pins stay reserved and you can see where each part will go.
+
+The add-on drawings are made for XIAO boards. On another board, like the one in combination B,
+their pins are not decided yet: do not copy them by GPIO number, because on that board they may
+already be in use. Open the one you want:
+
+<details>
+<summary><b>Sensors: gyroscope and light sensor</b> (planned)</summary>
+
+> **No firmware yet.** The plan: a gyroscope so that the eyes follow the movement of the head, and a
+> light sensor so that the pupils and the brightness of the displays react to the light around
+> you. Parts and pins may change before it works.
+
+| Part | How many | Notes |
+|---|---|---|
+| BMI160 gyroscope and accelerometer module, I²C | 1 | It has to be fixed firmly to the mask, anywhere. |
+| Light sensor module, BH1750 or VEML7700, I²C | 1 | It has to see the light outside the mask, not the light of the displays. |
+| Thin wire | 4 colours | The same wire as for the displays. |
+
+![Wiring of the gyroscope and the light sensor to the board](img/en/sensores.svg)
+
+<!-- gen:anadido-sensores -->
+| Board pin | Goes to pin | Wire in the drawing | Direction | What it does |
+|---|---|---|---|---|
+| **3V3** | **VIN** (gyroscope), **CS** (gyroscope), **VCC** (light sensor) | red | power | Powers both sensors with 3.3 V. On the gyroscope it also goes to CS, which keeps it talking over I²C. |
+| **GND** | **GND** (gyroscope), **SAO** (gyroscope), **GND** (light sensor), **ADDR** (light sensor) | black | power | Common ground of the board and the sensors. SAO and ADDR to ground fix the address of each sensor on the bus. |
+| **D5** (GPIO6) | **SCL** (gyroscope, light sensor) | teal | board → sensors | Clock of the I²C bus. Shared by both sensors. |
+| **D4** (GPIO5) | **SDA** (gyroscope, light sensor) | pink | both ways | Data of the I²C bus: the board asks and each sensor answers. Shared by both. |
+<!-- /gen -->
+
+- Both sensors hang from the same four wires. You can fit one, the other or both.
+- On the gyroscope, CS goes to 3V3 and SAO goes to GND. On the BH1750 light sensor, ADDR goes to
+  GND. These pins set how the sensor talks and which address it answers to: left floating, the
+  sensor may not answer. The easiest way is to make those links on the module itself, with a short
+  piece of wire to its own power or ground pin.
+- If your module lacks one of those pins (the VEML7700 has no ADDR), there is nothing to do. Any
+  other pin it has, such as INT, stays unconnected.
+- Pin names differ between modules: power can be called VIN, VCC or 3V3. Go by the name, as with
+  the displays. If your module has both VIN and 3V3, use only 3V3 and leave VIN unconnected.
+- Power them from 3V3, not from 5V.
+- On a XIAO ESP32-C3 the labels printed on the board are the same.
+
+</details>
+
+<details>
+<summary><b>Eye tracking: the boards that watch your eyes</b> (planned)</summary>
+
+> **No firmware yet.** The plan: a small board with a camera, inside the mask, looks at one of your
+> eyes and tells the board of the displays where you are looking, so that the eyes of the mask move
+> like yours and blink when you blink. A second board for the other eye makes winks possible.
+> Parts and pins may change before it works.
+
+| Part | How many | Notes |
+|---|---|---|
+| Seeed Studio XIAO ESP32-S3 Sense | 1 or 2 | The one with the camera connector. One for each eye you want to follow. |
+| Camera and infrared light | Not decided | The camera sold with the board is meant for normal pictures. Which camera and which light will be used is not decided. |
+| Thin wire | 2 or 3 colours | One data wire for each board, and ground. |
+| 1 kΩ resistor | 1 for each data wire | Recommended. It goes in series, anywhere along the data wire: it stops a powered board from feeding an unpowered one through that wire. |
+
+![Planned wiring of the eye-tracking boards to the board of the displays](img/en/seguimiento.svg)
+
+<!-- gen:anadido-seguimiento -->
+| Board pin | Goes to pin | Wire in the drawing | Direction | What it does |
+|---|---|---|---|---|
+| **D7** (GPIO44) | **D6 (TX)** (tracking board) | lime green | tracking board → board | The gaze arrives here: where the pupil is and whether the eye is open. |
+| **D9** (GPIO8) | **D6 (TX)** (second board) | light blue | second board → board | The same, from the other eye. With both, winks can be copied. |
+| **GND** | **GND** (tracking board, second board) | black | reference | Common ground of the boards: without it the data cannot be read. |
+<!-- /gen -->
+
+- Each board is powered through its own USB port, for example from a power bank with two outputs.
+  Do not join the 5V or 3V3 pins of two boards.
+- Do not add infrared LEDs near the eye on your own. Infrared light cannot be seen and does not
+  make you blink, so too much of it does harm without any warning. This guide will give the part,
+  the current and the distance once they are worked out.
+- The second board is planned only where the board of the displays is an ESP32-S3. On a XIAO
+  ESP32-C3 that label is also the BOOT pin.
+
+</details>
+
+<details>
+<summary><b>Remote and glove</b> (planned)</summary>
+
+> **No firmware yet.** The plan: a small remote in your hand, or contacts on the fingers of a glove,
+> to change expression without touching the phone. It talks to the mask by radio, so no wire goes
+> from the hand to the mask. Parts and pins may change before it works.
+
+| Part | How many | Notes |
+|---|---|---|
+| Seeed Studio XIAO ESP32-C3 | 1 | Its small antenna has to be plugged in for the radio to reach. |
+| Push buttons | 3 | For a glove: a contact on three fingers and one on the thumb. |
+| 3.7 V single-cell lithium battery | 1 | Pick one with a protection circuit (cells sold with wires and a connector usually have one). Soldered to the battery pads under the board, which charges it from USB. Check the polarity against [Seeed's page](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) before soldering. |
+| Thin wire | 4 colours | |
+
+![Planned wiring of the remote: a XIAO ESP32-C3 with three buttons](img/en/mando.svg)
+
+<!-- gen:anadido-mando -->
+| Board pin | Goes to pin | Wire in the drawing | Direction | What it does |
+|---|---|---|---|---|
+| **D1** (GPIO3) | **A** (button 1) | orange | button → board | Pressing button 1 joins this pin to ground. It also wakes the remote up. |
+| **D2** (GPIO4) | **A** (button 2) | green | button → board | The same for button 2. |
+| **D3** (GPIO5) | **A** (button 3) | purple | button → board | The same for button 3. |
+| **GND** | **B** (button 1, button 2, button 3) | black | reference | The other leg of the three buttons. |
+<!-- /gen -->
+
+- Each button is planned to do three things: a short press, a long press and a double press.
+- The buttons go to pins that can wake the chip up, so that the remote sleeps between presses and
+  the battery lasts.
+- Leave D0, D8 and D9 without buttons: the chip reads them when it starts, and a button held down
+  there could stop it from starting.
+- The board cannot measure its own battery. How to show what is left is not designed yet.
 
 </details>
 
@@ -344,17 +489,6 @@ into the mask.
 | Tweezers | The pads are small. |
 | Multimeter | Optional, but it finds a wrong or broken wire in seconds. |
 | A computer with Chrome or Edge | To install the firmware from the browser. With esptool, any computer with Python. |
-
-### Coming later
-
-None of this works yet and all of it may change. It is listed so that you know which pins are being
-kept free.
-
-| What for | Planned part | Where it will connect |
-|---|---|---|
-| Eyes that follow the movement of the head | Gyroscope (BMI160) | I²C on D4 and D5 |
-| Eye tracking | A second XIAO ESP32-S3 Sense with an infrared camera | UART on D7 |
-| Buttons and glove to change expression | Small ESP32-C3 boards, wireless | No wires |
 
 ## How the two displays share the wires
 

@@ -62,7 +62,9 @@ Left and right are as seen from the front, facing the mask, like in the editor: 
 the display on your left when you look at the mask (in front of the wearer's right eye).
 
 The **[build guide](hardware/README.md)** has the parts lists, step-by-step drawings, the schematic
-and other boards that work with the same firmware.
+and other boards that work with the same firmware. It also shows
+[what comes next](hardware/README.md#the-whole-system): gyroscope, light sensor, eye tracking and
+remote, with no firmware yet.
 
 **Install the firmware**, either way:
 

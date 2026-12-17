@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 762" width="880" height="762" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Sensors: gyroscope and light sensor">
+<title>Sensors: gyroscope and light sensor</title>
+<rect width="880" height="762" fill="#f7f5ef"/>
+<text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">Sensors: gyroscope and light sensor</text>
+<text x="40" y="66" font-size="14.5" fill="#1d2430">Both sensors share the same four wires (I²C bus). Fit one, the other or both.</text>
+<text x="40" y="90" font-size="13.5" fill="#a8480f" font-weight="700">Plan: there is no firmware for this yet. Pins and parts may change.</text>
+<path d="M137.7 522L137.7 415Q137.7 408 144.7 408L623.7 408Q630.7 408 630.7 401L630.7 232Q630.7 225 623.7 225L539 225" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M325.2 408L325.2 522" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M505.9 408L505.9 522" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184.6 522L184.6 433Q184.6 426 191.6 426L727.5 426Q734.5 426 734.5 433L734.5 522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372.1 426L372.1 522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M563 426L563 522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646.7 426L646.7 202Q646.7 195 639.7 195L539 195" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M231.4 522L231.4 451Q231.4 444 238.4 444L613.2 444Q620.2 444 620.2 451L620.2 522" fill="none" stroke="#12908e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M267.3 444L267.3 322Q267.3 315 274.3 315L341 315" fill="none" stroke="#12908e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M341 285L258.3 285Q251.3 285 251.3 292L251.3 455Q251.3 462 258.3 462L670.4 462Q677.4 462 677.4 469L677.4 522" fill="none" stroke="#c2347f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278.3 462L278.3 522" fill="none" stroke="#c2347f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137.7 417V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M137.7 417V522" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M325.2 412V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M325.2 412V522" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M505.9 412V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M505.9 412V522" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M630.7 399V234" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M630.7 399V234" fill="none" stroke="#d62828" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M184.6 435V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M184.6 435V522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M372.1 430V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M372.1 430V522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M563 430V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M563 430V522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M646.7 422V204" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M646.7 422V204" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M734.5 435V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M734.5 435V522" fill="none" stroke="#1e1e1e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M231.4 453V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M231.4 453V522" fill="none" stroke="#12908e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M267.3 440V324" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M267.3 440V324" fill="none" stroke="#12908e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M620.2 453V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M620.2 453V522" fill="none" stroke="#12908e" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M251.3 453V294" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M251.3 453V294" fill="none" stroke="#c2347f" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M278.3 466V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M278.3 466V522" fill="none" stroke="#c2347f" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M677.4 471V522" fill="none" stroke="#f7f5ef" stroke-width="9.1" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M677.4 471V522" fill="none" stroke="#c2347f" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="325.2" cy="408" r="5.2" fill="#d62828" stroke="#f7f5ef" stroke-width="1.2"/>
+<circle cx="505.9" cy="408" r="5.2" fill="#d62828" stroke="#f7f5ef" stroke-width="1.2"/>
+<circle cx="372.1" cy="426" r="5.2" fill="#1e1e1e" stroke="#f7f5ef" stroke-width="1.2"/>
+<circle cx="563" cy="426" r="5.2" fill="#1e1e1e" stroke="#f7f5ef" stroke-width="1.2"/>
+<circle cx="646.7" cy="426" r="5.2" fill="#1e1e1e" stroke="#f7f5ef" stroke-width="1.2"/>
+<circle cx="267.3" cy="444" r="5.2" fill="#12908e" stroke="#f7f5ef" stroke-width="1.2"/>
+<circle cx="278.3" cy="462" r="5.2" fill="#c2347f" stroke="#f7f5ef" stroke-width="1.2"/>
+<rect x="335" y="132" width="210" height="246" fill="#22262d" rx="16"/>
+<rect x="407" y="118" width="66" height="58" fill="#cfd3d9" rx="10" stroke="#8b929b" stroke-width="1"/>
+<text x="440" y="152" font-size="12.5" fill="#2b3038" text-anchor="middle" font-weight="700">USB-C</text>
+<rect x="385" y="141" width="16" height="11" fill="#e9e9e9" rx="2"/>
+<text x="373" y="151.5" font-size="12.5" fill="#c4ccd6" text-anchor="middle">R</text>
+<rect x="479" y="141" width="16" height="11" fill="#e9e9e9" rx="2"/>
+<text x="507" y="151.5" font-size="12.5" fill="#c4ccd6" text-anchor="middle">B</text>
+<rect x="394" y="206" width="92" height="116" fill="#cfd3d9" rx="7" stroke="#8b929b" stroke-width="1"/>
+<text x="440" y="259" font-size="15" fill="#2b3038" text-anchor="middle" font-weight="700">XIAO</text>
+<text x="440" y="278" font-size="12.5" fill="#2b3038" text-anchor="middle">ESP32-S3</text>
+<rect x="332" y="158" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="169.5" font-size="13" fill="#8f9bab">D0</text>
+<rect x="332" y="188" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="199.5" font-size="13" fill="#8f9bab">D1</text>
+<rect x="332" y="218" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="229.5" font-size="13" fill="#8f9bab">D2</text>
+<rect x="332" y="248" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="259.5" font-size="13" fill="#8f9bab">D3</text>
+<rect x="332" y="278" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="341" cy="285" r="3.8" fill="#c2347f" stroke="#1d2430" stroke-width="0.8"/>
+<text x="357" y="289.5" font-size="13" fill="#ffffff" font-weight="700">D4</text>
+<rect x="332" y="308" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="341" cy="315" r="3.8" fill="#12908e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="357" y="319.5" font-size="13" fill="#ffffff" font-weight="700">D5</text>
+<rect x="332" y="338" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="357" y="349.5" font-size="13" fill="#8f9bab">D6</text>
+<rect x="530" y="158" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="169.5" font-size="13" fill="#8f9bab" text-anchor="end">5V</text>
+<rect x="530" y="188" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="539" cy="195" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="523" y="199.5" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">GND</text>
+<rect x="530" y="218" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="539" cy="225" r="3.8" fill="#d62828" stroke="#1d2430" stroke-width="0.8"/>
+<text x="523" y="229.5" font-size="13" fill="#ffffff" text-anchor="end" font-weight="700">3V3</text>
+<rect x="530" y="248" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="259.5" font-size="13" fill="#8f9bab" text-anchor="end">D10</text>
+<rect x="530" y="278" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="289.5" font-size="13" fill="#8f9bab" text-anchor="end">D9</text>
+<rect x="530" y="308" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="319.5" font-size="13" fill="#8f9bab" text-anchor="end">D8</text>
+<rect x="530" y="338" width="18" height="14" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<text x="523" y="349.5" font-size="13" fill="#8f9bab" text-anchor="end">D7</text>
+<rect x="109.7" y="514" width="290.4" height="46" fill="#27405e" rx="9"/>
+<rect x="130.7" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="137.7" cy="523" r="3.8" fill="#d62828" stroke="#1d2430" stroke-width="0.8"/>
+<text x="137.7" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">VIN</text>
+<rect x="177.6" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="184.6" cy="523" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="184.6" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="224.4" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="231.4" cy="523" r="3.8" fill="#12908e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="231.4" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">SCL</text>
+<rect x="271.3" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="278.3" cy="523" r="3.8" fill="#c2347f" stroke="#1d2430" stroke-width="0.8"/>
+<text x="278.3" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">SDA</text>
+<rect x="318.2" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="325.2" cy="523" r="3.8" fill="#d62828" stroke="#1d2430" stroke-width="0.8"/>
+<text x="325.2" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">CS</text>
+<rect x="365.1" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="372.1" cy="523" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="372.1" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">SAO</text>
+<text x="254.9" y="586" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">BMI160 gyroscope</text>
+<rect x="477.9" y="514" width="284.7" height="46" fill="#27405e" rx="9"/>
+<rect x="498.9" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="505.9" cy="523" r="3.8" fill="#d62828" stroke="#1d2430" stroke-width="0.8"/>
+<text x="505.9" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">VCC</text>
+<rect x="556" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="563" cy="523" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="563" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="613.2" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="620.2" cy="523" r="3.8" fill="#12908e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="620.2" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">SCL</text>
+<rect x="670.4" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="677.4" cy="523" r="3.8" fill="#c2347f" stroke="#1d2430" stroke-width="0.8"/>
+<text x="677.4" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">SDA</text>
+<rect x="727.5" y="510" width="14" height="24" fill="#e2b84a" rx="4" stroke="#9c7b22" stroke-width="1"/>
+<circle cx="734.5" cy="523" r="3.8" fill="#1e1e1e" stroke="#1d2430" stroke-width="0.8"/>
+<text x="734.5" y="552" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">ADDR</text>
+<text x="620.2" y="586" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">BH1750 or VEML7700 light sensor</text>
+<rect x="557" y="216" width="37.6" height="18" fill="#d62828" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="575.8" y="229.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">3V3</text>
+<rect x="118.9" y="484" width="37.6" height="18" fill="#d62828" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="137.7" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">3V3</text>
+<rect x="306.4" y="484" width="37.6" height="18" fill="#d62828" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="325.2" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">3V3</text>
+<rect x="487.1" y="484" width="37.6" height="18" fill="#d62828" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="505.9" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">3V3</text>
+<rect x="557" y="186" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="576.8" y="199.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="164.7" y="484" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="184.6" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="352.2" y="484" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="372.1" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="543.2" y="484" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="563" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="714.7" y="484" width="39.7" height="18" fill="#1e1e1e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="734.5" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="283.3" y="306" width="39.7" height="18" fill="#12908e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="303.2" y="319.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">SCL</text>
+<rect x="217.1" y="484" width="28.7" height="18" fill="#12908e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="231.4" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">D5</text>
+<rect x="605.8" y="484" width="28.7" height="18" fill="#12908e" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="620.2" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">D5</text>
+<rect x="283.3" y="276" width="39.7" height="18" fill="#c2347f" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="303.2" y="289.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">SDA</text>
+<rect x="264" y="484" width="28.7" height="18" fill="#c2347f" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="278.3" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">D4</text>
+<rect x="663" y="484" width="28.7" height="18" fill="#c2347f" rx="4" stroke="#f7f5ef" stroke-width="1.5"/>
+<text x="677.4" y="497.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">D4</text>
+<path d="M40 627.5H64" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="632" font-size="13" fill="#1d2430"><tspan font-weight="700">3V3</tspan><tspan dx="7">3.3 V for both sensors</tspan></text>
+<path d="M440 627.5H464" fill="none" stroke="#1e1e1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="473" y="632" font-size="13" fill="#1d2430"><tspan font-weight="700">GND</tspan><tspan dx="7">ground, the negative</tspan></text>
+<path d="M40 653.5H64" fill="none" stroke="#12908e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="73" y="658" font-size="13" fill="#1d2430"><tspan font-weight="700">SCL</tspan><tspan dx="7">I²C clock</tspan></text>
+<path d="M440 653.5H464" fill="none" stroke="#c2347f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="473" y="658" font-size="13" fill="#1d2430"><tspan font-weight="700">SDA</tspan><tspan dx="7">I²C data</tspan></text>
+<text x="40" y="694" font-size="13" fill="#5d6673">Wires only join where there is a dot. If they cross without a dot, they do not touch.</text>
+<text x="40" y="715" font-size="13" fill="#5d6673">CS to 3V3, SAO and ADDR to GND: no pin that sets how the sensor talks is left floating. If your module lacks one, skip it.</text>
+<text x="40" y="736" font-size="13" fill="#5d6673">Pin names differ between modules (VIN, VCC or 3V3 for power): go by the name, not the position.</text>
+</svg>
