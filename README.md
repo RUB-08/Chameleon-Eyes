@@ -18,30 +18,70 @@ fursuit's screens. Free, no account, and open source.
    shape (round or rectangular).
 4. Save it with **Exportar .eyepack** (Export .eyepack): that's the file you load into the mask.
 
-The interface is in Spanish for now.
-
 Everything is saved in your browser or on your phone; nothing is uploaded to any server.
 
 ### On a phone
 
-- **Android:** [download the app](https://chameleoneyes.com/app/ojos.apk) (APK; Android will ask
+- **Android:** [download the app](https://chameleoneyes.com/app/chameleon-eyes.apk) (APK; Android will ask
   you to allow installing apps from outside the store). Works offline.
 - **iPhone and anything else:** use the web app in your browser.
 - **English or Spanish:** it follows your browser or phone language; the ES | EN buttons at the top change it.
 
 ### The mask
 
-The firmware for the boards (ESP32-S3 with two round 1.28" GC9A01 displays, and later
-ESP32-P4) **is still in development**. In the meantime, the
-**[Máscaras](https://chameleoneyes.com/editor/mascaras.html)** (Masks) panel includes a simulated mask to
-try out your `.eyepack`s: uploading them, switching expression, shine and behavior.
+The first firmware is out, for the **Seeed XIAO ESP32-S3 Sense with two round 1.28" GC9A01
+screens**: it starts with the chameleon and the eyes blink and look around on their own. It is
+installed from **[the browser](https://chameleoneyes.com/editor/instalar.html)** (Chrome or Edge on a
+computer). It still has no WiFi, remotes or packs of your own: those come next. In the meantime,
+the **[Masks](https://chameleoneyes.com/editor/mascaras.html)** panel includes a simulated mask to try
+out your `.eyepack`s: uploading them, switching expression, shine and behavior.
 
 Ideas or bugs? Open an *issue* on GitHub.
 
+## Build it yourself
+
+Everything works without chameleoneyes.com: each [release](../../releases) has the firmware, the
+Android app and the whole website.
+
+**Hardware:** a Seeed XIAO ESP32-S3 Sense (the "Sense" has the 8 MB of PSRAM the eyes need) and two
+round 1.28" GC9A01 screens (240 × 240, SPI). Both screens are wired in parallel except CS:
+
+| Screen | XIAO |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SCL / SCK | D8 |
+| SDA / MOSI | D10 |
+| DC | D2 |
+| RST | D3 |
+| CS | D0 left, D1 right |
+| BL / BLK | D6 (brightness) |
+
+Left and right are those of the person wearing the mask.
+
+**Install the firmware**, either way:
+
+- From the browser: **[Install on the board](https://chameleoneyes.com/editor/instalar.html)** (Chrome or
+  Edge on a computer, USB cable).
+- With esptool: download `chameleon-eyes-<version>-firmware-xiao_s3_gc9a01x2.bin` from the release and run
+  `pip install esptool` and `esptool.py --chip esp32s3 write_flash 0x0 chameleon-eyes-<version>-firmware-xiao_s3_gc9a01x2.bin`.
+
+If the board doesn't show up, unplug it, hold down its **B** (BOOT) button and plug it back in.
+Red and blue swapped, negative colors or noise? See the firmware README in the source code.
+
+**Host the website yourself:** unzip `chameleon-eyes-<version>-web.zip` on any static web host (any
+folder) or on your computer:
+
+```sh
+cd chameleon-eyes-web && python3 -m http.server 8000   # → http://localhost:8000
+```
+
+It brings the editor, the Masks panel, the simulator, the install page (with the firmware next to it)
+and the Android app. Installing from the browser needs `https://` or `localhost`.
+
 ## What's next
 
-- **The mask prototype is coming soon:** the first real screens (two round 1.28" displays with
-  an ESP32-S3) showing your eyes.
+- **Testing the mask prototype** with the real screens and tuning it (speed, colors).
 - Change eyes, expression and brightness from your phone over WiFi, and from the app over
   Bluetooth.
 - Eyes that move when you turn your head.

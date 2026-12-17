@@ -22,24 +22,67 @@ Todo se guarda en tu navegador o en tu móvil; no se sube nada a ningún servido
 
 ### En el móvil
 
-- **Android:** [descarga la app](https://chameleoneyes.com/app/ojos.apk) (APK; Android te pide
+- **Android:** [descarga la app](https://chameleoneyes.com/app/chameleon-eyes.apk) (APK; Android te pide
   permitir instalar apps de fuera de la tienda). Funciona sin conexión.
 - **iPhone y cualquier otro:** usa la web desde el navegador.
 - **En español o en inglés:** sigue el idioma del navegador o del móvil; los botones ES | EN de arriba lo cambian.
 
 ### La máscara
 
-El firmware para las placas (ESP32-S3 con dos pantallas redondas GC9A01 de 1,28", y más
-adelante ESP32-P4) **todavía está en desarrollo**. Mientras tanto, el panel
+Ya está el primer firmware, para la **Seeed XIAO ESP32-S3 Sense con dos pantallas redondas GC9A01
+de 1,28"**: arranca con el camaleón y los ojos parpadean y miran solos. Se instala desde
+**[el navegador](https://chameleoneyes.com/editor/instalar.html)** (Chrome o Edge en un ordenador).
+Todavía sin WiFi, mandos ni paquetes propios: es lo siguiente. Mientras tanto, el panel
 **[Máscaras](https://chameleoneyes.com/editor/mascaras.html)** trae una máscara simulada para
 probar tus `.eyepack`: subirlos, cambiar de expresión, de brillo y de comportamiento.
 
 ¿Ideas o fallos? Abre una *issue* en GitHub.
 
+## Móntalo tú
+
+Todo funciona sin chameleoneyes.com: cada [versión](../../releases) trae el firmware, la app de
+Android y la web entera.
+
+**Hardware:** una Seeed XIAO ESP32-S3 Sense (la «Sense» lleva los 8 MB de PSRAM que necesitan los
+ojos) y dos pantallas redondas GC9A01 de 1,28" (240 × 240, SPI). Las dos pantallas van en paralelo
+salvo el CS:
+
+| Pantalla | XIAO |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SCL / SCK | D8 |
+| SDA / MOSI | D10 |
+| DC | D2 |
+| RST | D3 |
+| CS | D0 la izquierda, D1 la derecha |
+| BL / BLK | D6 (brillo) |
+
+Izquierda y derecha son las de quien lleva la máscara.
+
+**Instalar el firmware**, de una de estas dos formas:
+
+- Desde el navegador: **[Instalar en la placa](https://chameleoneyes.com/editor/instalar.html)** (Chrome o
+  Edge en un ordenador, cable USB).
+- Con esptool: descarga `chameleon-eyes-<versión>-firmware-xiao_s3_gc9a01x2.bin` de la versión y ejecuta
+  `pip install esptool` y `esptool.py --chip esp32s3 write_flash 0x0 chameleon-eyes-<versión>-firmware-xiao_s3_gc9a01x2.bin`.
+
+Si la placa no aparece, desenchúfala, mantén pulsado su botón **B** (BOOT) y vuelve a enchufarla.
+¿Rojo y azul cambiados, colores en negativo o ruido? Mira el README del firmware en el código.
+
+**Alojar la web tú:** descomprime `chameleon-eyes-<versión>-web.zip` en cualquier servidor web
+estático (en cualquier carpeta) o en tu ordenador:
+
+```sh
+cd chameleon-eyes-web && python3 -m http.server 8000   # → http://localhost:8000
+```
+
+Trae el editor, el panel Máscaras, el simulador, la página de instalar (con el firmware al lado) y
+la app de Android. Instalar desde el navegador necesita `https://` o `localhost`.
+
 ## Lo que viene
 
-- **El prototipo de la máscara llega pronto:** las primeras pantallas de verdad (dos pantallas
-  redondas de 1,28" con un ESP32-S3) mostrando tus ojos.
+- **Probar el prototipo de la máscara** con las pantallas de verdad y ajustarlo (velocidad, colores).
 - Cambiar de ojos, expresión y brillo desde el móvil por WiFi, y desde la app por Bluetooth.
 - Ojos que se mueven al girar la cabeza.
 - Mandos y guantes para cambiar de expresión sin quitarte la máscara.
