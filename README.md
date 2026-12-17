@@ -43,8 +43,9 @@ Ideas or bugs? Open an *issue* on GitHub.
 Everything works without chameleoneyes.com: each [release](../../releases) has the firmware, the
 Android app and the whole website.
 
-**Hardware:** a Seeed XIAO ESP32-S3 Sense (the "Sense" has the 8 MB of PSRAM the eyes need) and two
-round 1.28" GC9A01 screens (240 × 240, SPI). Both screens are wired in parallel except CS:
+**Hardware:** a Seeed XIAO ESP32-S3 (the plain one or the Sense: both have the 8 MB of PSRAM the
+eyes need; the Sense adds the camera that eye tracking will use later) and two round 1.28" GC9A01
+screens (240 × 240, SPI). Both screens are wired in parallel except CS:
 
 | Screen | XIAO |
 |---|---|

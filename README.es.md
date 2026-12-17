@@ -43,8 +43,9 @@ probar tus `.eyepack`: subirlos, cambiar de expresión, de brillo y de comportam
 Todo funciona sin chameleoneyes.com: cada [versión](../../releases) trae el firmware, la app de
 Android y la web entera.
 
-**Hardware:** una Seeed XIAO ESP32-S3 Sense (la «Sense» lleva los 8 MB de PSRAM que necesitan los
-ojos) y dos pantallas redondas GC9A01 de 1,28" (240 × 240, SPI). Las dos pantallas van en paralelo
+**Hardware:** una Seeed XIAO ESP32-S3 (la normal o la Sense: las dos llevan los 8 MB de PSRAM que
+necesitan los ojos; la Sense añade la cámara que usará más adelante el seguimiento de los ojos) y dos
+pantallas redondas GC9A01 de 1,28" (240 × 240, SPI). Las dos pantallas van en paralelo
 salvo el CS:
 
 | Pantalla | XIAO |
