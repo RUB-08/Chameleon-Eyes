@@ -36,6 +36,11 @@ computer). It still has no WiFi, remotes or packs of your own: those come next. 
 the **[Masks](https://chameleoneyes.com/editor/mascaras.html)** panel includes a simulated mask to try
 out your `.eyepack`s: uploading them, switching expression, shine and behavior.
 
+**Eye tracking can already be tried without a mask:** in that panel, the *Tracking* tab makes the
+simulated mask look and blink with a test eye or with your computer's or phone's camera (the image
+never leaves your device). It is the same pupil detector the mask's camera will run. The part that
+needs a board is still to come: the camera firmware and testing it with real eyes.
+
 Ideas or bugs? Open an *issue* on GitHub.
 
 ## Build it yourself
@@ -93,7 +98,8 @@ and the Android app. Installing from the browser needs `https://` or `localhost`
   Bluetooth.
 - Eyes that move when you turn your head.
 - Remotes and gloves to change expression without taking the mask off.
-- Eye tracking: the mask looks and blinks with you.
+- Eye tracking: the mask looks and blinks with you. The detector already works in the panel
+  (*Tracking* tab); what's left is taking it to the mask's camera.
 - Bigger screens (ESP32-P4) with a touch menu.
 - Later on: eyes that look at whoever is in front of you (with a camera) and brightness that
   adapts to the light on its own.

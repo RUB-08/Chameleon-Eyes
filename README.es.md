@@ -36,6 +36,11 @@ Todavía sin WiFi, mandos ni paquetes propios: es lo siguiente. Mientras tanto, 
 **[Máscaras](https://chameleoneyes.com/editor/mascaras.html)** trae una máscara simulada para
 probar tus `.eyepack`: subirlos, cambiar de expresión, de brillo y de comportamiento.
 
+**El seguimiento de ojos ya se puede probar sin máscara:** en ese panel, la pestaña *Seguimiento*
+hace que la máscara simulada mire y parpadee con un ojo de prueba o con la cámara de tu ordenador o
+tu móvil (la imagen no sale de tu equipo). Es el mismo detector de pupila que llevará la cámara de
+la máscara. Falta la parte con placa: el firmware de la cámara y probarlo con ojos de verdad.
+
 ¿Ideas o fallos? Abre una *issue* en GitHub.
 
 ## Móntalo tú
@@ -93,7 +98,8 @@ la app de Android. Instalar desde el navegador necesita `https://` o `localhost`
 - Cambiar de ojos, expresión y brillo desde el móvil por WiFi, y desde la app por Bluetooth.
 - Ojos que se mueven al girar la cabeza.
 - Mandos y guantes para cambiar de expresión sin quitarte la máscara.
-- Seguimiento de tus ojos: la máscara mira y parpadea contigo.
+- Seguimiento de tus ojos: la máscara mira y parpadea contigo. El detector ya funciona en el
+  panel (pestaña *Seguimiento*); falta llevarlo a la cámara de la máscara.
 - Pantallas más grandes (ESP32-P4) con menú táctil.
 - Más adelante: que los ojos miren a quien tienes delante (con una cámara) y que el brillo se
   ajuste solo a la luz.
