@@ -14,7 +14,7 @@ after them.
 ## What you are building
 
 One small board runs the eyes and each round display shows one eye. The two displays share every
-wire except one, so the whole job is nine pins on the board and eight on each display.
+wire except one, so the whole job is eight pins on the board and seven on each display (nine on the board if your displays have the optional BLK pin).
 
 Left and right are always as seen from the front, facing the mask, the same as in the editor's
 preview. The left eye is the display you see on your left when you look at the mask; it sits in
@@ -46,7 +46,7 @@ Open the one you have:
 | Part | How many | Notes |
 |---|---|---|
 | Seeed Studio XIAO ESP32-S3, plain or Sense | 1 | Both have the 8 MB of PSRAM the eyes need. The Sense adds a camera and a microphone that the firmware does not use yet. Other XIAO boards (C3, C6, RP2040, SAMD21) are different chips and today's firmware does not run on them. The C3 is planned: see combination C. |
-| Round GC9A01 display, 1.28", 240 × 240, SPI | 2 | It must have a **CS** pin. With a **BLK** (or BL) pin the firmware can dim the backlight; without one the backlight normally stays fully on. If its row of pins comes loose in the bag, it has to be soldered on. |
+| Round GC9A01 display, 1.28", 240 × 240, SPI | 2 | It must have a **CS** pin. The common module has **7 pins** (RST, CS, DC, SDA, SCL, GND, VCC) and no BLK pin: it works, but its backlight is always on, so the brightness setting of the panel cannot change it. A module with 8 pins (the eighth is BLK or BL) lets the firmware dim the backlight. If its row of pins comes loose in the bag, it has to be soldered on. |
 | USB-C cable that carries data | 1 | Charge-only cables cannot install the firmware. |
 
 Wire, tools and power are listed further down, in [Parts for everything else](#parts-for-everything-else).
@@ -63,18 +63,18 @@ Wire, tools and power are listed further down, in [Parts for everything else](#p
 | **D8** (GPIO7) | **SCL** | both | yellow |
 | **D10** (GPIO9) | **SDA** | both | blue |
 | **D2** (GPIO3) | **DC** | both | green |
-| **D3** (GPIO4) | **RES** | both | purple |
+| **D3** (GPIO4) | **RST** | both | purple |
 | **D0** (GPIO1) | **CS** | left | orange |
 | **D1** (GPIO2) | **CS** | right | brown |
-| **D6** (GPIO43) | **BLK** | both | grey |
+| **D6** (GPIO43) | **BLK** (only on 8-pin displays) | both | grey |
 <!-- /gen -->
 
 Before you start:
 
 - The drawing shows which pin goes to which pin, not how the parts sit in the mask.
 - Pin order is different from one display module to another. Go by the name printed next to each
-  pin, never by its position. Some modules print SCK or CLK for SCL, MOSI or DIN for SDA, RST for
-  RES and BL for BLK: they are the same pins.
+  pin, never by its position. Some modules print SCK or CLK for SCL, MOSI or DIN for SDA, RES for
+  RST: they are the same pins. Your module may have 7 pins, with no BLK: see step 5.
 - The XIAO is drawn from above with the USB-C connector at the top, like Seeed's own pinout.
 - Wire colours are only a suggestion, but using one colour per signal makes mistakes easy to spot.
 
@@ -101,7 +101,7 @@ The names SCL and SDA look like I²C, but this is SPI: SCL is the clock and SDA 
 
 #### Step 3 of 5: control
 
-![Step 3: D2 to DC and D3 to RES on both displays](img/en/a-paso-3.svg)
+![Step 3: D2 to DC and D3 to RST on both displays](img/en/a-paso-3.svg)
 
 #### Step 4 of 5: CS, one for each display
 
@@ -112,15 +112,9 @@ left when you look at the mask from the front.
 
 #### Step 5 of 5: backlight
 
-![Step 5: D6 to BLK on both displays](img/en/a-paso-5.svg)
+There is no drawing for this step. Only if your displays have 8 pins (the eighth is BLK or BL): join D6 to BLK on both displays. With it, the panel can lower the brightness. The 7-pin modules do not have it: their backlight is always on and the brightness of the panel does not change it.
 
-On most of these modules BLK is only the input of a small transistor that switches the backlight,
-so one board pin can control both displays. Two cases are different:
-
-- Your modules have no BLK pin: skip this step. Their backlight is always on.
-- The seller says that the pin (often labelled LED) powers the backlight directly: do not connect
-  it to D6, because a board pin cannot give that much current. Connect it the way the seller says,
-  normally to 3V3. The backlight then stays fully on and the brightness setting does nothing.
+If the seller says that the eighth pin (often labelled LED) powers the backlight directly, do not connect it to D6, because a board pin cannot give that much current. Connect it the way the seller says, normally to 3V3.
 
 #### First power-on
 
@@ -180,10 +174,10 @@ are not an ESP32-S3 (ESP32, S2, C3, C6). The N16R16V has not been looked at.
 | **GPIO7** (J1, pin 7) | **SCL** | both | yellow |
 | **GPIO9** (J1, pin 15) | **SDA** | both | blue |
 | **GPIO3** (J1, pin 13) | **DC** | both | green |
-| **GPIO4** (J1, pin 4) | **RES** | both | purple |
+| **GPIO4** (J1, pin 4) | **RST** | both | purple |
 | **GPIO1** (J3, pin 4) | **CS** | left | orange |
 | **GPIO2** (J3, pin 5) | **CS** | right | brown |
-| **TX** (GPIO43; J3, pin 2) | **BLK** | both | grey |
+| **TX** (GPIO43; J3, pin 2) | **BLK** (only on 8-pin displays) | both | grey |
 <!-- /gen -->
 
 Before you start:
@@ -195,7 +189,7 @@ Before you start:
   but the browser installer does not list it.
 - GPIO43 is also the TX line that goes to the board's USB-to-UART chip. Sharing it with the
   backlight does no harm.
-- Everything said in A about the displays applies here too: pin names, pin order and the BLK pin.
+- Everything said in A about the displays applies here too: pin names, pin order and the BLK pin that only 8-pin modules have.
 
 ### B3. Step by step
 
@@ -217,7 +211,7 @@ Use a **3V3** pin, not 5V: not every display module accepts 5 V.
 
 #### Step 3 of 5: control
 
-![Step 3: GPIO3 to DC and GPIO4 to RES on both displays](img/en/b-paso-3.svg)
+![Step 3: GPIO3 to DC and GPIO4 to RST on both displays](img/en/b-paso-3.svg)
 
 #### Step 4 of 5: CS, one for each display
 
@@ -225,7 +219,7 @@ Use a **3V3** pin, not 5V: not every display module accepts 5 V.
 
 #### Step 5 of 5: backlight
 
-![Step 5: TX (GPIO43) to BLK on both displays](img/en/b-paso-5.svg)
+There is no drawing for this step. Only if your displays have 8 pins (the eighth is BLK or BL): join TX (GPIO43) to BLK on both displays. With it, the panel can lower the brightness. The 7-pin modules do not have it: their backlight is always on and the brightness of the panel does not change it.
 
 #### First power-on
 
@@ -268,10 +262,10 @@ Use a **3V3** pin, not 5V: not every display module accepts 5 V.
 | **D8** (GPIO8) | **SCL** | both | yellow |
 | **D10** (GPIO10) | **SDA** | both | blue |
 | **D2** (GPIO4) | **DC** | both | green |
-| **D3** (GPIO5) | **RES** | both | purple |
+| **D3** (GPIO5) | **RST** | both | purple |
 | **D0** (GPIO2) | **CS** | left | orange |
 | **D1** (GPIO3) | **CS** | right | brown |
-| **D6** (GPIO21) | **BLK** | both | grey |
+| **D6** (GPIO21) | **BLK** (only on 8-pin displays) | both | grey |
 <!-- /gen -->
 
 ![Planned schematic of the XIAO ESP32-C3 with the two GC9A01 displays](img/en/c-esquema.svg)
@@ -392,7 +386,8 @@ camera takes 14 of its pins. That is why the second eye always needs its own boa
 | Part | How many | Notes |
 |---|---|---|
 | Seeed Studio XIAO ESP32-S3 Sense | Build 1: 1. Build 2: 2. Build 3: 1 or 2, besides the board of the displays. | The one with the camera connector: one for each eye you want to follow. In builds 1 and 2 the board of the displays has to be a Sense. The plain XIAO ESP32-S3 does not have that connector: it is fine for the displays in build 3, not for carrying a camera. |
-| Camera and infrared light | Not decided | The camera sold with the board is meant for normal pictures. Which camera and which light will be used is not decided. |
+| Camera | The one that comes with the board | It is meant for normal pictures and may carry a filter that blocks infrared: check it with the remote-control test, further down. If it cannot see infrared, another camera will be needed; which one is not decided. |
+| Infrared light | 2 to 4 LED pieces for each camera | See “Infrared light for the camera”, further down. |
 | Thin wire | 2 or 3 colours | Only in builds 2 and 3. One data wire for each board, and ground. |
 | 1 kΩ resistor | 1 for each data wire | Only in builds 2 and 3. Recommended. It goes in series, anywhere along the data wire: it stops a powered board from feeding an unpowered one through that wire. |
 
@@ -441,42 +436,143 @@ camera takes 14 of its pins. That is why the second eye always needs its own boa
 - The second tracking board is planned only where the board of the displays is an ESP32-S3. On a
   XIAO ESP32-C3 that label is also the BOOT pin.
 
-This applies to all three builds. **Do not add infrared LEDs near the eye on your own.** Infrared
-light cannot be seen and does not make you blink, so too much of it does harm without any warning.
-This guide will give the part, the current and the distance once they are worked out.
+**Infrared light for the camera**
 
-</details>
+> **Not tested in the mask yet.** Inside the mask it is dark, and a light you can see would dazzle
+> you. The camera is lit with infrared light: you cannot see it and the camera can (if it has no
+> filter: do the remote-control test first). But infrared light does not make you blink or close
+> your pupil, so too much of it does harm without any warning. **Do not add other LEDs, more LEDs,
+> or smaller resistors than this section says.**
 
-<details>
-<summary><b>Remote and glove</b> (planned)</summary>
+It applies to all three builds: each camera board carries its own chain. The chain is made of
+small pieces, each with its own LED and resistor, plugged one after another: a cable from the
+board, the **bridges** (with two connectors: input and output) and, at the end, the **end piece**
+(with only one, the input). 3V3 and GND run straight through each bridge, so the LEDs are in
+parallel: each bridge you add adds one LED.
 
-> **No firmware yet.** The plan: a small remote in your hand, or contacts on the fingers of a glove,
-> to change expression without touching the phone. It talks to the mask by radio, so no wire goes
-> from the hand to the mask. Parts and pins may change before it works.
+![Chain of infrared LED pieces: the 3V3 and GND cable from the camera board, three bridges and the end piece, each with its own LED and resistor](img/en/infrarrojo.svg)
 
 | Part | How many | Notes |
 |---|---|---|
-| Seeed Studio XIAO ESP32-C3 | 1 | Its small antenna has to be plugged in for the radio to reach. |
+| 850 nm infrared LED, SMD 1206, no lens | 1 per piece: 2 per camera to start with; 4 at most | The numbers below are for this LED. With another one they have to be worked out again. |
+| 1 kΩ resistor, 1/4 W | 1 per piece | On the piece itself, in series with its LED. Do not use a smaller one. |
+| Keyed 2-pin connector (Molex PicoBlade 1.25 mm or JST-PH 2 mm) | 1 pair per piece | Keyed, so that it cannot go in the wrong way round. The female half (hidden contacts) goes on the side that brings the power: at the end of the cable from the board and at the output of each bridge. The male half, at the input of each piece. |
+| Small piece of perfboard | 1 per piece | To solder the LED and the resistor on. |
+| Thin red and black wire | A little | From the 3V3 pin and the GND pin of the camera board to the first female half. |
+
+1. **Before soldering, find the − of the LED.** With the multimeter in diode mode it reads about
+   1.1–1.4 V one way round and nothing the other way. When it reads, the black probe is on the −.
+   It is usually the side with the green mark.
+2. **Build the end piece:** on a small piece of perfboard, from + to the 1 kΩ resistor, from the
+   resistor to the LED, and from the − of the LED to −. Solder the wires of a male half to + and −:
+   red to +, black to −.
+3. **Build each bridge** like the end piece, and also solder the wires of a female half to the same
+   + and the same −: red with red and black with black. That way 3V3 and GND carry on to the next
+   piece.
+4. **Build the cable from the board:** red from the **3V3** pin of the camera board and black from
+   **GND**, to a female half. Same colour in the same slot on every connector.
+5. **Check the chain** before putting it in the mask: cable, bridge 1 and end piece. Power the
+   board over USB and look at the LEDs with the front camera of a phone (the back camera of some
+   phones cannot see infrared). When they are on, they glow purple. If one does not glow, check
+   whether it is the wrong way round: that does not break it, it just stays off.
+6. **Place them as in the second drawing** and look at the image in the panel before you put the
+   mask on.
+
+![Where the LEDs go: from the side, 3 cm or more from the eye; from the front, 1–2 cm beside the lens](img/en/infrarrojo-sitio.svg)
+
+- **To the 3V3 pin, not to 5V.** On 5V almost twice the current would flow.
+- Start with bridge 1 and the end piece: 2 LEDs. If the image comes out dark, add bridges, at most
+  3 bridges: 4 LEDs per eye. Never a resistor smaller than 1 kΩ: for more light, more bridges.
+- Each LED 3 cm or more from the eye and 1–2 cm from the lens, pointing at the eye. Right next to
+  the lens, the pupil shows up bright and the detector, which looks for a dark one, does not find
+  it.
+- No infrared illuminator boards, LED rings from security cameras or 1–3 W LEDs.
+- **The remote-control test**, before buying or soldering anything: connect the camera board to the
+  panel (“Tracking”, “Board over USB”), hold a TV remote in front of it and press a button. If the
+  light of the remote flickers in the image, the camera can see infrared. If not, the camera has a
+  filter and these LEDs are no use to it.
+
+**The numbers.** The IEC 62471 standard sets the limit for the cornea at 100 W/m² with the light on
+all the time (more than 1000 s). This guide stays 10 times below it: 10 W/m² at most. With this
+LED, in the worst case (30 mW of light at 20 mA), each piece with 1 kΩ on 3V3 draws about 2 mA and
+gives at most 1.1 W/m² at 3 cm; 4 pieces, 4.3 W/m²; 4 pieces on the 5V pin by mistake, 8.3 W/m².
+With another LED, the rule is: the sum of the intensities of all the LEDs, in mW/sr, must not go
+above the distance to the eye in cm, squared (at 3 cm, 9 mW/sr).
+</details>
+
+<details>
+<summary><b>Remote and glove</b> (untested)</summary>
+
+> **Not tested on a board yet.** A small remote in your hand, or contacts on the fingers of a
+> glove, to change expression without touching the phone. It talks to the mask by radio, so no wire
+> goes from the hand to the mask. The firmware exists (it lives in `remote/`) and builds, but nobody
+> has tried it on a board: parts and pins may change.
+
+**Which board to pick.** Any ESP32-C3 works, generic ones too (such as the SuperMini): on those, find
+the pins by their number, **3, 4, 5** and **G/GND**, not by the label (the XIAO C3 labels them D1, D2
+and D3). Or a XIAO ESP32-S3 (an S3 Sense works, without using the camera).
+
+| Part | How many | Notes |
+|---|---|---|
+| An ESP32-C3 board (generic or XIAO) or a XIAO ESP32-S3 | 1 | Plug in its small antenna, if it has one, for the radio to reach. |
 | Push buttons | 3 | For a glove: a contact on three fingers and one on the thumb. |
-| 3.7 V single-cell lithium battery | 1 | Pick one with a protection circuit (cells sold with wires and a connector usually have one). Soldered to the battery pads under the board, which charges it from USB. Check the polarity against [Seeed's page](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) before soldering. |
+| 3.7 V single-cell lithium battery | 1 | Pick one with a protection circuit (cells sold with wires and a connector usually have one). |
 | Thin wire | 4 colours | |
 
-![Planned wiring of the remote: a XIAO ESP32-C3 with three buttons](img/en/mando.svg)
+**The battery.**
+
+- **XIAO C3 and XIAO S3**: the battery is soldered to the battery pads under the board, which
+  charges it from USB. Check the polarity against Seeed's page
+  ([C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/),
+  [S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/)) before soldering.
+- **A generic C3 does not charge batteries.** Put a TP4056 charger with protection between the
+  battery and the board, and a switch from the charger to the board's 5V pin. Turn the switch off
+  before plugging in the board's USB.
+- If the board has a red power LED, it drains current all the time: for the battery to last
+  months, take it off.
+
+**C3: any ESP32-C3.** The buttons go to the pins GPIO3, GPIO4 and GPIO5, and the other leg of each to
+GND. On the XIAO C3 they are D1, D2 and D3, which is why the drawing uses it.
+
+![Wiring of the remote on an ESP32-C3, drawn on the XIAO ESP32-C3: three buttons](img/en/mando.svg)
 
 <!-- gen:anadido-mando -->
 | Board pin | Goes to pin | Wire in the drawing | Direction | What it does |
 |---|---|---|---|---|
-| **D1** (GPIO3) | **A** (button 1) | orange | button → board | Pressing button 1 joins this pin to ground. It also wakes the remote up. |
-| **D2** (GPIO4) | **A** (button 2) | green | button → board | The same for button 2. |
-| **D3** (GPIO5) | **A** (button 3) | purple | button → board | The same for button 3. |
+| **GPIO3** (on the XIAO C3: D1) | **A** (button 1) | orange | button → board | Pressing button 1 joins this pin to ground. It also wakes the remote up. |
+| **GPIO4** (on the XIAO C3: D2) | **A** (button 2) | green | button → board | The same for button 2. |
+| **GPIO5** (on the XIAO C3: D3) | **A** (button 3) | purple | button → board | The same for button 3. |
 | **GND** | **B** (button 1, button 2, button 3) | black | reference | The other leg of the three buttons. |
 <!-- /gen -->
 
-- Each button is planned to do three things: a short press, a long press and a double press.
-- The buttons go to pins that can wake the chip up, so that the remote sleeps between presses and
-  the battery lasts.
+**XIAO ESP32-S3**
+
+![Wiring of the remote on the XIAO ESP32-S3: three buttons](img/en/mando-s3.svg)
+
+<!-- gen:anadido-mando-s3 -->
+| Board pin | Goes to pin | Wire in the drawing | Direction | What it does |
+|---|---|---|---|---|
+| **D1** (GPIO2) | **A** (button 1) | orange | button → board | Pressing button 1 joins this pin to ground. It also wakes the remote up. |
+| **D2** (GPIO3) | **A** (button 2) | green | button → board | The same for button 2. |
+| **D3** (GPIO4) | **A** (button 3) | purple | button → board | The same for button 3. |
+| **GND** | **B** (button 1, button 2, button 3) | black | reference | The other leg of the three buttons. |
+<!-- /gen -->
+
+**Install it, pair it and forget it**
+
+- Install: on the «Install on the board» page, choose «Remote (ESP32-C3)» or «Remote (XIAO ESP32-S3)».
+  The firmware lives in `remote/`.
+- Pair: in the panel, tab «Buttons» → «Pair a remote», and press any button on the remote.
+- To move it to another mask, or after «Forget» in the panel: hold button 1 for ten seconds and
+  pair it again.
+- The LED exists only on the S3: it blinks while pairing. The C3 does not use it.
+- Each button does three things: a short press, a long press and a double press.
+- The remote sleeps between presses so the battery lasts; the first press after sleeping can take
+  up to half a second.
+- The buttons go to pins that wake the chip up. On the S3, the D1 to D3 pins are fine.
 - Leave D0, D8 and D9 without buttons: the chip reads them when it starts, and a button held down
-  there could stop it from starting.
+  there could stop it from starting. That is on the XIAO C3; on another C3, the start-up pins are
+  the ones numbered 2, 8 and 9.
 - The board cannot measure its own battery. How to show what is left is not designed yet.
 
 </details>
@@ -545,10 +641,10 @@ into the mask.
 | `SCK` | **SCL** | SCK, CLK | 7 | board → displays | SPI clock: marks when each bit is read. Shared by both displays. |
 | `MOSI` | **SDA** | MOSI, DIN | 9 | board → displays | SPI data: commands and image travel here. Shared by both displays. |
 | `DC` | **DC** | D/C | 3 | board → displays | Says whether the data line carries a command (0) or image (1). Shared. |
-| `RST` | **RES** | RST, RESET | 4 | board → displays | Resets both displays at power-on. Shared. |
+| `RST` | **RST** | RES, RESET | 4 | board → displays | Resets both displays at power-on. Shared. |
 | `CS_L` | **CS** | SS | 1 | board → left display | Selects the left display: it only listens while this is 0. A wire of its own. |
 | `CS_R` | **CS** | SS | 2 | board → right display | Selects the right display: it only listens while this is 0. A wire of its own. |
-| `BL` | **BLK** | BL, LED | 43 | board → displays | Backlight of both displays; brightness is set by PWM. Shared. |
+| `BL` | **BLK** | BL, LED | 43 | board → displays | Only on 8-pin displays: backlight of both; brightness is set by PWM. Shared. |
 <!-- /gen -->
 
 The values in the drawing and in the table (pins, SPI speed, backlight frequency) are the ones the
@@ -562,11 +658,11 @@ people try it.
 | What you see | Likely cause | What to do |
 |---|---|---|
 | Nothing lights up | No power, or VCC and GND swapped | Unplug at once. Check 3V3 and GND. |
-| The backlight is on but there is no image | A data or control wire is wrong or loose, or the firmware is not installed | Check SCL, SDA, DC, RES and CS by name. Install the firmware again. |
-| Only one eye works | The CS wire of the other display, or one of its own joints | Check that display's eight pins. |
+| The backlight is on but there is no image | A data or control wire is wrong or loose, or the firmware is not installed | Check SCL, SDA, DC, RST and CS by name. Install the firmware again. |
+| Only one eye works | The CS wire of the other display, or one of its own joints | Check that display's seven pins. |
 | Both displays show exactly the same eye | The two CS pins are joined together | Each CS needs its own wire. |
 | The eyes are on the wrong sides | The CS wires are swapped | Swap them. |
-| The image is there but the backlight is off or very dim | On this module BLK is not the input the firmware expects | See the two cases in step 5 of A. |
+| The image is there but the backlight is off or very dim | An 8-pin module whose BLK is not the input the firmware expects (7-pin modules have the light always on) | See step 5 of A. |
 | Red and blue are swapped | The module uses the other colour order | Set `kBgr = false` in the board profile and build the firmware again. |
 | Colours look like a photo negative | The module does not need inverted colours | Set `kInvertColors = false` and build again. |
 | Noise, stripes or flicker in the image | Wires too long for the SPI speed | Shorten them, or set `kSpiHz` to 40 MHz and build again. |

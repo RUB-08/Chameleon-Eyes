@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 721" width="880" height="721" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Esquema eléctrico: XIAO ESP32-C3 + 2 × GC9A01">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 697" width="880" height="697" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Esquema eléctrico: XIAO ESP32-C3 + 2 × GC9A01">
 <title>Esquema eléctrico: XIAO ESP32-C3 + 2 × GC9A01</title>
-<rect width="880" height="721" fill="#f7f5ef"/>
+<rect width="880" height="697" fill="#f7f5ef"/>
 <text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">Esquema eléctrico: XIAO ESP32-C3 + 2 × GC9A01</text>
 <text x="40" y="66" font-size="14.5" fill="#1d2430">Las dos pantallas cuelgan del mismo bus SPI. Lo único que no comparten es el CS.</text>
 <text x="40" y="90" font-size="13.5" fill="#a8480f" font-weight="700">Plan: todavía no hay firmware para esto. Los pines y las piezas pueden cambiar.</text>
 <path d="M100 282H500" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
 <path d="M120 282V230" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M100 282V520" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M500 282V520" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M100 282V496" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M500 282V496" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="128" y="252" font-size="12.5" fill="#1d2430" font-weight="700">+3V3</text>
 <path d="M140 306H540" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
 <path d="M200 306V230" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M140 306V520" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M540 306V520" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M140 306V496" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M540 306V496" fill="none" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="208" y="252" font-size="12.5" fill="#1d2430" font-weight="700">GND</text>
 <path d="M180 330H580" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
 <path d="M280 330V230" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M180 330V520" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M580 330V520" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M180 330V496" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M580 330V496" fill="none" stroke="#dba400" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="288" y="252" font-size="12.5" fill="#1d2430" font-weight="700">SCK</text>
 <path d="M220 354H620" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
 <path d="M360 354V230" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M220 354V520" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M620 354V520" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M220 354V496" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M620 354V496" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="368" y="252" font-size="12.5" fill="#1d2430" font-weight="700">MOSI</text>
 <path d="M260 378H660" fill="none" stroke="#1e9e57" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
 <path d="M440 378V230" fill="none" stroke="#1e9e57" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M260 378V520" fill="none" stroke="#1e9e57" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M660 378V520" fill="none" stroke="#1e9e57" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M260 378V496" fill="none" stroke="#1e9e57" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M660 378V496" fill="none" stroke="#1e9e57" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="448" y="252" font-size="12.5" fill="#1d2430" font-weight="700">DC</text>
 <path d="M300 402H700" fill="none" stroke="#8a45c2" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
 <path d="M520 402V230" fill="none" stroke="#8a45c2" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M300 402V520" fill="none" stroke="#8a45c2" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M700 402V520" fill="none" stroke="#8a45c2" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M300 402V496" fill="none" stroke="#8a45c2" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M700 402V496" fill="none" stroke="#8a45c2" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="528" y="252" font-size="12.5" fill="#1d2430" font-weight="700">RST</text>
-<path d="M340 426H740" fill="none" stroke="#7d8794" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
-<path d="M600 426V230" fill="none" stroke="#7d8794" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M340 426V520" fill="none" stroke="#7d8794" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M740 426V520" fill="none" stroke="#7d8794" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="608" y="252" font-size="12.5" fill="#1d2430" font-weight="700">BL</text>
-<path d="M380 450H680" fill="none" stroke="#f07a1a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
-<path d="M680 450V230" fill="none" stroke="#f07a1a" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M380 450V520" fill="none" stroke="#f07a1a" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="688" y="252" font-size="12.5" fill="#1d2430" font-weight="700">CS_L</text>
-<path d="M760 474H780" fill="none" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
-<path d="M760 474V230" fill="none" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M780 474V520" fill="none" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="768" y="252" font-size="12.5" fill="#1d2430" font-weight="700">CS_R</text>
+<path d="M340 426H600" fill="none" stroke="#f07a1a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
+<path d="M600 426V230" fill="none" stroke="#f07a1a" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M340 426V496" fill="none" stroke="#f07a1a" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="608" y="252" font-size="12.5" fill="#1d2430" font-weight="700">CS_L</text>
+<path d="M680 450H740" fill="none" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="round"/>
+<path d="M680 450V230" fill="none" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M740 450V496" fill="none" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="688" y="252" font-size="12.5" fill="#1d2430" font-weight="700">CS_R</text>
 <circle cx="120" cy="282" r="4.6" fill="#d62828"/>
 <circle cx="200" cy="306" r="4.6" fill="#1e1e1e"/>
 <circle cx="280" cy="330" r="4.6" fill="#dba400"/>
 <circle cx="360" cy="354" r="4.6" fill="#1f6fd0"/>
 <circle cx="440" cy="378" r="4.6" fill="#1e9e57"/>
 <circle cx="520" cy="402" r="4.6" fill="#8a45c2"/>
-<circle cx="600" cy="426" r="4.6" fill="#7d8794"/>
 <rect x="80" y="114" width="720" height="116" fill="#ffffff" rx="5" stroke="#1d2430" stroke-width="1.8"/>
 <text x="94" y="139" font-size="14" fill="#1d2430" font-weight="700">U1: Seeed Studio XIAO ESP32-C3</text>
 <text x="120" y="217" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">3V3</text>
@@ -66,41 +60,35 @@
 <text x="440" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D2</text>
 <text x="520" y="217" font-size="12.5" fill="#5d6673" text-anchor="middle">GPIO5</text>
 <text x="520" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D3</text>
-<text x="600" y="217" font-size="12.5" fill="#5d6673" text-anchor="middle">GPIO21</text>
-<text x="600" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D6</text>
-<text x="680" y="217" font-size="12.5" fill="#5d6673" text-anchor="middle">GPIO2</text>
-<text x="680" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D0</text>
-<text x="760" y="217" font-size="12.5" fill="#5d6673" text-anchor="middle">GPIO3</text>
-<text x="760" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D1</text>
-<rect x="65" y="520" width="350" height="96" fill="#ffffff" rx="5" stroke="#1d2430" stroke-width="1.8"/>
-<text x="100" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">VCC</text>
-<text x="140" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">GND</text>
-<text x="180" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SCL</text>
-<text x="180" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">SCK</text>
-<text x="220" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SDA</text>
-<text x="220" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">MOSI</text>
-<text x="260" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">DC</text>
-<text x="300" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">RES</text>
-<text x="300" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">RST</text>
-<text x="340" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">BLK</text>
-<text x="340" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">BL</text>
-<text x="380" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">CS</text>
-<text x="79" y="600" font-size="13" fill="#1d2430" font-weight="700">LCD1: GC9A01 240 × 240, ojo izquierdo</text>
-<rect x="465" y="520" width="350" height="96" fill="#ffffff" rx="5" stroke="#1d2430" stroke-width="1.8"/>
-<text x="500" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">VCC</text>
-<text x="540" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">GND</text>
-<text x="580" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SCL</text>
-<text x="580" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">SCK</text>
-<text x="620" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SDA</text>
-<text x="620" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">MOSI</text>
-<text x="660" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">DC</text>
-<text x="700" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">RES</text>
-<text x="700" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">RST</text>
-<text x="740" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">BLK</text>
-<text x="740" y="560" font-size="12.5" fill="#5d6673" text-anchor="middle">BL</text>
-<text x="780" y="543" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">CS</text>
-<text x="479" y="600" font-size="13" fill="#1d2430" font-weight="700">LCD2: GC9A01 240 × 240, ojo derecho</text>
-<text x="40" y="652" font-size="13" fill="#1d2430">CS activo a nivel bajo: cada pantalla solo escucha mientras el suyo está a 0.</text>
-<text x="40" y="673" font-size="13" fill="#1d2430">DC a 0 = orden, DC a 1 = datos. RST: un pulso a 0 al arrancar reinicia las dos pantallas.</text>
-<text x="40" y="694" font-size="13" fill="#1d2430">Un punto es una unión. Dos líneas que se cruzan sin punto no están unidas.</text>
+<text x="600" y="217" font-size="12.5" fill="#5d6673" text-anchor="middle">GPIO2</text>
+<text x="600" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D0</text>
+<text x="680" y="217" font-size="12.5" fill="#5d6673" text-anchor="middle">GPIO3</text>
+<text x="680" y="200" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">D1</text>
+<rect x="65" y="496" width="350" height="96" fill="#ffffff" rx="5" stroke="#1d2430" stroke-width="1.8"/>
+<text x="100" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">VCC</text>
+<text x="140" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">GND</text>
+<text x="180" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SCL</text>
+<text x="180" y="536" font-size="12.5" fill="#5d6673" text-anchor="middle">SCK</text>
+<text x="220" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SDA</text>
+<text x="220" y="536" font-size="12.5" fill="#5d6673" text-anchor="middle">MOSI</text>
+<text x="260" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">DC</text>
+<text x="300" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">RST</text>
+<text x="300" y="536" font-size="12.5" fill="#5d6673" text-anchor="middle">RES</text>
+<text x="340" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">CS</text>
+<text x="79" y="576" font-size="13" fill="#1d2430" font-weight="700">LCD1: GC9A01 240 × 240, ojo izquierdo</text>
+<rect x="465" y="496" width="350" height="96" fill="#ffffff" rx="5" stroke="#1d2430" stroke-width="1.8"/>
+<text x="500" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">VCC</text>
+<text x="540" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">GND</text>
+<text x="580" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SCL</text>
+<text x="580" y="536" font-size="12.5" fill="#5d6673" text-anchor="middle">SCK</text>
+<text x="620" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">SDA</text>
+<text x="620" y="536" font-size="12.5" fill="#5d6673" text-anchor="middle">MOSI</text>
+<text x="660" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">DC</text>
+<text x="700" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">RST</text>
+<text x="700" y="536" font-size="12.5" fill="#5d6673" text-anchor="middle">RES</text>
+<text x="740" y="519" font-size="13" fill="#1d2430" text-anchor="middle" font-weight="700">CS</text>
+<text x="479" y="576" font-size="13" fill="#1d2430" font-weight="700">LCD2: GC9A01 240 × 240, ojo derecho</text>
+<text x="40" y="628" font-size="13" fill="#1d2430">CS activo a nivel bajo: cada pantalla solo escucha mientras el suyo está a 0.</text>
+<text x="40" y="649" font-size="13" fill="#1d2430">DC a 0 = orden, DC a 1 = datos. RST: un pulso a 0 al arrancar reinicia las dos pantallas.</text>
+<text x="40" y="670" font-size="13" fill="#1d2430">Un punto es una unión. Dos líneas que se cruzan sin punto no están unidas.</text>
 </svg>

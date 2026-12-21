@@ -32,14 +32,23 @@ Everything is saved in your browser or on your phone; nothing is uploaded to any
 The first firmware is out, for the **Seeed XIAO ESP32-S3 Sense with two round 1.28" GC9A01
 screens**: it starts with the chameleon and the eyes blink and look around on their own. It is
 installed from **[the browser](https://chameleoneyes.com/editor/instalar.html)** (Chrome or Edge on a
-computer). It still has no WiFi, remotes or packs of your own: those come next. In the meantime,
+computer). It still has no WiFi or packs of your own: those come next. In the meantime,
 the **[Masks](https://chameleoneyes.com/editor/mascaras.html)** panel includes a simulated mask to try
 out your `.eyepack`s: uploading them, switching expression, shine and behavior.
 
 **Eye tracking can already be tried without a mask:** in that panel, the *Tracking* tab makes the
 simulated mask look and blink with a test eye or with your computer's or phone's camera (the image
-never leaves your device). It is the same pupil detector the mask's camera will run. The part that
-needs a board is still to come: the camera firmware and testing it with real eyes.
+never leaves your device). It is the same pupil detector the mask's camera runs. The firmware for
+that camera is written (`tracker/`) and is installed from «Install on the board»; with the board
+plugged in over USB, the *Tracking* tab shows what it sees and what it detects («Board over USB», in
+Chrome or Edge on a computer). The eyes board already reads those cameras over their cable and is
+driven from the panel over USB («Add by USB»), even with no screens attached. None of it has been
+tested on a real board yet.
+
+**The remote is written too:** a generic ESP32-C3 (or a XIAO) with three buttons tells the mask
+over ESP-NOW what you press (short, long or double press). It is installed from «Install on the
+board» and paired from the *Buttons* tab of the panel. It hasn't been tested on a real board yet
+either.
 
 Ideas or bugs? Open an *issue* on GitHub.
 
@@ -61,15 +70,15 @@ screens (240 × 240, SPI). Both screens are wired in parallel except CS:
 | DC | D2 |
 | RST | D3 |
 | CS | D0 left, D1 right |
-| BL / BLK | D6 (brightness) |
+| BL / BLK | D6 (only on 8-pin displays; for brightness) |
 
 Left and right are as seen from the front, facing the mask, like in the editor: the left eye is
 the display on your left when you look at the mask (in front of the wearer's right eye).
 
 The **[build guide](hardware/README.md)** has the parts lists, step-by-step drawings, the schematic
 and other boards that work with the same firmware. It also shows
-[what comes next](hardware/README.md#the-whole-system): gyroscope, light sensor, eye tracking and
-remote, with no firmware yet.
+[what comes next](hardware/README.md#the-whole-system): gyroscope and light sensor (no firmware
+yet), eye tracking and the remote.
 
 **Install the firmware**, either way:
 
@@ -77,6 +86,9 @@ remote, with no firmware yet.
   Edge on a computer, USB cable).
 - With esptool: download `chameleon-eyes-<version>-firmware-xiao_s3_gc9a01x2.bin` from the release and run
   `pip install esptool` and `esptool.py --chip esp32s3 write_flash 0x0 chameleon-eyes-<version>-firmware-xiao_s3_gc9a01x2.bin`.
+  This writes the whole image and erases the saved settings (paired remotes, calibration). To keep them, split
+  the image (`head -c 36864 F.bin > a.bin && tail -c +65537 F.bin > b.bin`) and run
+  `esptool.py --chip esp32s3 write_flash 0x0 a.bin 0x10000 b.bin`; the browser page already does this.
 
 If the board doesn't show up, unplug it, hold down its **B** (BOOT) button and plug it back in.
 Red and blue swapped, negative colors or noise? See the firmware README in the source code.
@@ -97,9 +109,10 @@ and the Android app. Installing from the browser needs `https://` or `localhost`
 - Change eyes, expression and brightness from your phone over WiFi, and from the app over
   Bluetooth.
 - Eyes that move when you turn your head.
-- Remotes and gloves to change expression without taking the mask off.
+- Remotes and gloves to change expression without taking the mask off. The remote's firmware is
+  written (`remote/`); what's left is testing it.
 - Eye tracking: the mask looks and blinks with you. The detector already works in the panel
-  (*Tracking* tab); what's left is taking it to the mask's camera.
+  (*Tracking* tab) and the camera firmware is written; what's left is testing it in the mask.
 - Bigger screens (ESP32-P4) with a touch menu.
 - Later on: eyes that look at whoever is in front of you (with a camera) and brightness that
   adapts to the light on its own.

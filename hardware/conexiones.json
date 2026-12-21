@@ -27,7 +27,7 @@
      "sentido": {"es": "placa → pantallas", "en": "board → displays"},
      "corto": {"es": "orden o imagen", "en": "command or image"},
      "para": {"es": "Dice si lo que llega por los datos es una orden (0) o imagen (1). Común.", "en": "Says whether the data line carries a command (0) or image (1). Shared."}},
-    {"id": "rst", "pin": "RES", "alias": ["RST", "RESET"], "red": "RST", "gpio": 4, "firmware": "kRst",
+    {"id": "rst", "pin": "RST", "alias": ["RES", "RESET"], "red": "RST", "gpio": 4, "firmware": "kRst",
      "color": "#8a45c2", "color_nombre": {"es": "morado", "en": "purple"}, "paso": 3, "ojo": null,
      "sentido": {"es": "placa → pantallas", "en": "board → displays"},
      "corto": {"es": "reinicio", "en": "reset"},
@@ -43,17 +43,17 @@
      "corto": {"es": "elige el ojo derecho", "en": "selects the right eye"},
      "para": {"es": "Elige la pantalla derecha: solo escucha mientras está a 0. Un cable para ella sola.", "en": "Selects the right display: it only listens while this is 0. A wire of its own."}},
     {"id": "bl", "pin": "BLK", "alias": ["BL", "LED"], "red": "BL", "gpio": 43, "firmware": "kBacklight",
-     "color": "#7d8794", "color_nombre": {"es": "gris", "en": "grey"}, "paso": 5, "ojo": null,
+     "color": "#7d8794", "color_nombre": {"es": "gris", "en": "grey"}, "paso": 5, "ojo": null, "opcional": true,
      "sentido": {"es": "placa → pantallas", "en": "board → displays"},
      "corto": {"es": "luz de fondo", "en": "backlight"},
-     "para": {"es": "Luz de fondo de las dos pantallas; el brillo se regula por PWM. Común.", "en": "Backlight of both displays; brightness is set by PWM. Shared."}}
+     "para": {"es": "Solo en pantallas de 8 pines: luz de fondo de las dos; el brillo se regula por PWM. Común.", "en": "Only on 8-pin displays: backlight of both; brightness is set by PWM. Shared."}}
   ],
   "bus": {"spi": "SPI2", "modo": 0, "mhz": 80, "pwm_hz": 5000, "pwm_bits": 10, "brillo": 80, "filas_por_trozo": 24},
   "pantalla": {
     "nombre": "GC9A01 1.28\" 240×240",
     "ancho": 240,
     "alto": 240,
-    "orden": ["GND", "VCC", "SCL", "SDA", "RES", "DC", "CS", "BLK"]
+    "orden": ["VCC", "GND", "SCL", "SDA", "DC", "CS", "RST"]
   },
   "placas": {
     "xiao_s3": {
@@ -122,7 +122,8 @@
       ]
     },
     "mando": {
-      "placa": "xiao_c3",
+      "placas": ["xiao_c3", "xiao_s3"],
+      "por_gpio": ["xiao_c3"],
       "modulos": [
         {"id": "b1", "nombre": {"es": "Botón 1", "en": "Button 1"}, "corto": {"es": "botón 1", "en": "button 1"}, "pines": ["A", "B"]},
         {"id": "b2", "nombre": {"es": "Botón 2", "en": "Button 2"}, "corto": {"es": "botón 2", "en": "button 2"}, "pines": ["A", "B"]},

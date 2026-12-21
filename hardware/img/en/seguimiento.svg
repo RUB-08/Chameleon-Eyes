@@ -103,5 +103,5 @@
 <text x="40" y="676" font-size="13" fill="#5d6673">Wires only join where there is a dot. If they cross without a dot, they do not touch.</text>
 <text x="40" y="697" font-size="13" fill="#5d6673">Above: the board of the displays. Below: only the two pins of each camera board that are used.</text>
 <text x="40" y="718" font-size="13" fill="#5d6673">Each board is powered through its own USB port. Do not join the 5V or 3V3 pins of two boards.</text>
-<text x="40" y="739" font-size="13" fill="#5d6673">Camera and infrared light are not decided. Do not add infrared LEDs near the eye on your own.</text>
+<text x="40" y="739" font-size="13" fill="#5d6673">The infrared light for each camera has its own drawing in the guide: “Infrared light for the camera”.</text>
 </svg>

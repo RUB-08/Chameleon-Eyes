@@ -3,7 +3,7 @@
 <rect width="880" height="783" fill="#f7f5ef"/>
 <text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">Mando: XIAO ESP32-C3 con tres botones</text>
 <text x="40" y="66" font-size="14.5" fill="#1d2430">Habla con la máscara sin cables. Cada botón va entre un pin y masa.</text>
-<text x="40" y="90" font-size="13.5" fill="#a8480f" font-weight="700">Plan: todavía no hay firmware para esto. Los pines y las piezas pueden cambiar.</text>
+<text x="40" y="90" font-size="13.5" fill="#a8480f" font-weight="700">Sin probar todavía en una placa. Los pines y las piezas pueden cambiar.</text>
 <path d="M341 195L232.3 195Q225.3 195 225.3 202L225.3 401Q225.3 408 232.3 408L247 408Q254 408 254 415L254 522" fill="none" stroke="#f07a1a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M341 225L248.3 225Q241.3 225 241.3 232L241.3 419Q241.3 426 248.3 426L413 426Q420 426 420 433L420 522" fill="none" stroke="#1e9e57" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M341 255L285.3 255Q278.3 255 278.3 262L278.3 437Q278.3 444 285.3 444L579 444Q586 444 586 451L586 522" fill="none" stroke="#8a45c2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -126,6 +126,6 @@
 <text x="473" y="658" font-size="13" fill="#1d2430"><tspan font-weight="700">GND</tspan><tspan dx="7">masa, la otra pata de cada botón</tspan></text>
 <text x="40" y="694" font-size="13" fill="#5d6673">Los cables solo se unen donde hay un punto. Si se cruzan sin punto, no se tocan.</text>
 <text x="40" y="715" font-size="13" fill="#5d6673">Un botón no tiene polaridad: cualquiera de sus patas puede ser A o B.</text>
-<text x="40" y="736" font-size="13" fill="#5d6673">La batería (litio, 3,7 V) va soldada a los pads BAT+ y BAT− de debajo de la placa.</text>
+<text x="40" y="736" font-size="13" fill="#5d6673">En la XIAO C3, la batería (litio, 3,7 V) va a los pads BAT+ y BAT− de debajo. Otra C3: cargador TP4056 (mira el texto).</text>
 <text x="40" y="757" font-size="13" fill="#5d6673">En un guante, cada botón es un contacto en un dedo y la masa, un contacto en el pulgar.</text>
 </svg>

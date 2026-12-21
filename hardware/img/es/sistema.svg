@@ -38,7 +38,7 @@
 <rect x="56" y="500" width="42.1" height="18" fill="#1f7a3d" rx="9"/>
 <text x="77" y="513.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">hoy</text>
 <text x="56" y="540" font-size="13" fill="#1d2430">Una pantalla por ojo</text>
-<text x="56" y="559" font-size="13" fill="#1d2430">8 cables a cada una</text>
+<text x="56" y="559" font-size="13" fill="#1d2430">7 cables a cada una</text>
 <circle cx="370" cy="519" r="34" fill="#27405e"/>
 <circle cx="370" cy="519" r="30.1" fill="#0b0c10"/>
 <circle cx="367.7" cy="520.2" r="19.3" fill="#6cc24a" stroke="#2e7d32" stroke-width="1.5"/>
@@ -55,7 +55,7 @@
 <text x="476" y="488" font-size="14.5" fill="#1d2430" font-weight="700">Mando o guante</text>
 <rect x="476" y="500" width="109.1" height="18" fill="#a8480f" rx="9"/>
 <text x="530.5" y="513.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">más adelante</text>
-<text x="476" y="540" font-size="13" fill="#1d2430">XIAO ESP32-C3 con 3 botones</text>
+<text x="476" y="540" font-size="13" fill="#1d2430">ESP32-C3 o XIAO ESP32-S3, 3 botones</text>
 <text x="476" y="559" font-size="13" fill="#1d2430">Sin cables, con su batería</text>
 <circle cx="811" cy="519" r="13" fill="#8a45c2" stroke="#1d2430" stroke-width="1.4"/>
 <circle cx="775" cy="519" r="13" fill="#1e9e57" stroke="#1d2430" stroke-width="1.4"/>

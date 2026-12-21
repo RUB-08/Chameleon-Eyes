@@ -103,5 +103,5 @@
 <text x="40" y="676" font-size="13" fill="#5d6673">Los cables solo se unen donde hay un punto. Si se cruzan sin punto, no se tocan.</text>
 <text x="40" y="697" font-size="13" fill="#5d6673">Arriba, la placa de las pantallas. Abajo, solo los dos pines que se usan de cada placa con cámara.</text>
 <text x="40" y="718" font-size="13" fill="#5d6673">Cada placa se alimenta por su propio USB. No unas los pines 5V ni 3V3 de dos placas.</text>
-<text x="40" y="739" font-size="13" fill="#5d6673">La cámara y la luz infrarroja están sin decidir. No pongas LED infrarrojos cerca del ojo por tu cuenta.</text>
+<text x="40" y="739" font-size="13" fill="#5d6673">La luz infrarroja de cada cámara tiene su propio dibujo en la guía: «Luz infrarroja para la cámara».</text>
 </svg>

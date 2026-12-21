@@ -14,8 +14,8 @@ los técnicos.
 ## Qué vas a montar
 
 Una placa pequeña mueve los ojos y cada pantalla redonda enseña un ojo. Las dos pantallas comparten
-todos los cables menos uno, así que el trabajo entero son nueve pines en la placa y ocho en cada
-pantalla.
+todos los cables menos uno, así que el trabajo entero son ocho pines en la placa y siete en cada
+pantalla (nueve en la placa si tus pantallas tienen el pin BLK opcional).
 
 Izquierda y derecha son siempre vistas desde fuera, mirando a la máscara de frente, igual que en la
 vista previa del editor. El ojo izquierdo es la pantalla que ves a tu izquierda cuando miras la
@@ -47,7 +47,7 @@ Abre la que tengas:
 | Pieza | Cuántas | Notas |
 |---|---|---|
 | Seeed Studio XIAO ESP32-S3, normal o Sense | 1 | Las dos tienen los 8 MB de PSRAM que necesitan los ojos. La Sense añade una cámara y un micrófono que el firmware todavía no usa. Las otras XIAO (C3, C6, RP2040, SAMD21) llevan otro chip y el firmware de hoy no funciona en ellas. La C3 está prevista: mira la combinación C. |
-| Pantalla redonda GC9A01 de 1,28", 240 × 240, SPI | 2 | Tiene que tener pin **CS**. Con pin **BLK** (o BL) el firmware puede bajar el brillo; sin él, la luz suele quedarse siempre al máximo. Si su tira de pines viene suelta en la bolsa, hay que soldarla. |
+| Pantalla redonda GC9A01 de 1,28", 240 × 240, SPI | 2 | Tiene que tener pin **CS**. El módulo corriente tiene **7 pines** (RST, CS, DC, SDA, SCL, GND, VCC) y no tiene pin BLK: funciona, pero su luz está siempre encendida y el ajuste de brillo del panel no la cambia. Un módulo de 8 pines (el octavo es BLK o BL) deja que el firmware baje la luz. Si su tira de pines viene suelta en la bolsa, hay que soldarla. |
 | Cable USB-C que lleve datos | 1 | Con los cables que solo cargan no se puede instalar el firmware. |
 
 El cable, las herramientas y la alimentación están más abajo, en [Piezas para todo lo demás](#piezas-para-todo-lo-demás).
@@ -64,10 +64,10 @@ El cable, las herramientas y la alimentación están más abajo, en [Piezas para
 | **D8** (GPIO7) | **SCL** | las dos | amarillo |
 | **D10** (GPIO9) | **SDA** | las dos | azul |
 | **D2** (GPIO3) | **DC** | las dos | verde |
-| **D3** (GPIO4) | **RES** | las dos | morado |
+| **D3** (GPIO4) | **RST** | las dos | morado |
 | **D0** (GPIO1) | **CS** | la izquierda | naranja |
 | **D1** (GPIO2) | **CS** | la derecha | marrón |
-| **D6** (GPIO43) | **BLK** | las dos | gris |
+| **D6** (GPIO43) | **BLK** (solo en pantallas de 8 pines) | las dos | gris |
 <!-- /gen -->
 
 Antes de empezar:
@@ -75,7 +75,7 @@ Antes de empezar:
 - El dibujo enseña qué pin va con qué pin, no cómo quedan las piezas dentro de la máscara.
 - El orden de los pines cambia de un módulo de pantalla a otro. Guíate por el nombre escrito junto a
   cada pin, nunca por su posición. Algunos módulos ponen SCK o CLK en vez de SCL, MOSI o DIN en vez
-  de SDA, RST en vez de RES y BL en vez de BLK: son los mismos pines.
+  de SDA, RES en vez de RST: son los mismos pines. Tu módulo puede tener 7 pines, sin BLK: mira el paso 5.
 - La XIAO está dibujada desde arriba con el conector USB-C arriba, igual que en el patillaje de Seeed.
 - Los colores de los cables son solo una sugerencia, pero usar un color por señal ayuda a ver los fallos.
 
@@ -102,7 +102,7 @@ Los nombres SCL y SDA parecen de I²C, pero esto es SPI: SCL es el reloj y SDA s
 
 #### Paso 3 de 5: control
 
-![Paso 3: D2 a DC y D3 a RES en las dos pantallas](img/es/a-paso-3.svg)
+![Paso 3: D2 a DC y D3 a RST en las dos pantallas](img/es/a-paso-3.svg)
 
 #### Paso 4 de 5: CS, uno para cada pantalla
 
@@ -113,15 +113,9 @@ queda a tu izquierda cuando miras la máscara de frente, desde fuera.
 
 #### Paso 5 de 5: luz
 
-![Paso 5: D6 a BLK en las dos pantallas](img/es/a-paso-5.svg)
+Este paso no tiene dibujo. Solo si tus pantallas tienen 8 pines (el octavo es BLK o BL): une D6 a BLK en las dos pantallas. Con él, el panel puede bajar el brillo. Las de 7 pines no lo tienen: su luz está siempre encendida y el brillo del panel no la cambia.
 
-En casi todos estos módulos BLK es solo la entrada de un transistor pequeño que enciende la luz,
-así que un pin de la placa puede mandar en las dos pantallas. Hay dos casos distintos:
-
-- Tus módulos no tienen pin BLK: sáltate este paso. Su luz está siempre encendida.
-- El vendedor dice que ese pin (muchas veces lo llaman LED) alimenta la luz directamente: no lo
-  conectes a D6, porque un pin de la placa no puede dar tanta corriente. Conéctalo como diga el
-  vendedor, normalmente a 3V3. La luz se queda al máximo y el ajuste de brillo no hace nada.
+Si el vendedor dice que el octavo pin (muchas veces lo llaman LED) alimenta la luz directamente, no lo conectes a D6, porque un pin de la placa no puede dar tanta corriente. Conéctalo como diga el vendedor, normalmente a 3V3.
 
 #### Primer encendido
 
@@ -181,10 +175,10 @@ N4R2), la N32R8V y la N32R16V (su flash es de otro tipo) ni los chips que no son
 | **GPIO7** (J1, pin 7) | **SCL** | las dos | amarillo |
 | **GPIO9** (J1, pin 15) | **SDA** | las dos | azul |
 | **GPIO3** (J1, pin 13) | **DC** | las dos | verde |
-| **GPIO4** (J1, pin 4) | **RES** | las dos | morado |
+| **GPIO4** (J1, pin 4) | **RST** | las dos | morado |
 | **GPIO1** (J3, pin 4) | **CS** | la izquierda | naranja |
 | **GPIO2** (J3, pin 5) | **CS** | la derecha | marrón |
-| **TX** (GPIO43; J3, pin 2) | **BLK** | las dos | gris |
+| **TX** (GPIO43; J3, pin 2) | **BLK** (solo en pantallas de 8 pines) | las dos | gris |
 <!-- /gen -->
 
 Antes de empezar:
@@ -196,7 +190,7 @@ Antes de empezar:
   esptool, pero el instalador del navegador no lo ofrece.
 - El GPIO43 es también la línea TX que va al chip USB-UART de la placa. Compartirla con la luz no
   hace daño.
-- Todo lo dicho en A sobre las pantallas vale también aquí: los nombres de los pines, su orden y el pin BLK.
+- Todo lo dicho en A sobre las pantallas vale también aquí: los nombres de los pines, su orden y el pin BLK que solo tienen los módulos de 8 pines.
 
 ### B3. Paso a paso
 
@@ -218,7 +212,7 @@ Usa un pin **3V3**, no el de 5V: no todos los módulos de pantalla aceptan 5 V.
 
 #### Paso 3 de 5: control
 
-![Paso 3: GPIO3 a DC y GPIO4 a RES en las dos pantallas](img/es/b-paso-3.svg)
+![Paso 3: GPIO3 a DC y GPIO4 a RST en las dos pantallas](img/es/b-paso-3.svg)
 
 #### Paso 4 de 5: CS, uno para cada pantalla
 
@@ -226,7 +220,7 @@ Usa un pin **3V3**, no el de 5V: no todos los módulos de pantalla aceptan 5 V.
 
 #### Paso 5 de 5: luz
 
-![Paso 5: TX (GPIO43) a BLK en las dos pantallas](img/es/b-paso-5.svg)
+Este paso no tiene dibujo. Solo si tus pantallas tienen 8 pines (el octavo es BLK o BL): une TX (GPIO43) a BLK en las dos pantallas. Con él, el panel puede bajar el brillo. Las de 7 pines no lo tienen: su luz está siempre encendida y el brillo del panel no la cambia.
 
 #### Primer encendido
 
@@ -270,10 +264,10 @@ Usa un pin **3V3**, no el de 5V: no todos los módulos de pantalla aceptan 5 V.
 | **D8** (GPIO8) | **SCL** | las dos | amarillo |
 | **D10** (GPIO10) | **SDA** | las dos | azul |
 | **D2** (GPIO4) | **DC** | las dos | verde |
-| **D3** (GPIO5) | **RES** | las dos | morado |
+| **D3** (GPIO5) | **RST** | las dos | morado |
 | **D0** (GPIO2) | **CS** | la izquierda | naranja |
 | **D1** (GPIO3) | **CS** | la derecha | marrón |
-| **D6** (GPIO21) | **BLK** | las dos | gris |
+| **D6** (GPIO21) | **BLK** (solo en pantallas de 8 pines) | las dos | gris |
 <!-- /gen -->
 
 ![Esquema eléctrico previsto de la XIAO ESP32-C3 con las dos pantallas GC9A01](img/es/c-esquema.svg)
@@ -397,7 +391,8 @@ la cámara ocupa 14 de sus pines. Por eso el segundo ojo necesita siempre su pro
 | Pieza | Cuántas | Notas |
 |---|---|---|
 | Seeed Studio XIAO ESP32-S3 Sense | Montaje 1: 1. Montaje 2: 2. Montaje 3: 1 o 2, además de la placa de las pantallas. | La que tiene conector de cámara: una por cada ojo que quieras seguir. En los montajes 1 y 2 la placa de las pantallas tiene que ser una Sense. La XIAO ESP32-S3 normal no tiene ese conector: vale para las pantallas del montaje 3, no para llevar una cámara. |
-| Cámara y luz infrarroja | Sin decidir | La cámara que se vende con la placa es para fotos normales. No está decidido qué cámara ni qué luz se usarán. |
+| Cámara | La que trae la placa | Es para fotos normales y puede llevar un filtro que no deja pasar el infrarrojo: compruébalo con la prueba del mando, más abajo. Si no lo ve, hará falta otra cámara; no está decidido cuál. |
+| Luz infrarroja | De 2 a 4 piezas con LED por cada cámara | Mira «Luz infrarroja para la cámara», más abajo. |
 | Cable fino | 2 o 3 colores | Solo en los montajes 2 y 3. Un cable de datos por placa, y la masa. |
 | Resistencia de 1 kΩ | 1 por cable de datos | Solo en los montajes 2 y 3. Recomendada. Va en serie, en cualquier punto del cable de datos: evita que una placa encendida alimente por ese cable a otra que está apagada. |
 
@@ -447,43 +442,141 @@ la cámara ocupa 14 de sus pines. Por eso el segundo ojo necesita siempre su pro
 - La segunda placa de seguimiento está prevista solo si la placa de las pantallas es un ESP32-S3.
   En una XIAO ESP32-C3 ese rótulo es también el pin BOOT.
 
-Esto vale para los tres montajes. **No pongas LED infrarrojos cerca del ojo por tu cuenta.** La
-luz infrarroja no se ve y no hace parpadear, así que si es demasiada hace daño sin avisar. Esta
-guía dirá la pieza, la corriente y la distancia cuando estén calculadas.
+**Luz infrarroja para la cámara**
 
-</details>
+> **Sin probar todavía en la máscara.** Dentro de la máscara está oscuro, y una luz que se ve te
+> deslumbraría. La cámara se ilumina con luz infrarroja: tú no la ves y ella sí (si no lleva
+> filtro: haz antes la prueba del mando). Pero la luz infrarroja no hace parpadear ni cerrar la
+> pupila, así que si es demasiada hace daño sin avisar. **No pongas otros LED, ni más, ni con menos
+> resistencia de lo que dice aquí.**
 
-<details>
-<summary><b>Mando y guante</b> (previsto)</summary>
+Vale para los tres montajes: cada placa con cámara lleva su propia cadena. La cadena son piezas
+pequeñas, cada una con su LED y su resistencia, enchufadas una detrás de otra: un cable desde la
+placa, los **puentes** (con dos conectores: entrada y salida) y, al final, la **pieza final** (con
+uno solo, el de entrada). 3V3 y GND pasan de largo por cada puente, así que los LED van en paralelo:
+cada puente que añades suma un LED.
 
-> **Aún no hay firmware.** El plan: un mando pequeño en la mano, o contactos en los dedos de un
-> guante, para cambiar de expresión sin tocar el móvil. Habla con la máscara por radio, así que no
-> va ningún cable de la mano a la máscara. Las piezas y los pines pueden cambiar antes de que
-> funcione.
+![Cadena de piezas con LED infrarrojo: el cable de 3V3 y GND de la placa de la cámara, tres puentes y la pieza final, cada una con su LED y su resistencia](img/es/infrarrojo.svg)
 
 | Pieza | Cuántas | Notas |
 |---|---|---|
-| Seeed Studio XIAO ESP32-C3 | 1 | Hay que enchufarle su antena pequeña para que la radio llegue. |
+| LED infrarrojo de 850 nm, SMD 1206, sin lente | 1 por pieza: 2 por cámara para empezar; como mucho 4 | Las cuentas de abajo son para este LED. Con otro hay que rehacerlas. |
+| Resistencia de 1 kΩ, 1/4 W | 1 por pieza | En la propia pieza, en serie con su LED. No pongas una menor. |
+| Conector de 2 pines con forma (Molex PicoBlade de 1,25 mm o JST-PH de 2 mm) | 1 pareja por pieza | Con forma, para que no entre al revés. La hembra (contactos escondidos) va en el lado que trae la corriente: al final del cable de la placa y en la salida de cada puente. El macho, en la entrada de cada pieza. |
+| Trocito de placa perforada | 1 por pieza | Para soldar el LED y la resistencia. |
+| Cable fino rojo y negro | Un poco | Del pin 3V3 y del GND de la placa de la cámara hasta la primera hembra. |
+
+1. **Antes de soldar, busca el − del LED.** Con el polímetro en modo diodo, en un sentido marca
+   unos 1,1–1,4 V y en el otro nada. Cuando marca, la punta negra está en el −. Suele ser el lado
+   de la marca verde.
+2. **Haz la pieza final:** en un trocito de placa, del + a la resistencia de 1 kΩ, de la
+   resistencia al LED y del − del LED al −. Suelda al + y al − los cables de un macho: el rojo al
+   +, el negro al −.
+3. **Haz cada puente** igual que la pieza final y suelda además, al mismo + y al mismo −, los
+   cables de una hembra: rojo con rojo y negro con negro. Así 3V3 y GND siguen hacia la pieza
+   siguiente.
+4. **Haz el cable de la placa:** rojo del pin **3V3** de la placa de la cámara y negro de **GND**,
+   a una hembra. El mismo color en el mismo hueco en todos los conectores.
+5. **Comprueba la cadena** antes de meterla en la máscara: cable, puente 1 y pieza final.
+   Conecta la placa por USB y mira los LED con la cámara delantera del móvil (la de atrás de
+   algunos móviles no ve el infrarrojo). Encendidos, se ve un brillo violeta. Si uno no brilla,
+   mira si está al revés: así no se rompe, solo no se enciende.
+6. **Colócalos como en el segundo dibujo** y mira la imagen en el panel antes de ponerte la máscara.
+
+![Dónde van los LED: de lado, a 3 cm o más del ojo; de frente, a 1–2 cm a los lados del objetivo](img/es/infrarrojo-sitio.svg)
+
+- **Al pin 3V3, no al 5V.** Con 5V pasaría casi el doble de corriente.
+- Empieza con el puente 1 y la pieza final: 2 LED. Si la imagen sale oscura, añade puentes, como
+  mucho 3 puentes: 4 LED por ojo. Nunca una resistencia menor de 1 kΩ: para más luz, más puentes.
+- Cada LED, a 3 cm o más del ojo y a 1–2 cm del objetivo, apuntando al ojo. Pegado al objetivo, la
+  pupila sale clara y el detector, que busca una oscura, no la encuentra.
+- Nada de placas de iluminación infrarroja, aros de LED de cámaras de vigilancia ni LED de 1–3 W.
+- **La prueba del mando**, antes de comprar o soldar nada: conecta la placa de la cámara al panel
+  («Seguimiento», «Placa por USB»), pon delante un mando de la tele y pulsa un botón. Si en la
+  imagen se ve parpadear la luz del mando, la cámara ve el infrarrojo. Si no, la cámara lleva
+  filtro y estos LED no le sirven.
+
+**Las cuentas.** La norma IEC 62471 pone el límite para la córnea en 100 W/m² con la luz encendida
+todo el rato (más de 1000 s). Esta guía se queda 10 veces por debajo: 10 W/m² como mucho. Con este
+LED, en el peor caso (30 mW de luz a 20 mA), cada pieza con 1 kΩ en 3V3 pasa unos 2 mA y da como
+mucho 1,1 W/m² a 3 cm; 4 piezas, 4,3 W/m²; 4 piezas al pin 5V por error, 8,3 W/m². Con otro LED, la
+regla es: la suma de las intensidades de todos los LED, en mW/sr, no debe pasar de la distancia al
+ojo en cm, al cuadrado (a 3 cm, 9 mW/sr).
+</details>
+
+<details>
+<summary><b>Mando y guante</b> (sin probar)</summary>
+
+> **Sin probar todavía en una placa.** Un mando pequeño en la mano, o contactos en los dedos de un
+> guante, para cambiar de expresión sin tocar el móvil. Habla con la máscara por radio, así que no
+> va ningún cable de la mano a la máscara. El firmware ya existe (está en `remote/`) y compila, pero
+> nadie lo ha probado en una placa: las piezas y los pines pueden cambiar.
+
+**Qué placa elegir.** Sirve cualquier ESP32-C3, también las genéricas (como la SuperMini): en ellas
+los pines se buscan por su número, **3, 4, 5** y **G/GND**, no por el rótulo (la XIAO C3 los rotula
+D1, D2 y D3). O una XIAO ESP32-S3 (sirve una S3 Sense, sin usar la cámara).
+
+| Pieza | Cuántas | Notas |
+|---|---|---|
+| Una placa ESP32-C3 (genérica o XIAO) o una XIAO ESP32-S3 | 1 | Hay que enchufarle su antena pequeña, si la trae, para que la radio llegue. |
 | Pulsadores | 3 | En un guante: un contacto en tres dedos y otro en el pulgar. |
-| Batería de litio de 3,7 V, de una celda | 1 | Que lleve circuito de protección (las que se venden con cables y conector suelen llevarlo). Soldada a los pads de batería de debajo de la placa, que la carga por USB. Comprueba la polaridad en [la página de Seeed](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) antes de soldar. |
+| Batería de litio de 3,7 V, de una celda | 1 | Que lleve circuito de protección (las que se venden con cables y conector suelen llevarlo). |
 | Cable fino | 4 colores | |
 
-![Cableado previsto del mando: una XIAO ESP32-C3 con tres botones](img/es/mando.svg)
+**La batería.**
+
+- **XIAO C3 y XIAO S3**: la batería va soldada a los pads de batería de debajo de la placa, que la
+  carga por USB. Comprueba la polaridad en la página de Seeed
+  ([C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/),
+  [S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/)) antes de soldar.
+- **Una C3 genérica no carga baterías.** Pon un cargador TP4056 con protección entre la batería y la
+  placa, y un interruptor desde el cargador hasta el pin 5V de la placa. Apaga el interruptor antes
+  de enchufar el USB de la placa.
+- Si la placa tiene un LED rojo de encendido, gasta corriente siempre: para que la batería dure
+  meses, hay que quitarlo.
+
+**C3: cualquier ESP32-C3.** Los botones van a los pines GPIO3, GPIO4 y GPIO5, y la otra pata de
+cada uno a GND. En la XIAO C3 son D1, D2 y D3, y por eso lleva el dibujo.
+
+![Cableado del mando en una ESP32-C3, dibujado en la XIAO ESP32-C3: tres botones](img/es/mando.svg)
 
 <!-- gen:anadido-mando -->
 | Pin de la placa | A qué pin va | Cable en el dibujo | Sentido | Para qué sirve |
 |---|---|---|---|---|
-| **D1** (GPIO3) | **A** (botón 1) | naranja | botón → placa | Al pulsar el botón 1, este pin queda unido a masa. También despierta al mando. |
-| **D2** (GPIO4) | **A** (botón 2) | verde | botón → placa | Lo mismo para el botón 2. |
-| **D3** (GPIO5) | **A** (botón 3) | morado | botón → placa | Lo mismo para el botón 3. |
+| **GPIO3** (en la XIAO C3: D1) | **A** (botón 1) | naranja | botón → placa | Al pulsar el botón 1, este pin queda unido a masa. También despierta al mando. |
+| **GPIO4** (en la XIAO C3: D2) | **A** (botón 2) | verde | botón → placa | Lo mismo para el botón 2. |
+| **GPIO5** (en la XIAO C3: D3) | **A** (botón 3) | morado | botón → placa | Lo mismo para el botón 3. |
 | **GND** | **B** (botón 1, botón 2, botón 3) | negro | referencia | La otra pata de los tres botones. |
 <!-- /gen -->
 
-- Está previsto que cada botón haga tres cosas: pulsación corta, pulsación larga y doble pulsación.
-- Los botones van a pines que pueden despertar al chip, para que el mando duerma entre pulsaciones
-  y la batería dure.
+**XIAO ESP32-S3**
+
+![Cableado del mando en la XIAO ESP32-S3: tres botones](img/es/mando-s3.svg)
+
+<!-- gen:anadido-mando-s3 -->
+| Pin de la placa | A qué pin va | Cable en el dibujo | Sentido | Para qué sirve |
+|---|---|---|---|---|
+| **D1** (GPIO2) | **A** (botón 1) | naranja | botón → placa | Al pulsar el botón 1, este pin queda unido a masa. También despierta al mando. |
+| **D2** (GPIO3) | **A** (botón 2) | verde | botón → placa | Lo mismo para el botón 2. |
+| **D3** (GPIO4) | **A** (botón 3) | morado | botón → placa | Lo mismo para el botón 3. |
+| **GND** | **B** (botón 1, botón 2, botón 3) | negro | referencia | La otra pata de los tres botones. |
+<!-- /gen -->
+
+**Instalarlo, emparejarlo y olvidarlo**
+
+- Instalarlo: en la página «Instalar en la placa», elige «Mando (ESP32-C3)» o «Mando (XIAO ESP32-S3)».
+  El firmware está en `remote/`.
+- Emparejarlo: en el panel, pestaña «Botones» → «Emparejar un mando», y pulsa cualquier botón del mando.
+- Pasarlo a otra máscara, o después de «Olvidar» en el panel: mantén el botón 1 pulsado diez segundos y
+  vuelve a emparejarlo.
+- El LED está solo en la S3: parpadea mientras se empareja. La C3 no lo usa.
+- Cada botón hace tres cosas: pulsación corta, larga y doble.
+- El mando duerme entre pulsaciones para que la batería dure; la primera pulsación tras dormir
+  puede tardar hasta medio segundo.
+- Los botones van a pines que despiertan al chip. En la S3 sirven los pines de D1 a D3.
 - Deja D0, D8 y D9 sin botones: el chip los mira al arrancar, y un botón pulsado ahí podría
-  impedirle arrancar.
+  impedirle arrancar. Es lo que pasa en la XIAO C3; en otra C3, los pines de arranque son los de los
+  números 2, 8 y 9.
 - La placa no puede medir su propia batería. Cómo enseñar lo que queda está sin diseñar.
 
 </details>
@@ -552,10 +645,10 @@ en la máscara.
 | `SCK` | **SCL** | SCK, CLK | 7 | placa → pantallas | Reloj del SPI: marca cuándo se lee cada bit. Común a las dos pantallas. |
 | `MOSI` | **SDA** | MOSI, DIN | 9 | placa → pantallas | Datos del SPI: por aquí van las órdenes y la imagen. Común a las dos pantallas. |
 | `DC` | **DC** | D/C | 3 | placa → pantallas | Dice si lo que llega por los datos es una orden (0) o imagen (1). Común. |
-| `RST` | **RES** | RST, RESET | 4 | placa → pantallas | Reinicia las dos pantallas al arrancar. Común. |
+| `RST` | **RST** | RES, RESET | 4 | placa → pantallas | Reinicia las dos pantallas al arrancar. Común. |
 | `CS_L` | **CS** | SS | 1 | placa → pantalla izquierda | Elige la pantalla izquierda: solo escucha mientras está a 0. Un cable para ella sola. |
 | `CS_R` | **CS** | SS | 2 | placa → pantalla derecha | Elige la pantalla derecha: solo escucha mientras está a 0. Un cable para ella sola. |
-| `BL` | **BLK** | BL, LED | 43 | placa → pantallas | Luz de fondo de las dos pantallas; el brillo se regula por PWM. Común. |
+| `BL` | **BLK** | BL, LED | 43 | placa → pantallas | Solo en pantallas de 8 pines: luz de fondo de las dos; el brillo se regula por PWM. Común. |
 <!-- /gen -->
 
 Los valores del dibujo y de la tabla (pines, velocidad del SPI, frecuencia de la luz) son los que
@@ -569,11 +662,11 @@ reales según lo pruebe la gente.
 | Lo que ves | Causa probable | Qué hacer |
 |---|---|---|
 | No se enciende nada | Sin alimentación, o VCC y GND cambiados | Desenchufa enseguida. Revisa 3V3 y GND. |
-| La luz se enciende pero no hay imagen | Un cable de datos o de control está mal o suelto, o el firmware no está instalado | Revisa SCL, SDA, DC, RES y CS por su nombre. Instala el firmware otra vez. |
-| Solo funciona un ojo | El cable CS de la otra pantalla, o una de sus soldaduras | Revisa los ocho pines de esa pantalla. |
+| La luz se enciende pero no hay imagen | Un cable de datos o de control está mal o suelto, o el firmware no está instalado | Revisa SCL, SDA, DC, RST y CS por su nombre. Instala el firmware otra vez. |
+| Solo funciona un ojo | El cable CS de la otra pantalla, o una de sus soldaduras | Revisa los siete pines de esa pantalla. |
 | Las dos pantallas enseñan exactamente el mismo ojo | Los dos pines CS están unidos | Cada CS necesita su propio cable. |
 | Los ojos salen en el lado contrario | Los cables de CS están cambiados | Intercámbialos. |
-| Hay imagen pero la luz está apagada o muy floja | En este módulo BLK no es la entrada que espera el firmware | Mira los dos casos del paso 5 de A. |
+| Hay imagen pero la luz está apagada o muy floja | Un módulo de 8 pines cuyo BLK no es la entrada que espera el firmware (los de 7 pines tienen la luz siempre encendida) | Mira el paso 5 de A. |
 | El rojo y el azul salen cambiados | El módulo usa el otro orden de colores | Pon `kBgr = false` en el perfil de placa y compila el firmware otra vez. |
 | Los colores parecen el negativo de una foto | El módulo no necesita los colores invertidos | Pon `kInvertColors = false` y compila otra vez. |
 | Ruido, rayas o parpadeo en la imagen | Cables demasiado largos para la velocidad del SPI | Acórtalos, o pon `kSpiHz` a 40 MHz y compila otra vez. |

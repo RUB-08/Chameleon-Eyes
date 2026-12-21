@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 772" width="880" height="772" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Where the LEDs go: 3 cm or more from the eye, beside the lens">
+<title>Where the LEDs go: 3 cm or more from the eye, beside the lens</title>
+<rect width="880" height="772" fill="#f7f5ef"/>
+<text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">Where the LEDs go: 3 cm or more from the eye, beside the lens</text>
+<text x="40" y="66" font-size="14.5" fill="#1d2430">Top: from the side. Bottom: from the front, as your eye sees it.</text>
+<text x="40" y="108" font-size="14.5" fill="#1d2430" font-weight="700">From the side</text>
+<circle cx="196" cy="258" r="62" fill="#ffffff" stroke="#1d2430" stroke-width="2"/>
+<path d="M250 230Q272 258 250 286" fill="none" stroke="#1d2430" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 238V278" fill="none" stroke="#6cc24a" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M248 249V267" fill="none" stroke="#0b0c10" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="196" y="350" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">your eye</text>
+<path d="M446 258H264" fill="none" stroke="#5d6673" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M462 175L264 236" fill="none" stroke="#7a3fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M462 175L264 280" fill="none" stroke="#7a3fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="470" y="198" width="10" height="120" fill="#22262d" rx="2"/>
+<rect x="446" y="246" width="24" height="24" fill="#2b3038" rx="3"/>
+<rect x="470" y="155" width="10" height="40" fill="#2f6b45" rx="2"/>
+<rect x="462" y="168" width="8" height="14" fill="#e9d8a6" stroke="#8b8577" stroke-width="1"/>
+<text x="512" y="180" font-size="13" fill="#5d6673">LED piece</text>
+<text x="512" y="263" font-size="13" fill="#5d6673">camera</text>
+<path d="M262 228V120M462 164V120" fill="none" stroke="#5d6673" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M262 128H462M262 121V135M462 121V135" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="362" y="120" font-size="13.5" fill="#1d2430" text-anchor="middle" font-weight="700">3 cm or more</text>
+<path d="M496 175V258M489 175H503M489 258H503" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="512" y="226" font-size="13.5" fill="#1d2430" font-weight="700">1–2 cm</text>
+<text x="40" y="392" font-size="14.5" fill="#1d2430" font-weight="700">From the front, as your eye sees it</text>
+<rect x="404" y="484" width="72" height="72" fill="#22262d" rx="8"/>
+<circle cx="440" cy="520" r="22" fill="#2b3038" stroke="#8b929b" stroke-width="1.5"/>
+<circle cx="440" cy="520" r="13" fill="#0f1318" stroke="#5d6673" stroke-width="1.5"/>
+<text x="440" y="578" font-size="13" fill="#5d6673" text-anchor="middle">camera</text>
+<rect x="304" y="504" width="32" height="32" fill="#2f6b45" rx="4"/>
+<rect x="314" y="514" width="12" height="12" fill="#e9d8a6" stroke="#8b8577" stroke-width="1"/>
+<text x="320" y="556" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">1</text>
+<rect x="544" y="504" width="32" height="32" fill="#2f6b45" rx="4"/>
+<rect x="554" y="514" width="12" height="12" fill="#e9d8a6" stroke="#8b8577" stroke-width="1"/>
+<text x="560" y="556" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">2</text>
+<rect x="424" y="384" width="32" height="32" fill="#2f6b45" rx="4"/>
+<rect x="434" y="394" width="12" height="12" fill="#e9d8a6" stroke="#8b8577" stroke-width="1"/>
+<text x="468" y="405" font-size="13" fill="#5d6673">3: optional</text>
+<rect x="424" y="624" width="32" height="32" fill="#2f6b45" rx="4"/>
+<rect x="434" y="634" width="12" height="12" fill="#e9d8a6" stroke="#8b8577" stroke-width="1"/>
+<text x="468" y="645" font-size="13" fill="#5d6673">4: optional</text>
+<path d="M320 490V474M440 480V474" fill="none" stroke="#5d6673" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M320 468H440M320 461V475M440 461V475" fill="none" stroke="#1d2430" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="380" y="460" font-size="13.5" fill="#1d2430" text-anchor="middle" font-weight="700">1–2 cm</text>
+<text x="40" y="704" font-size="13" fill="#5d6673">The LEDs point at the eye. Right next to the lens, the pupil shows up bright and is not found.</text>
+<text x="40" y="725" font-size="13" fill="#5d6673">The 3 cm are to the nearest LED. Further away is safer.</text>
+<text x="40" y="746" font-size="13" fill="#5d6673">The light cannot be seen. To check that a LED is on, look at it with the front camera of a phone.</text>
+</svg>

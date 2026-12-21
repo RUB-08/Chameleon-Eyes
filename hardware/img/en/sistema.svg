@@ -37,7 +37,7 @@
 <rect x="56" y="500" width="58.1" height="18" fill="#1f7a3d" rx="9"/>
 <text x="85.1" y="513.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">today</text>
 <text x="56" y="540" font-size="13" fill="#1d2430">One display per eye</text>
-<text x="56" y="559" font-size="13" fill="#1d2430">8 wires to each one</text>
+<text x="56" y="559" font-size="13" fill="#1d2430">7 wires to each one</text>
 <circle cx="370" cy="519" r="34" fill="#27405e"/>
 <circle cx="370" cy="519" r="30.1" fill="#0b0c10"/>
 <circle cx="367.7" cy="520.2" r="19.3" fill="#6cc24a" stroke="#2e7d32" stroke-width="1.5"/>
@@ -54,7 +54,7 @@
 <text x="476" y="488" font-size="14.5" fill="#1d2430" font-weight="700">Remote or glove</text>
 <rect x="476" y="500" width="54.6" height="18" fill="#a8480f" rx="9"/>
 <text x="503.3" y="513.4" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">later</text>
-<text x="476" y="540" font-size="13" fill="#1d2430">XIAO ESP32-C3 with 3 buttons</text>
+<text x="476" y="540" font-size="13" fill="#1d2430">ESP32-C3 or XIAO ESP32-S3, 3 buttons</text>
 <text x="476" y="559" font-size="13" fill="#1d2430">No wires, its own battery</text>
 <circle cx="811" cy="519" r="13" fill="#8a45c2" stroke="#1d2430" stroke-width="1.4"/>
 <circle cx="775" cy="519" r="13" fill="#1e9e57" stroke="#1d2430" stroke-width="1.4"/>
