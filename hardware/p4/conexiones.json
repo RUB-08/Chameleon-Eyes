@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "nota": "Única fuente de los pines de la guía de los ojos grandes (2 × ESP32-P4-WIFI6 + 2 × 4-DSI-TOUCH-C). tools/esquemas_p4.py dibuja de aquí los esquemas y las tablas, y comprueba que coincide con firmware-p4/boards.",
+  "fuente": "Esquema eléctrico oficial de Waveshare (https://files.waveshare.com/wiki/ESP32-P4-WIFI6/ESP32-P4-WIFI6.pdf), regleta U10 y conectores J1, J2 y P1. Leído el 2026-12-27.",
+  "placa": {
+    "nombre": "Waveshare ESP32-P4-WIFI6",
+    "perfil": "firmware-p4/boards/p4_round4c_x2.h",
+    "orientacion": "usb-arriba",
+    "izquierda": [["52", 52], ["51", 51], ["GND", null], ["31", 31], ["30", 30], ["29", 29], ["28", 28], ["GND", null], ["50", 50], ["49", 49],
+                  ["5", 5], ["4", 4], ["GND", null], ["3", 3], ["2", 2], ["SCL", 8], ["SDA", 7], ["GND", null], ["24", 24], ["25", 25]],
+    "derecha": [["VBUS", null], ["VSYS", null], ["GND", null], ["EN", null], ["3V3", null], ["20", 20], ["21", 21], ["GND", null], ["22", 22], ["23", 23],
+                ["RUN", null], ["26", 26], ["GND", null], ["27", 27], ["32", 32], ["33", 33], ["46", 46], ["GND", null], ["47", 47], ["48", 48]]
+  },
+  "cables": {
+    "tx": {"color": "#f07a1a", "color_nombre": {"es": "naranja", "en": "orange"},
+           "principal": {"lado": "izquierda", "indice": 6, "firmware": "kLinkTx"},
+           "seguidora": {"lado": "izquierda", "indice": 5, "firmware": "kLinkRx"}},
+    "rx": {"color": "#1f6fd0", "color_nombre": {"es": "azul", "en": "blue"},
+           "principal": {"lado": "izquierda", "indice": 5, "firmware": "kLinkRx"},
+           "seguidora": {"lado": "izquierda", "indice": 6, "firmware": "kLinkTx"}},
+    "masa": {"color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"},
+             "principal": {"lado": "izquierda", "indice": 7, "firmware": null},
+             "seguidora": {"lado": "izquierda", "indice": 7, "firmware": null}}
+  },
+  "puente": {"color": "#c2347f", "pin": {"lado": "izquierda", "indice": 3, "firmware": "kFollowerGpio"},
+             "masa": {"lado": "izquierda", "indice": 2, "firmware": null}},
+  "tira": {
+    "v33": {"color": "#d62828", "color_nombre": {"es": "rojo", "en": "red"}, "lado": "derecha", "indice": 4, "firmware": null},
+    "sda": {"color": "#8a45c2", "color_nombre": {"es": "morado", "en": "purple"}, "lado": "derecha", "indice": 5, "firmware": "kAirSda"},
+    "scl": {"color": "#12908e", "color_nombre": {"es": "turquesa", "en": "teal"}, "lado": "derecha", "indice": 6, "firmware": "kAirScl"},
+    "gnd": {"color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"}, "lado": "derecha", "indice": 7, "firmware": null},
+    "v1": {"color": "#f07a1a", "color_nombre": {"es": "naranja", "en": "orange"}, "lado": "derecha", "indice": 8, "firmware": "kFanGpio[0]"},
+    "v2": {"color": "#1f6fd0", "color_nombre": {"es": "azul", "en": "blue"}, "lado": "derecha", "indice": 9, "firmware": "kFanGpio[1]"}
+  },
+  "reservados": [4, 5]
+}

@@ -33,6 +33,7 @@ cada dibujo dice lo mismo con texto.
 | **C** | Seeed Studio XIAO ESP32-C3, pequeña y barata | 2 × GC9A01, redonda, 1,28", 240 × 240 | Más adelante. Aún no hay firmware. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, redonda, 1,85" | Más adelante. Aún no hay firmware. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Incluida en cada placa | Más adelante. Aún no hay firmware. |
+| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, redonda, 4", 720 × 720 | Tiene [su propia guía](p4/README.es.md). Hay firmware para una placa; el que une las dos está en camino. Todavía sin probar en una placa. |
 
 Abre la que tengas:
 

@@ -32,6 +32,7 @@ says the same in text.
 | **C** | Seeed Studio XIAO ESP32-C3, small and cheap | 2 × GC9A01, round, 1.28", 240 × 240 | Coming later. No firmware yet. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, round, 1.85" | Coming later. No firmware yet. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Built into each board | Coming later. No firmware yet. |
+| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, round, 4", 720 × 720 | Has [its own guide](p4/README.md). There is firmware for one board; the one that joins both is on its way. Not tested on a board yet. |
 
 Open the one you have:
 
