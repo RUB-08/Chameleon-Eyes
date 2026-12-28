@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 753" width="880" height="753" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="2. What plugs in (the same on both boards)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 775" width="880" height="775" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="2. What plugs in (the same on both boards)">
 <title>2. What plugs in (the same on both boards)</title>
-<rect width="880" height="753" fill="#f7f5ef"/>
+<rect width="880" height="775" fill="#f7f5ef"/>
 <text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">2. What plugs in (the same on both boards)</text>
 <text x="40" y="66" font-size="14" fill="#1d2430">None of this is soldered. Everything unplugged from power. Not to scale.</text>
 <circle cx="724" cy="308" r="132" fill="#2b3038" stroke="#8b929b" stroke-width="3"/>
@@ -125,10 +125,12 @@
 <path d="M381.8 275.8H676" fill="none" stroke="#bdb398" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
 <rect x="668" y="230.7" width="20" height="56" fill="#0f1216" stroke="#5d6673" stroke-width="1"/>
 <rect x="668" y="346" width="20" height="34" fill="#f1ead9" stroke="#8b8577" stroke-width="1"/>
-<path d="M384.3 489.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L678 356" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M384.3 489.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L678 356" fill="none" stroke="#d62828" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M435.3 489.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L678 371" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M435.3 489.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L678 371" fill="none" stroke="#1e1e1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.3 495.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L666 356" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M384.3 495.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L666 356" fill="none" stroke="#d62828" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M435.3 495.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L666 371" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M435.3 495.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L666 371" fill="none" stroke="#1e1e1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378.8" y="478.2" width="62" height="20" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
+<rect x="662" y="349" width="20" height="28" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
 <rect x="70" y="349.9" width="108" height="108" fill="#2f6b45"/>
 <circle cx="124" cy="403.9" r="32" fill="#1d2126" stroke="#8b929b" stroke-width="2"/>
 <circle cx="124" cy="403.9" r="17" fill="#0b0c10" stroke="#5d6673" stroke-width="1.5"/>
@@ -149,14 +151,29 @@
 <text x="541" y="172.7" font-size="12.5" fill="#1d2430">that comes with the display</text>
 <circle cx="584" cy="521.2" r="13" fill="#1d2430"/>
 <text x="584" y="526.2" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
-<text x="605" y="518.2" font-size="12.5" fill="#1d2430">2-to-4-pin cable</text>
-<text x="605" y="535.2" font-size="12.5" fill="#1d2430">that comes with the display</text>
+<text x="605" y="526.2" font-size="12.5" fill="#1d2430">2-to-4-pin cable</text>
+<text x="605" y="543.2" font-size="12.5" fill="#1d2430">that comes with the display.</text>
+<text x="605" y="560.2" font-size="12.5" fill="#1d2430">It plugs in: no soldering.</text>
 <circle cx="84" cy="489.9" r="13" fill="#1d2430"/>
 <text x="84" y="494.9" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
 <text x="105" y="494.9" font-size="12.5" fill="#1d2430">Raspberry Pi 5</text>
 <text x="105" y="511.9" font-size="12.5" fill="#1d2430">camera ribbon</text>
 <text x="105" y="528.9" font-size="12.5" fill="#1d2430">(22 to 15 pins)</text>
+<path d="M300 104L373.8 104" fill="none" stroke="#f7f5ef" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M300 104L373.8 104" fill="none" stroke="#5d6673" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="373.8" cy="104" r="3" fill="#5d6673" stroke="#f7f5ef" stroke-width="1"/>
+<path d="M258 571.2L308 571.2Q312 571.2 312 567.2L312 527.2Q312 523.2 316 523.2L362.8 523.2Q366.8 523.2 366.8 519.2L366.8 491.2Q366.8 487.2 370.8 487.2L376.8 487.2" fill="none" stroke="#f7f5ef" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M258 571.2L308 571.2Q312 571.2 312 567.2L312 527.2Q312 523.2 316 523.2L362.8 523.2Q366.8 523.2 366.8 519.2L366.8 491.2Q366.8 487.2 370.8 487.2L376.8 487.2" fill="none" stroke="#5d6673" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="376.8" cy="487.2" r="3" fill="#5d6673" stroke="#f7f5ef" stroke-width="1"/>
+<text x="292" y="108" font-size="12.5" fill="#1d2430" text-anchor="end" font-weight="700">USB-C</text>
+<text x="292" y="125" font-size="12.5" fill="#1d2430" text-anchor="end">to install the firmware</text>
+<text x="292" y="142" font-size="12.5" fill="#1d2430" text-anchor="end">and to power the board</text>
+<text x="105" y="575.2" font-size="12.5" fill="#1d2430" font-weight="700">White “USB” connector</text>
+<text x="105" y="592.2" font-size="12.5" fill="#1d2430">Here it only gives 5 V</text>
+<text x="105" y="609.2" font-size="12.5" fill="#1d2430">to the display.</text>
+<text x="105" y="626.2" font-size="12.5" fill="#1d2430">It is not the USB-C.</text>
 <text x="40" y="683" font-size="13.5" fill="#1d2430">1. The display ribbon goes into DISPLAY. CAMERA looks the same: read the letters.</text>
 <text x="40" y="705" font-size="13.5" fill="#1d2430">2. The power cable goes into the white “USB” connector: red on V, black on G.</text>
-<text x="40" y="727" font-size="13.5" fill="#1d2430">3. The camera ribbon goes into CAMERA. Not needed yet: the camera firmware is on its way.</text>
+<text x="40" y="727" font-size="13.5" fill="#1d2430">    First on the board only: with the USB-C plugged in, the other end must read between 4.75 and 5.30 V.</text>
+<text x="40" y="749" font-size="13.5" fill="#1d2430">3. The camera ribbon goes into CAMERA, once the display works. No LEDs, and with its filter on.</text>
 </svg>

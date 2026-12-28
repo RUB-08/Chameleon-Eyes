@@ -6,8 +6,8 @@ How to connect a board and two round displays so that a mask gets Chameleon Eyes
 where every wire goes and what each wire does. The simple drawings come first, the technical ones
 after them.
 
-> **Not tested on real hardware yet.** The firmware compiles and its logic is tested on a computer,
-> but nobody has powered a board with it so far. Read every drawing as "this is what the firmware
+> **Not tested on real hardware yet**, except for one thing: the wiring with [one clock for each display](#if-both-displays-show-the-same-thing),
+> seen on a board with a test version. The rest compiles and its logic is tested on a computer. Read every drawing as "this is what the firmware
 > expects", not as "this is known to work". This notice will go away, combination by combination,
 > as each one is tried.
 
@@ -27,20 +27,20 @@ says the same in text.
 
 | | Board | Displays | Status |
 |---|---|---|---|
-| **A** | Seeed Studio XIAO ESP32-S3 (plain or Sense) | 2 × GC9A01, round, 1.28", 240 × 240 | Supported by today's firmware. Not tried on a board yet. |
+| **A** | Seeed Studio XIAO ESP32-S3 (plain or Sense) | 2 × GC9A01, round, 1.28", 240 × 240 | Supported by today's firmware. On a board it has only been seen with [one clock for each display](#if-both-displays-show-the-same-thing). |
 | **B** | Another ESP32-S3 board with 8 MB of PSRAM, for example ESP32-S3-DevKitC-1 N16R8 | 2 × GC9A01, round, 1.28", 240 × 240 | Same firmware file as A, wired by GPIO number. Not tried on a board yet. |
 | **C** | Seeed Studio XIAO ESP32-C3, small and cheap | 2 × GC9A01, round, 1.28", 240 × 240 | Coming later. No firmware yet. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, round, 1.85" | Coming later. No firmware yet. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Built into each board | Coming later. No firmware yet. |
-| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, round, 4", 720 × 720 | Has [its own guide](p4/README.md). There is firmware for one board; the one that joins both is on its way. Not tested on a board yet. |
+| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, round, 4", 720 × 720 | Has [its own guide](p4/README.md). There is firmware for both boards and for the cable that joins them. Not tested on any board yet. |
 
 Open the one you have:
 
 <details>
 <summary><b>A. XIAO ESP32-S3 + 2 × GC9A01 1.28"</b> (the one to start with)</summary>
 
-> **Not tested on real hardware yet.** This is the combination the firmware was written for and the
-> first one that will be tried.
+> **Not tested on real hardware yet** with this wiring, which is the one the firmware was written for. The
+> one that has been seen working is [one clock for each display](#if-both-displays-show-the-same-thing), which only changes one wire.
 
 ### A1. What to buy
 
@@ -127,6 +127,8 @@ If the seller says that the eighth pin (often labelled LED) powers the backlight
 4. Look at the displays from the front and compare them with the preview in the editor: the eye
    on the left there has to be the display on your left. If they are the other way round, swap the
    two CS wires (D0 and D1).
+5. Look at the red part of the ring on the built-in eyes: it has to be towards the nose on both. If it is on the same side
+   on both, or jumps from side to side, they show the same thing: go to [this section](#if-both-displays-show-the-same-thing).
 
 If it does not look like that, go to [If something does not work](#if-something-does-not-work).
 
@@ -136,7 +138,7 @@ If it does not look like that, go to [If something does not work](#if-something-
 
 - The 3V3 pin is the output of the XIAO's regulator (up to 700 mA according to Seeed).
 - Pins left free for what comes later: D4 and D5 (I²C, gyroscope), D7 (UART, eye-tracking board)
-  and D9.
+  and D9. With [one clock for each display](#if-both-displays-show-the-same-thing), D4 is taken.
 - On the Sense, the SD card slot uses the same clock and data lines (GPIO7 and GPIO9). Leave the
   slot empty for now.
 - GPIO3 (DC) is a strapping pin of the ESP32-S3. A display input does not drive it, so it should
@@ -231,6 +233,8 @@ There is no drawing for this step. Only if your displays have 8 pins (the eighth
 4. Look at the displays from the front and compare them with the preview in the editor: the eye
    on the left there has to be the display on your left. If they are the other way round, swap the
    two CS wires (GPIO1 and GPIO2).
+5. Look at the red part of the ring on the built-in eyes: it has to be towards the nose on both. If it is on the same side
+   on both, or jumps from side to side, they show the same thing: go to [this section](#if-both-displays-show-the-same-thing).
 
 ### B4. Technical schematic
 
@@ -311,6 +315,86 @@ There is no wiring drawing until there is firmware to check it against.
 
 </details>
 
+## If both displays show the same thing
+
+> **Seen on a real board**, a XIAO ESP32-S3 with two 7-pin modules (December 2026), with a test version
+> of the firmware. The version you install from the page has not been tried there yet.
+
+Some GC9A01 displays ignore their CS pin: they listen to everything that goes along the wires, also what
+is meant for the other one. They are not broken and there is no need to replace them. The cure is moving
+one wire, so that each display has its own clock, and installing the firmware file made for that wiring.
+
+### How to tell if this is your case
+
+With the built-in eyes, looking alike is not enough: they are one eye and its mirror image, and they look the
+same way even when everything is fine. Look at the red part of the ring, with both displays the right way up
+(red is in the top half; with one upside down, good displays seem to show the same thing):
+
+- **Towards the nose on both:** each display shows its own eye. Do not move any wire.
+- **On the same side on both:** they show the same eye. With a firmware up to version 0.20.1 it jumps from side to
+  side very fast, because both eyes take turns; from 0.21.0 on the right one stays, with a flash of the other
+  now and then.
+
+With a design whose two eyes are different there is nothing to look for: both displays show the same one.
+
+If that is what you see, the wiring may still be at fault: the same happens with the two CS pins joined by
+solder, or loose. The multimeter only rules out that. It does not tell whether the displays obey their CS:
+with good ones the readings are those of the last column too. The first two readings, with USB unplugged:
+
+| What to measure | If the CS wiring is at fault | If it is fine |
+|---|---|---|
+| Continuity between CS of one display and CS of the other | It beeps: they are joined. Separate them. | No beep |
+| Continuity from D0 to CS on the left one, and from D1 to CS on the right one | One does not beep: that wire is loose. | Both beep |
+| Powered on, voltage from each CS to GND | One is always at 0 V: nothing gets there. | Both, between 2 and 3.3 V |
+
+The voltage reads below 3.3 V because CS drops to 0 while its eye is being sent, and the multimeter shows
+the average. On the board where this was seen there was 1 kΩ between CS of each display and GND with
+everything off, and 3.3 V on both CS pins when on: it did get there, and they still listened to everything.
+
+### Which wire moves
+
+![SCL of the right display goes from D8 to D4; the other wires stay](img/en/a2-cambio.svg)
+
+1. Unplug USB.
+2. Take SCL of the right display from D8 to D4. The left one stays on D8. Left and right are seen from
+   the front, looking at the mask.
+3. With the multimeter, check that SCL of one display is no longer joined to SCL of the other.
+4. Install the firmware for this wiring. On the "Install on the board" page, with "Eyes" selected, say
+   that both displays show the same thing. With esptool, it is the file ending in `xiao_s3_gc9a01x2_sincs.bin`.
+
+To know which one your board has, open the Masks panel: on the "Mask" tab, the "Board" line says it.
+
+On a board like the one in combination B it is the same by number: SCL of the right display goes from
+GPIO7 to GPIO5. Nobody has tried it there.
+
+### One clock for each display, in full
+
+![Simple wiring of the XIAO ESP32-S3 with one clock for each display](img/en/a2-general.svg)
+
+<!-- gen:cables-a2 -->
+| Board pin | Display pin | Which display | Wire in the drawings |
+|---|---|---|---|
+| **3V3** | **VCC** | both | red |
+| **GND** | **GND** | both | black |
+| **D8** (GPIO7) | **SCL** | left | yellow |
+| **D4** (GPIO5) | **SCL** | right | pink |
+| **D10** (GPIO9) | **SDA** | both | blue |
+| **D2** (GPIO3) | **DC** | both | green |
+| **D3** (GPIO4) | **RST** | both | purple |
+| **D6** (GPIO43) | **BLK** (only on 8-pin displays) | both | grey |
+<!-- /gen -->
+
+![Schematic of the XIAO ESP32-S3 with one clock for each display](img/en/a2-esquema.svg)
+
+- **CS** is not needed. If you already have it on D0 and D1, leave it: the firmware keeps moving it, so
+  it also looks right if only one of the two displays ignores it.
+- **If a display suddenly shows a scrambled image**, press the **R** button of the board. Without CS, a
+  display that gets one clock pulse too many cannot find its place again on its own. If it keeps
+  happening, check the solder joints of its SCL and of GND.
+- **The gyroscope** does not fit in this wiring the way this guide draws it: D4 was meant for its SDA.
+  D0 and D1 are left, not needed here, but the firmware still moves them and does not read any
+  gyroscope yet. Where it will go is not decided: do not connect it yet.
+
 ## The whole system
 
 The eyes work with just a board and two displays. This map shows everything the mask can grow
@@ -361,6 +445,8 @@ already be in use. Open the one you want:
   the displays. If your module has both VIN and 3V3, use only 3V3 and leave VIN unconnected.
 - Power them from 3V3, not from 5V.
 - On a XIAO ESP32-C3 the labels printed on the board are the same.
+- If your mask has [one clock for each display](#if-both-displays-show-the-same-thing), D4 is already taken: do not connect the gyroscope
+  or the light sensor yet. Where they will go in that wiring is not decided.
 
 </details>
 
@@ -563,7 +649,7 @@ GND. On the XIAO C3 they are D1, D2 and D3, which is why the drawing uses it.
 
 - Install: on the «Install on the board» page, choose «Remote (ESP32-C3)» or «Remote (XIAO ESP32-S3)».
   The firmware lives in `remote/`.
-- Pair: in the panel, tab «Buttons» → «Pair a remote», and press any button on the remote.
+- Pair: in the panel, tab «Remotes» → «Pair a remote», and press any button on the remote.
 - To move it to another mask, or after «Forget» in the panel: hold button 1 for ten seconds and
   pair it again.
 - The LED exists only on the S3: it blinks while pairing. The C3 does not use it.
@@ -648,6 +734,9 @@ into the mask.
 | `BL` | **BLK** | BL, LED | 43 | board → displays | Only on 8-pin displays: backlight of both; brightness is set by PWM. Shared. |
 <!-- /gen -->
 
+This is the usual wiring, with one clock for both. With [one clock for each display](#if-both-displays-show-the-same-thing) what changes is
+which one gets the clock, and CS does not matter.
+
 The values in the drawing and in the table (pins, SPI speed, backlight frequency) are the ones the
 firmware uses: a test compares them every time.
 
@@ -661,8 +750,11 @@ people try it.
 | Nothing lights up | No power, or VCC and GND swapped | Unplug at once. Check 3V3 and GND. |
 | The backlight is on but there is no image | A data or control wire is wrong or loose, or the firmware is not installed | Check SCL, SDA, DC, RST and CS by name. Install the firmware again. |
 | Only one eye works | The CS wire of the other display, or one of its own joints | Check that display's seven pins. |
-| Both displays show exactly the same eye | The two CS pins are joined together | Each CS needs its own wire. |
-| The eyes are on the wrong sides | The CS wires are swapped | Swap them. |
+| Both displays show the same thing: the red part of the ring is on the same side on both, or jumps from side to side | The two CS pins are joined, or your displays ignore their CS | See [how to tell and which wire to move](#if-both-displays-show-the-same-thing). |
+| With the firmware for one clock per display, both still show the same thing (the left eye), or the right one stays dark | SCL of the right one is still on D8, or makes no contact on D4 | Take it to D4 and [check that wiring](#if-both-displays-show-the-same-thing). |
+| After moving SCL of the right one, that display shows nothing | The installed firmware is the one with one clock for both | Install the one with [one clock for each display](#if-both-displays-show-the-same-thing). |
+| With one clock for each display, one of them suddenly shows a scrambled image | It got one clock pulse too many, almost always because of a bad contact | Press the **R** button of the board. If it keeps happening, check its SCL and GND. |
+| The eyes are on the wrong sides | The CS wires are swapped (with one clock for each display, the SCL ones) | Swap them. |
 | The image is there but the backlight is off or very dim | An 8-pin module whose BLK is not the input the firmware expects (7-pin modules have the light always on) | See step 5 of A. |
 | Red and blue are swapped | The module uses the other colour order | Set `kBgr = false` in the board profile and build the firmware again. |
 | Colours look like a photo negative | The module does not need inverted colours | Set `kInvertColors = false` and build again. |
@@ -677,8 +769,7 @@ release.
 ## Where the pins in this guide come from
 
 Every pin, table and drawing here is generated from one file, [conexiones.json](conexiones.json).
-A test checks that file against the board profile of the firmware
-(`firmware/boards/xiao_s3_gc9a01x2.h`), so the guide and the firmware cannot disagree. To change a
+A test checks that file against the board profiles of the firmware (`firmware/boards/`), so the guide and the firmware cannot disagree. To change a
 pin, change it in both places and run `tools/esquemas.py`: it redraws everything in both languages.
 The board profile and that tool are in the source code zip of each release.
 

@@ -2,7 +2,7 @@
 <title>1. Las dos placas entre ellas</title>
 <rect width="880" height="931" fill="#f7f5ef"/>
 <text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">1. Las dos placas entre ellas</text>
-<text x="40" y="66" font-size="14" fill="#1d2430">Con el USB arriba y los conectores mirando hacia ti. Tres cables, dos resistencias y un puente.</text>
+<text x="40" y="66" font-size="14" fill="#1d2430">Con el USB-C arriba y los conectores mirando hacia ti. Tres cables, dos resistencias y un puente.</text>
 <rect x="190" y="92" width="579.6" height="34" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
 <text x="479.8" y="114" font-size="14.5" fill="#1d2430" text-anchor="middle" font-weight="700">Batería USB de 5 V: una salida para cada placa</text>
 <path d="M269.8 126V188" fill="none" stroke="#4b535e" stroke-width="9" stroke-linecap="butt" stroke-linejoin="round"/>

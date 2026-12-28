@@ -6,8 +6,8 @@ Cómo conectar una placa y dos pantallas redondas para que una máscara tenga Ch
 comprar, dónde va cada cable y para qué sirve cada uno. Primero van los dibujos sencillos y después
 los técnicos.
 
-> **Aún sin probar en una placa real.** El firmware compila y su lógica se prueba en un ordenador,
-> pero todavía nadie ha encendido una placa con él. Lee cada dibujo como «esto es lo que espera el
+> **Aún sin probar en una placa real**, menos una cosa: el cableado con [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo),
+> visto en una placa con una versión de prueba. Lo demás compila y su lógica se prueba en un ordenador. Lee cada dibujo como «esto es lo que espera el
 > firmware», no como «esto se sabe que funciona». Este aviso se irá quitando, combinación por
 > combinación, según se vayan probando.
 
@@ -28,20 +28,20 @@ cada dibujo dice lo mismo con texto.
 
 | | Placa | Pantallas | Estado |
 |---|---|---|---|
-| **A** | Seeed Studio XIAO ESP32-S3 (normal o Sense) | 2 × GC9A01, redonda, 1,28", 240 × 240 | El firmware de hoy está hecho para ella. Todavía sin probar en una placa. |
+| **A** | Seeed Studio XIAO ESP32-S3 (normal o Sense) | 2 × GC9A01, redonda, 1,28", 240 × 240 | El firmware de hoy está hecho para ella. En una placa solo se ha visto con [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo). |
 | **B** | Otra placa ESP32-S3 con 8 MB de PSRAM, por ejemplo ESP32-S3-DevKitC-1 N16R8 | 2 × GC9A01, redonda, 1,28", 240 × 240 | El mismo archivo de firmware que A, cableada por número de GPIO. Todavía sin probar en una placa. |
 | **C** | Seeed Studio XIAO ESP32-C3, pequeña y barata | 2 × GC9A01, redonda, 1,28", 240 × 240 | Más adelante. Aún no hay firmware. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, redonda, 1,85" | Más adelante. Aún no hay firmware. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Incluida en cada placa | Más adelante. Aún no hay firmware. |
-| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, redonda, 4", 720 × 720 | Tiene [su propia guía](p4/README.es.md). Hay firmware para una placa; el que une las dos está en camino. Todavía sin probar en una placa. |
+| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, redonda, 4", 720 × 720 | Tiene [su propia guía](p4/README.es.md). Hay firmware para las dos placas y para el cable que las une. Todavía sin probar en ninguna placa. |
 
 Abre la que tengas:
 
 <details>
 <summary><b>A. XIAO ESP32-S3 + 2 × GC9A01 de 1,28"</b> (la recomendada para empezar)</summary>
 
-> **Aún sin probar en una placa real.** Es la combinación para la que se escribió el firmware y la
-> primera que se va a probar.
+> **Aún sin probar en una placa real** con este cableado, que es para el que se escribió el firmware. El
+> que se ha visto funcionar es el de [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo), que solo cambia un cable.
 
 ### A1. Qué comprar
 
@@ -128,6 +128,8 @@ Si el vendedor dice que el octavo pin (muchas veces lo llaman LED) alimenta la l
 4. Mira las pantallas de frente y compáralas con la vista previa del editor: el ojo que allí está
    a la izquierda tiene que ser la pantalla que queda a tu izquierda. Si están al revés,
    intercambia los dos cables de CS (D0 y D1).
+5. Mira el rojo del anillo de los ojos de serie: tiene que quedar hacia la nariz en las dos. Si queda al mismo lado
+   en las dos, o salta de un lado a otro, las dos enseñan lo mismo: mira [este apartado](#si-las-dos-pantallas-enseñan-lo-mismo).
 
 Si no se ve así, mira [Si algo no funciona](#si-algo-no-funciona).
 
@@ -137,7 +139,7 @@ Si no se ve así, mira [Si algo no funciona](#si-algo-no-funciona).
 
 - El pin 3V3 es la salida del regulador de la XIAO (hasta 700 mA, según Seeed).
 - Pines que quedan libres para lo que viene: D4 y D5 (I²C, giroscopio), D7 (UART, placa de
-  seguimiento de ojos) y D9.
+  seguimiento de ojos) y D9. Con [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo), D4 ya no.
 - En la Sense, la ranura de la tarjeta SD usa las mismas líneas de reloj y datos (GPIO7 y GPIO9).
   Déjala vacía por ahora.
 - El GPIO3 (DC) es un pin de arranque del ESP32-S3. La entrada de una pantalla no lo fuerza, así que
@@ -232,6 +234,8 @@ Este paso no tiene dibujo. Solo si tus pantallas tienen 8 pines (el octavo es BL
 4. Mira las pantallas de frente y compáralas con la vista previa del editor: el ojo que allí está
    a la izquierda tiene que ser la pantalla que queda a tu izquierda. Si están al revés,
    intercambia los dos cables de CS (GPIO1 y GPIO2).
+5. Mira el rojo del anillo de los ojos de serie: tiene que quedar hacia la nariz en las dos. Si queda al mismo lado
+   en las dos, o salta de un lado a otro, las dos enseñan lo mismo: mira [este apartado](#si-las-dos-pantallas-enseñan-lo-mismo).
 
 ### B4. Esquema técnico
 
@@ -315,6 +319,86 @@ No habrá dibujo de cableado hasta que haya un firmware con el que comprobarlo.
 
 </details>
 
+## Si las dos pantallas enseñan lo mismo
+
+> **Visto en una placa real**, una XIAO ESP32-S3 con dos módulos de 7 pines (diciembre de 2026), con una
+> versión de prueba del firmware. La versión que se instala desde la página todavía no se ha probado ahí.
+
+Hay pantallas GC9A01 que no hacen caso a su pin CS: escuchan todo lo que pasa por los cables, también
+lo que es para la otra. No están rotas ni hay que cambiarlas. Se arregla moviendo un cable, para que
+cada pantalla tenga su propio reloj, e instalando el archivo de firmware hecho para ese cableado.
+
+### Cómo saber si es tu caso
+
+Con los ojos de serie no basta con que se parezcan: son el mismo ojo en espejo y miran al mismo sitio,
+también cuando todo va bien. Fíjate en el rojo del anillo, con ninguna pantalla del revés (el rojo queda en la
+mitad de arriba; con una girada, unas pantallas que van bien parecen enseñar lo mismo):
+
+- **Hacia la nariz en las dos:** cada pantalla enseña su ojo. No muevas ningún cable.
+- **Al mismo lado en las dos:** enseñan el mismo ojo. Con un firmware hasta la versión 0.20.1 salta de un lado
+  a otro muy deprisa, porque salen los dos ojos alternándose; desde la 0.21.0 se queda el derecho, con algún
+  destello del otro.
+
+Con un diseño que tenga los dos ojos distintos se ve sin fijarse en nada: las dos pantallas enseñan el mismo.
+
+Si es así, falta saber si el fallo es del cableado: pasa igual con los dos CS unidos por una soldadura, o
+sueltos. El polímetro solo descarta eso. No dice si las pantallas hacen caso a su CS: con unas que van
+bien se mide lo mismo que en la última columna. Las dos primeras medidas, con el USB desenchufado:
+
+| Qué medir | Si falla el cableado del CS | Si está bien |
+|---|---|---|
+| Continuidad entre el CS de una pantalla y el de la otra | Pita: están unidos. Sepáralos. | No pita |
+| Continuidad de D0 al CS de la izquierda, y de D1 al CS de la derecha | Alguna no pita: ese cable está suelto. | Pitan las dos |
+| Encendida, tensión de cada CS a GND | Alguna está siempre a 0 V: no le llega. | Las dos, entre 2 y 3,3 V |
+
+La tensión sale por debajo de 3,3 V porque el CS baja a 0 mientras se manda su ojo y el polímetro
+enseña la media. En la placa en la que se vio, con todo apagado había 1 kΩ entre el CS de cada pantalla
+y GND, y encendida, 3,3 V en los dos CS: les llegaba bien, y aun así lo escuchaban todo.
+
+### Qué cable se mueve
+
+![El SCL de la pantalla derecha pasa de D8 a D4; los demás cables no se tocan](img/es/a2-cambio.svg)
+
+1. Desenchufa el USB.
+2. Lleva el SCL de la pantalla derecha de D8 a D4. El de la izquierda se queda en D8. Izquierda y
+   derecha son vistas desde fuera, mirando a la máscara de frente.
+3. Con el polímetro, comprueba que el SCL de una pantalla ya no está unido al de la otra.
+4. Instala el firmware de este cableado. En la página «Instalar en la placa», con «Ojos» elegido, di
+   que las dos pantallas enseñan lo mismo. Con esptool, es el archivo que acaba en `xiao_s3_gc9a01x2_sincs.bin`.
+
+Para saber cuál lleva tu placa, abre el panel Máscaras: en la pestaña «Máscara», la línea «Placa» lo dice.
+
+En una placa como la de la combinación B es lo mismo por número: el SCL de la derecha pasa de GPIO7 a
+GPIO5. Ahí nadie lo ha probado.
+
+### Un reloj para cada pantalla, entero
+
+![Esquema sencillo de la XIAO ESP32-S3 con un reloj para cada pantalla](img/es/a2-general.svg)
+
+<!-- gen:cables-a2 -->
+| Pin de la placa | Pin de la pantalla | A qué pantalla | Cable en los dibujos |
+|---|---|---|---|
+| **3V3** | **VCC** | las dos | rojo |
+| **GND** | **GND** | las dos | negro |
+| **D8** (GPIO7) | **SCL** | la izquierda | amarillo |
+| **D4** (GPIO5) | **SCL** | la derecha | rosa |
+| **D10** (GPIO9) | **SDA** | las dos | azul |
+| **D2** (GPIO3) | **DC** | las dos | verde |
+| **D3** (GPIO4) | **RST** | las dos | morado |
+| **D6** (GPIO43) | **BLK** (solo en pantallas de 8 pines) | las dos | gris |
+<!-- /gen -->
+
+![Esquema eléctrico de la XIAO ESP32-S3 con un reloj para cada pantalla](img/es/a2-esquema.svg)
+
+- **El CS** no hace falta. Si ya lo tienes en D0 y D1, déjalo: el firmware lo sigue moviendo, y así
+  también se ve bien si solo una de las dos pantallas no le hace caso.
+- **Si una pantalla se queda de golpe con la imagen revuelta**, pulsa el botón **R** de la placa. Sin
+  CS, una pantalla que recibe un pulso de reloj de más no puede volver a su sitio sola. Si se repite,
+  repasa las soldaduras de su SCL y de GND.
+- **El giroscopio** no cabe en este cableado tal como está en esta guía: D4 era para su SDA. Quedan
+  D0 y D1, que aquí no hacen falta, pero el firmware todavía los mueve y todavía no lee ningún
+  giroscopio. Dónde irá está por decidir: no lo conectes aún.
+
 ## El sistema entero
 
 Los ojos funcionan solo con una placa y dos pantallas. Este mapa enseña todo lo que se le puede ir
@@ -366,6 +450,8 @@ placa pueden estar ya ocupados. Abre el que quieras:
   usa solo el 3V3 y deja VIN sin conectar.
 - Aliméntalos desde 3V3, no desde 5V.
 - En una XIAO ESP32-C3 los rótulos impresos en la placa son los mismos.
+- Si tu máscara lleva [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo), D4 ya está ocupado: no conectes todavía el
+  giroscopio ni el sensor de luz. Su sitio en ese cableado está por decidir.
 
 </details>
 
@@ -567,7 +653,7 @@ cada uno a GND. En la XIAO C3 son D1, D2 y D3, y por eso lleva el dibujo.
 
 - Instalarlo: en la página «Instalar en la placa», elige «Mando (ESP32-C3)» o «Mando (XIAO ESP32-S3)».
   El firmware está en `remote/`.
-- Emparejarlo: en el panel, pestaña «Botones» → «Emparejar un mando», y pulsa cualquier botón del mando.
+- Emparejarlo: en el panel, pestaña «Mandos» → «Emparejar un mando», y pulsa cualquier botón del mando.
 - Pasarlo a otra máscara, o después de «Olvidar» en el panel: mantén el botón 1 pulsado diez segundos y
   vuelve a emparejarlo.
 - El LED está solo en la S3: parpadea mientras se empareja. La C3 no lo usa.
@@ -652,6 +738,9 @@ en la máscara.
 | `BL` | **BLK** | BL, LED | 43 | placa → pantallas | Solo en pantallas de 8 pines: luz de fondo de las dos; el brillo se regula por PWM. Común. |
 <!-- /gen -->
 
+Es el cableado de siempre, con un reloj para las dos. Con [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo) lo que
+cambia es a cuál le llega el reloj, y el CS da igual.
+
 Los valores del dibujo y de la tabla (pines, velocidad del SPI, frecuencia de la luz) son los que
 usa el firmware: una prueba los compara cada vez.
 
@@ -665,8 +754,11 @@ reales según lo pruebe la gente.
 | No se enciende nada | Sin alimentación, o VCC y GND cambiados | Desenchufa enseguida. Revisa 3V3 y GND. |
 | La luz se enciende pero no hay imagen | Un cable de datos o de control está mal o suelto, o el firmware no está instalado | Revisa SCL, SDA, DC, RST y CS por su nombre. Instala el firmware otra vez. |
 | Solo funciona un ojo | El cable CS de la otra pantalla, o una de sus soldaduras | Revisa los siete pines de esa pantalla. |
-| Las dos pantallas enseñan exactamente el mismo ojo | Los dos pines CS están unidos | Cada CS necesita su propio cable. |
-| Los ojos salen en el lado contrario | Los cables de CS están cambiados | Intercámbialos. |
+| Las dos pantallas enseñan lo mismo: el rojo del anillo queda al mismo lado en las dos, o salta de un lado a otro | Los dos pines CS están unidos, o tus pantallas no hacen caso a su CS | Mira [cómo distinguirlo y qué cable mover](#si-las-dos-pantallas-enseñan-lo-mismo). |
+| Con el firmware de un reloj para cada pantalla, las dos siguen enseñando lo mismo (el ojo izquierdo), o la derecha se queda apagada | El SCL de la derecha sigue en D8, o no hace contacto en D4 | Llévalo a D4 y [repasa ese cableado](#si-las-dos-pantallas-enseñan-lo-mismo). |
+| Después de mover el SCL de la derecha, esa pantalla no enseña nada | El firmware instalado es el de un reloj para las dos | Instala el de [un reloj para cada pantalla](#si-las-dos-pantallas-enseñan-lo-mismo). |
+| Con un reloj para cada pantalla, una se queda de golpe con la imagen revuelta | Le ha llegado un pulso de reloj de más, casi siempre por un mal contacto | Pulsa el botón **R** de la placa. Si se repite, repasa su SCL y GND. |
+| Los ojos salen en el lado contrario | Los cables de CS están cambiados (con un reloj para cada pantalla, los de SCL) | Intercámbialos. |
 | Hay imagen pero la luz está apagada o muy floja | Un módulo de 8 pines cuyo BLK no es la entrada que espera el firmware (los de 7 pines tienen la luz siempre encendida) | Mira el paso 5 de A. |
 | El rojo y el azul salen cambiados | El módulo usa el otro orden de colores | Pon `kBgr = false` en el perfil de placa y compila el firmware otra vez. |
 | Los colores parecen el negativo de una foto | El módulo no necesita los colores invertidos | Pon `kInvertColors = false` y compila otra vez. |
@@ -681,8 +773,7 @@ versión.
 ## De dónde salen los pines de esta guía
 
 Todos los pines, tablas y dibujos de esta guía se generan de un solo archivo, [conexiones.json](conexiones.json).
-Una prueba compara ese archivo con el perfil de placa del firmware
-(`firmware/boards/xiao_s3_gc9a01x2.h`), así que la guía y el firmware no pueden decir cosas
+Una prueba compara ese archivo con los perfiles de placa del firmware (`firmware/boards/`), así que la guía y el firmware no pueden decir cosas
 distintas. Para cambiar un pin, cámbialo en los dos sitios y ejecuta `tools/esquemas.py`: redibuja
 todo en los dos idiomas. El perfil de placa y esa herramienta van en el zip del código de cada
 versión.

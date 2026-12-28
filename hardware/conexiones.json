@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nota": "Única fuente de los pines de la guía. tools/esquemas.py dibuja de aquí los esquemas y las tablas; tools/check_montaje.py comprueba que coincide con firmware/boards/xiao_s3_gc9a01x2.h.",
+  "nota": "Única fuente de los pines de la guía. tools/esquemas.py dibuja de aquí los esquemas y las tablas; tools/check_montaje.py comprueba que coincide con los perfiles de firmware/boards (xiao_s3_gc9a01x2.h y, para las variantes, el suyo).",
   "senales": [
     {"id": "vcc", "pin": "VCC", "alias": ["VIN", "3V3"], "red": "+3V3", "gpio": null, "firmware": null,
      "color": "#d62828", "color_nombre": {"es": "rojo", "en": "red"}, "paso": 1, "ojo": null,
@@ -12,7 +12,7 @@
      "sentido": {"es": "alimentación", "en": "power"},
      "corto": {"es": "masa, el negativo", "en": "ground, the negative"},
      "para": {"es": "Masa común de la placa y las pantallas.", "en": "Common ground of the board and the displays."}},
-    {"id": "sck", "pin": "SCL", "alias": ["SCK", "CLK"], "red": "SCK", "gpio": 7, "firmware": "kSck",
+    {"id": "sck", "pin": "SCL", "alias": ["SCK", "CLK"], "red": "SCK", "gpio": 7, "firmware": ["kSckLeft", "kSckRight"],
      "color": "#dba400", "color_nombre": {"es": "amarillo", "en": "yellow"}, "paso": 2, "ojo": null,
      "sentido": {"es": "placa → pantallas", "en": "board → displays"},
      "corto": {"es": "reloj", "en": "clock"},
@@ -200,5 +200,21 @@
     {"id": "c", "placa": "xiao_c3", "estado": "pronto"},
     {"id": "d", "placa": null, "estado": "pronto"},
     {"id": "e", "placa": null, "estado": "pronto"}
+  ],
+  "variantes": [
+    {"id": "a2", "combinacion": "a", "perfil": "xiao_s3_gc9a01x2_sincs",
+     "nota": "Para las pantallas que no hacen caso a su CS: un reloj para cada una. «cambia» dice qué señales de las de arriba se sustituyen, y por cuáles; con la lista vacía, ese cable no se pone.",
+     "cambia": {
+       "sck": [
+         {"id": "sck_izq", "pin": "SCL", "alias": ["SCK", "CLK"], "red": "SCK_L", "gpio": 7, "firmware": "kSckLeft",
+          "color": "#dba400", "color_nombre": {"es": "amarillo", "en": "yellow"}, "paso": 2, "ojo": "izq",
+          "corto": {"es": "reloj de la izquierda", "en": "clock of the left one"}},
+         {"id": "sck_der", "pin": "SCL", "alias": ["SCK", "CLK"], "red": "SCK_R", "gpio": 5, "firmware": "kSckRight",
+          "color": "#c2347f", "color_nombre": {"es": "rosa", "en": "pink"}, "paso": 2, "ojo": "der",
+          "corto": {"es": "reloj de la derecha", "en": "clock of the right one"}}
+       ],
+       "cs_izq": [],
+       "cs_der": []
+     }}
   ]
 }

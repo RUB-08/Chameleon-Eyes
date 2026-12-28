@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 753" width="880" height="753" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="2. Lo que se enchufa (igual en las dos placas)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 775" width="880" height="775" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="2. Lo que se enchufa (igual en las dos placas)">
 <title>2. Lo que se enchufa (igual en las dos placas)</title>
-<rect width="880" height="753" fill="#f7f5ef"/>
+<rect width="880" height="775" fill="#f7f5ef"/>
 <text x="40" y="42" font-size="22" fill="#1d2430" font-weight="700">2. Lo que se enchufa (igual en las dos placas)</text>
 <text x="40" y="66" font-size="14" fill="#1d2430">Nada de esto se suelda. Todo desenchufado de la corriente. No está a escala.</text>
 <circle cx="724" cy="308" r="132" fill="#2b3038" stroke="#8b929b" stroke-width="3"/>
@@ -125,10 +125,12 @@
 <path d="M381.8 275.8H676" fill="none" stroke="#bdb398" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
 <rect x="668" y="230.7" width="20" height="56" fill="#0f1216" stroke="#5d6673" stroke-width="1"/>
 <rect x="668" y="346" width="20" height="34" fill="#f1ead9" stroke="#8b8577" stroke-width="1"/>
-<path d="M384.3 489.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L678 356" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M384.3 489.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L678 356" fill="none" stroke="#d62828" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M435.3 489.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L678 371" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
-<path d="M435.3 489.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L678 371" fill="none" stroke="#1e1e1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.3 495.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L666 356" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M384.3 495.2L384.3 525.2Q384.3 531.2 390.3 531.2L542 531.2Q548 531.2 548 525.2L548 362Q548 356 554 356L666 356" fill="none" stroke="#d62828" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M435.3 495.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L666 371" fill="none" stroke="#f7f5ef" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M435.3 495.2L435.3 509.2Q435.3 515.2 441.3 515.2L526 515.2Q532 515.2 532 509.2L532 377Q532 371 538 371L666 371" fill="none" stroke="#1e1e1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378.8" y="478.2" width="62" height="20" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
+<rect x="662" y="349" width="20" height="28" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
 <rect x="70" y="349.9" width="108" height="108" fill="#2f6b45"/>
 <circle cx="124" cy="403.9" r="32" fill="#1d2126" stroke="#8b929b" stroke-width="2"/>
 <circle cx="124" cy="403.9" r="17" fill="#0b0c10" stroke="#5d6673" stroke-width="1.5"/>
@@ -149,14 +151,29 @@
 <text x="541" y="172.7" font-size="12.5" fill="#1d2430">que trae la pantalla</text>
 <circle cx="584" cy="521.2" r="13" fill="#1d2430"/>
 <text x="584" y="526.2" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
-<text x="605" y="518.2" font-size="12.5" fill="#1d2430">Cable de 2 a 4 pines</text>
-<text x="605" y="535.2" font-size="12.5" fill="#1d2430">que trae la pantalla</text>
+<text x="605" y="526.2" font-size="12.5" fill="#1d2430">Cable de 2 a 4 pines</text>
+<text x="605" y="543.2" font-size="12.5" fill="#1d2430">que trae la pantalla.</text>
+<text x="605" y="560.2" font-size="12.5" fill="#1d2430">Se enchufa, no se suelda.</text>
 <circle cx="84" cy="489.9" r="13" fill="#1d2430"/>
 <text x="84" y="494.9" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
 <text x="105" y="494.9" font-size="12.5" fill="#1d2430">Cinta de cámara</text>
 <text x="105" y="511.9" font-size="12.5" fill="#1d2430">de Raspberry Pi 5</text>
 <text x="105" y="528.9" font-size="12.5" fill="#1d2430">(de 22 a 15 pines)</text>
+<path d="M300 104L373.8 104" fill="none" stroke="#f7f5ef" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M300 104L373.8 104" fill="none" stroke="#5d6673" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="373.8" cy="104" r="3" fill="#5d6673" stroke="#f7f5ef" stroke-width="1"/>
+<path d="M258 571.2L308 571.2Q312 571.2 312 567.2L312 527.2Q312 523.2 316 523.2L362.8 523.2Q366.8 523.2 366.8 519.2L366.8 491.2Q366.8 487.2 370.8 487.2L376.8 487.2" fill="none" stroke="#f7f5ef" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M258 571.2L308 571.2Q312 571.2 312 567.2L312 527.2Q312 523.2 316 523.2L362.8 523.2Q366.8 523.2 366.8 519.2L366.8 491.2Q366.8 487.2 370.8 487.2L376.8 487.2" fill="none" stroke="#5d6673" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<circle cx="376.8" cy="487.2" r="3" fill="#5d6673" stroke="#f7f5ef" stroke-width="1"/>
+<text x="292" y="108" font-size="12.5" fill="#1d2430" text-anchor="end" font-weight="700">USB-C</text>
+<text x="292" y="125" font-size="12.5" fill="#1d2430" text-anchor="end">para instalar el programa</text>
+<text x="292" y="142" font-size="12.5" fill="#1d2430" text-anchor="end">y dar corriente a la placa</text>
+<text x="105" y="575.2" font-size="12.5" fill="#1d2430" font-weight="700">Conector blanco «USB»</text>
+<text x="105" y="592.2" font-size="12.5" fill="#1d2430">Aquí solo da los 5 V</text>
+<text x="105" y="609.2" font-size="12.5" fill="#1d2430">a la pantalla.</text>
+<text x="105" y="626.2" font-size="12.5" fill="#1d2430">No es el USB-C.</text>
 <text x="40" y="683" font-size="13.5" fill="#1d2430">1. La cinta de la pantalla, en el conector DISPLAY. CAMERA es igual por fuera: mira las letras.</text>
 <text x="40" y="705" font-size="13.5" fill="#1d2430">2. El cable de corriente, en el conector blanco «USB»: el rojo en la V y el negro en la G.</text>
-<text x="40" y="727" font-size="13.5" fill="#1d2430">3. La cinta de la cámara, en CAMERA. Todavía no hace falta: el programa de la cámara está en camino.</text>
+<text x="40" y="727" font-size="13.5" fill="#1d2430">    Primero, solo en la placa: con el USB-C puesto, en la otra punta tiene que haber entre 4,75 y 5,30 V.</text>
+<text x="40" y="749" font-size="13.5" fill="#1d2430">3. La cinta de la cámara, en CAMERA, cuando la pantalla ya funcione. Sin LEDs y con su filtro.</text>
 </svg>

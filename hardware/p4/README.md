@@ -11,12 +11,16 @@ other is the **follower** (the right eye). Both run the same firmware.
 
 ## Before soldering: test each board
 
-A soldered board usually cannot be returned. With each one, and without soldering anything:
+A soldered board usually cannot be returned. With each one, and without soldering anything to the board:
 
 1. Plug it in on its own and press “Connect and install” on
    [“Install on the board”](https://chameleoneyes.com/editor/instalar.html#p4). Write down the chip version it shows.
 2. Unplug it, connect its display ([section 2](#2-the-display-and-the-camera)) and plug it in again. You should see an eye.
-3. Unplug it and repeat with the other one.
+3. Will it have a camera? Test it now, with
+   [step 8 of the first-day guide](../../firmware-p4/README.md#paso-8-la-cámara) (in Spanish). On the board that will be the
+   follower, only up to point 26. **Do not leave it for later:** once the two boards are joined, the panel no longer opens the
+   follower.
+4. Unplug it and repeat with the other one.
 
 If something fails, [the first-day guide](../../firmware-p4/README.md) (in Spanish) explains it step by step.
 
@@ -28,7 +32,9 @@ If something fails, [the first-day guide](../../firmware-p4/README.md) (in Spani
 | 3-wire cable between the boards | 28, 29 and GND of both | yes |
 | Air sensor and fans | only on the main board, six pins in a row | yes |
 | Displays and cameras | the connectors of each board | no, they plug in |
+| The 5 V for the display | the white `USB` connector of each board | no, its cable plugs in |
 | Power | the USB-C of each board | no, it plugs in |
+| Infrared LEDs | 3V3 and GND of each board | yes, but [last of all](#5-what-is-not-soldered-yet) |
 
 You need: thin flexible wire in several colours (26 or 28 AWG), 2 × 1 kΩ resistors, heat-shrink tubing, a multimeter
 and, for **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N4148 diode, a 100 Ω resistor and a
@@ -47,7 +53,7 @@ and, for **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N
 | jumper | nothing | **31** to **GND** (left, pins 3 and 4 from the top, next to each other) | |
 <!-- /gen -->
 
-1. **Everything unplugged.** Lay both boards with the USB at the top and the connectors facing you.
+1. **Everything unplugged.** Lay both boards with the USB-C at the top and the connectors facing you.
 2. On the follower, join 31 and GND with a short piece of wire. Label that board “follower”.
 3. Cut three equal wires, as short as you can. In the middle of the orange one and the blue one, solder a 1 kΩ resistor
    and cover it with tubing.
@@ -60,6 +66,7 @@ and, for **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N
 | 28 of the main board and 29 of the follower | about 1000 Ω |
 | 29 of the main board and 28 of the follower | about 1000 Ω |
 | 31 and GND, on the follower | beeps |
+| 31 and GND, on the main board | no beep |
 | 28 and 29, 28 and GND, 29 and GND, on each board | no beep |
 
 ## 2. The display and the camera
@@ -68,13 +75,23 @@ and, for **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N
 
 The same on both boards. Nothing is soldered: the 22-pin ribbon and the power cable come in the display's box.
 
-1. **The power cable, first only on the board.** Check that red lands on **V** and black on **G**. Plug in the USB and
-   measure at the other end: between 4.75 and 5.30 V, with no minus sign. Unplug the USB and connect it to the display.
+**The board has two connectors called USB. They are not the same:**
+
+| Connector | What it is for |
+|---|---|
+| **USB-C**, the one on the top edge | Installing the firmware and powering the board. |
+| **Small white `USB`**, with the letters `V D- D+ G` | Here it only gives the 5 V to the display. Its cable **plugs in**; it is not soldered. |
+
+1. **The power cable, first only on the board,** in the white connector. Check that red lands on **V** and black on **G**.
+   Plug in the USB-C and measure at the other end: between 4.75 and 5.30 V, with no minus sign. Unplug the USB-C and
+   connect that end to the display.
 2. **The ribbon, into `DISPLAY`.** Check its direction with the multimeter before powering anything:
    [like this](../../firmware-p4/README.md#la-cinta) (in Spanish).
 3. The back cover of the display is aluminium. Put something that does not conduct between it and the board.
 
-The camera can wait: its firmware is on its way. Do not remove its infrared filter yet.
+**The camera, once the display works.** With everything unplugged, its ribbon goes into `CAMERA`. For now, no LEDs, and
+with the filter it comes with still on. What you should see, and what to do if you do not:
+[step 8 of the first-day guide](../../firmware-p4/README.md#paso-8-la-cámara) (in Spanish).
 
 ## 3. The sensor and the fans
 
@@ -110,13 +127,27 @@ Build and test one fan before making the second one:
 
 ## 5. What is not soldered yet
 
-- **The infrared LEDs**, until the camera firmware is ready. They will go to 3V3 with a 1 kΩ resistor each, never to 5 V.
+- **The infrared LEDs**, until you have checked the camera, first with its filter and then without it
+  ([step 8](../../firmware-p4/README.md#paso-8-la-cámara), in Spanish). They sit very close to the eye and their light is
+  invisible:
+  - **3 cm or more from the eye**. **2 LEDs per camera to start with, and 4 at most.**
+  - Only 850 nm, SMD 1206, without a lens: the sums are for that LED and are in the
+    [guide for the other masks](../README.md), under “Infrared light for the camera”. **If yours is a different one, do not
+    put it near an eye: ask.** Above all if it is a 5 mm one with a lens.
+  - On 3V3 and with a 1 kΩ resistor each: never on 5 V, and never night-vision illuminators.
+  - Before bringing one near an eye, measure its current: about 2 mA.
 - **Pins 4 and 5 of the main board**: leave them free, they are for the remote.
 
 ## What today's firmware does
 
-Each board moves its eye on its own. The firmware that joins them over the cable is on its way and will be an update: you
-can already solder the cable.
+With the cable and the jumper in place, the main board leads and the follower moves its eye in step with it. That part is
+written, but nobody has tested it on a board. How to power up both, and what each one has to say (in Spanish):
+[step 10 of the first-day guide](../../firmware-p4/README.md#paso-10-la-segunda-placa). If the “# …” line of the main board
+does not say “otra placa:”, it runs an older firmware, and each board moves its eye on its own. You can solder the cable all
+the same.
+
+The camera part is written, but nobody has tested it on a board. If the “# …” line of yours does not say “cámara:”, it runs
+an older firmware.
 
 ## Where the pins come from
 

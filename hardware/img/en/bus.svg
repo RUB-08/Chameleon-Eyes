@@ -49,5 +49,5 @@
 <text x="40" y="508" font-size="13" fill="#1d2430">1. CS at 0 selects the display. The other one has its CS at 1 and ignores what happens on the bus.</text>
 <text x="40" y="530" font-size="13" fill="#1d2430">2. DC at 0: what arrives is a command (&quot;here comes this piece of image&quot;). DC at 1: it is data, the pixels.</text>
 <text x="40" y="552" font-size="13" fill="#1d2430">3. Each clock pulse (SCK) is one bit of MOSI. At 80 MHz, a whole eye (240 × 240 × 16 bits) takes at least 11.5 ms.</text>
-<text x="40" y="574" font-size="13" fill="#1d2430">4. The firmware sends each eye in chunks of 24 rows and then does the same with the other one.</text>
+<text x="40" y="574" font-size="13" fill="#1d2430">4. The firmware sends both eyes at once: a chunk of 24 rows of one, a chunk of the other, and so on to the end.</text>
 </svg>

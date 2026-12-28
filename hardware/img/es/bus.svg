@@ -49,5 +49,5 @@
 <text x="40" y="508" font-size="13" fill="#1d2430">1. CS a 0 elige la pantalla. La otra tiene su CS a 1 y no hace caso de lo que pasa por el bus.</text>
 <text x="40" y="530" font-size="13" fill="#1d2430">2. DC a 0: lo que llega es una orden («aquí va este trozo de imagen»). DC a 1: son los datos, los píxeles.</text>
 <text x="40" y="552" font-size="13" fill="#1d2430">3. Cada pulso del reloj (SCK) es un bit de MOSI. A 80 MHz, un ojo entero (240 × 240 × 16 bits) tarda al menos 11,5 ms.</text>
-<text x="40" y="574" font-size="13" fill="#1d2430">4. El firmware manda cada ojo en trozos de 24 filas y después hace lo mismo con el otro.</text>
+<text x="40" y="574" font-size="13" fill="#1d2430">4. El firmware manda los dos ojos a la vez: un trozo de 24 filas de uno, otro del otro, y así hasta el final.</text>
 </svg>
