@@ -93,7 +93,7 @@
 <path d="M298 680L516 680" fill="none" stroke="#1e1e1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="298" cy="680" r="5" fill="#1e1e1e" stroke="#f7f5ef" stroke-width="1.2"/>
 <rect x="516" y="656" width="324" height="48" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
-<text x="532" y="676" font-size="13.5" fill="#1d2430" font-weight="700">Cable USB cortado, a la batería</text>
+<text x="532" y="676" font-size="13.5" fill="#1d2430" font-weight="700">A la toma, o a un cable USB cortado</text>
 <text x="532" y="694" font-size="12.5" fill="#1d2430">rojo: +5 V   ·   negro: GND</text>
 <rect x="640" y="92" width="200" height="182" fill="#5b3f8c"/>
 <text x="740" y="115" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">Sensor BME680</text>
@@ -232,5 +232,5 @@
 <text x="283" y="738" font-size="12.5" fill="#1d2430" text-anchor="middle" font-weight="700">Dos empalmes</text>
 <text x="40" y="778" font-size="13.5" fill="#1d2430">El sensor, solo a 3V3. Con 5 V se rompe.</text>
 <text x="40" y="800" font-size="13.5" fill="#1d2430">Al lado de 3V3 está EN, que no vale: cuenta desde arriba, 3V3 es el quinto.</text>
-<text x="40" y="822" font-size="13.5" fill="#1d2430">Los 5 V de los ventiladores salen de la batería, no de la placa. Los GND van todos juntos.</text>
+<text x="40" y="822" font-size="13.5" fill="#1d2430">Los 5 V de los ventiladores salen de la toma (dibujo 5) o de un cable aparte, nunca de los dos. Los GND van todos juntos.</text>
 </svg>

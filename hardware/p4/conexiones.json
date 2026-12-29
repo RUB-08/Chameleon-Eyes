@@ -32,5 +32,21 @@
     "v1": {"color": "#f07a1a", "color_nombre": {"es": "naranja", "en": "orange"}, "lado": "derecha", "indice": 8, "firmware": "kFanGpio[0]"},
     "v2": {"color": "#1f6fd0", "color_nombre": {"es": "azul", "en": "blue"}, "lado": "derecha", "indice": 9, "firmware": "kFanGpio[1]"}
   },
+  "enchufe": {
+    "entre": {
+      "v5": {"color": "#d62828", "color_nombre": {"es": "rojo", "en": "red"},
+             "principal": {"lado": "derecha", "indice": 1, "firmware": null},
+             "seguidora": {"lado": "derecha", "indice": 1, "firmware": null}},
+      "masa": {"color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"},
+               "principal": {"lado": "derecha", "indice": 2, "firmware": null},
+               "seguidora": {"lado": "derecha", "indice": 2, "firmware": null}}
+    },
+    "toma": {
+      "dm": {"patilla": "D−", "color": "#ffffff", "color_nombre": {"es": "blanco", "en": "white"}, "lado": "izquierda", "indice": 18, "firmware": "kSocketDm"},
+      "dp": {"patilla": "D+", "color": "#2f9e44", "color_nombre": {"es": "verde", "en": "green"}, "lado": "izquierda", "indice": 19, "firmware": "kSocketDp"},
+      "masa": {"patilla": "GND", "color": "#1e1e1e", "color_nombre": {"es": "negro", "en": "black"}, "lado": "derecha", "indice": 2, "firmware": null},
+      "v5": {"patilla": "5V", "color": "#d62828", "color_nombre": {"es": "rojo", "en": "red"}, "lado": "derecha", "indice": 1, "firmware": null}
+    }
+  },
   "reservados": [4, 5]
 }

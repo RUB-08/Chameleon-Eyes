@@ -51,13 +51,13 @@
 <text x="722" y="113" font-size="12.5" fill="#a3161a" text-anchor="end" font-weight="700">rojo</text>
 <text x="722" y="234" font-size="12.5" fill="#1d2430" text-anchor="end" font-weight="700">negro</text>
 <rect x="40" y="105" width="228" height="34" fill="#a3161a"/>
-<text x="52" y="127" font-size="13" fill="#ffffff" font-weight="700">+5 V de la batería</text>
+<text x="52" y="127" font-size="13" fill="#ffffff" font-weight="700">+5 V (toma o cargador)</text>
 <rect x="40" y="237" width="228" height="34" fill="#d62828"/>
 <text x="52" y="259" font-size="13" fill="#ffffff" font-weight="700">3V3 de la placa</text>
 <rect x="40" y="355" width="228" height="34" fill="#f07a1a"/>
 <text x="52" y="377" font-size="13" fill="#ffffff" font-weight="700">Pin 22 (o 23)</text>
 <rect x="40" y="429" width="228" height="34" fill="#1e1e1e"/>
-<text x="52" y="451" font-size="13" fill="#ffffff" font-weight="700">GND de la placa y de la batería</text>
+<text x="52" y="451" font-size="13" fill="#ffffff" font-weight="700">GND de la placa y de los 5 V</text>
 <text x="40" y="504" font-size="13.5" fill="#1d2430">La resistencia de 10 kΩ hace que, si el pin se suelta, el ventilador gire a tope.</text>
 <text x="40" y="526" font-size="13.5" fill="#1d2430">Mira dos veces la raya del diodo: al revés es un cortocircuito.</text>
 </svg>

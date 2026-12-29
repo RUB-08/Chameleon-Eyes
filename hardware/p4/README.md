@@ -6,15 +6,20 @@ For the mask with two big eyes: 2 × **Waveshare ESP32-P4-WIFI6** and 2 × 4" ro
 **Waveshare 4-DSI-TOUCH-C**. One board is the **main** one (the left eye, seen from outside, facing the mask) and the
 other is the **follower** (the right eye). Both run the same firmware.
 
-> **Not tested on a board yet.** The pins come from the official schematic, compared with Waveshare's photo and with the
-> firmware. If a letter on your board does not match the drawing, trust the board: stop and ask.
+> **Already seen on real boards:** both displays, the cable between the boards, the panel over the board's USB-C, installing the
+> firmware from the Android app and the WiFi (2026-12-29, with the program the radio comes with from the factory).
+> **Not tested on a board:** the single plug of [section 4](#4-power-a-single-plug), the cameras, the fans and the air sensor.
+>
+> The pins come from the official schematic, compared with Waveshare's photo and with the firmware. If a letter on your board
+> does not match the drawing, trust the board: stop and ask.
 
 ## Before soldering: test each board
 
 A soldered board usually cannot be returned. With each one, and without soldering anything to the board:
 
 1. Plug it in on its own and press “Connect and install” on
-   [“Install on the board”](https://chameleoneyes.com/editor/instalar.html#p4). Write down the chip version it shows.
+   [“Install on the board”](https://chameleoneyes.com/editor/instalar.html#p4), on a computer, or in the Android app (with
+   the app, not tested on a board). Write down the chip version it shows.
 2. Unplug it, connect its display ([section 2](#2-the-display-and-the-camera)) and plug it in again. You should see an eye.
 3. Will it have a camera? Test it now, with
    [step 8 of the first-day guide](../../firmware-p4/README.md#paso-8-la-cámara) (in Spanish). On the board that will be the
@@ -31,14 +36,24 @@ If something fails, [the first-day guide](../../firmware-p4/README.md) (in Spani
 | Jumper between 31 and GND | only on the follower | yes |
 | 3-wire cable between the boards | 28, 29 and GND of both | yes |
 | Air sensor and fans | only on the main board, six pins in a row | yes |
+| Red and black for the power | `VSYS` and `GND` of both | yes, in [section 4](#4-power-a-single-plug) |
+| Separate USB-C socket | those same `VSYS` and `GND`, and 24 and 25 of the main board | yes, and it can wait |
 | Displays and cameras | the connectors of each board | no, they plug in |
 | The 5 V for the display | the white `USB` connector of each board | no, its cable plugs in |
-| Power | the USB-C of each board | no, it plugs in |
 | Infrared LEDs | 3V3 and GND of each board | yes, but [last of all](#5-what-is-not-soldered-yet) |
 
-You need: thin flexible wire in several colours (26 or 28 AWG), 2 × 1 kΩ resistors, heat-shrink tubing, a multimeter
-and, for **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N4148 diode, a 100 Ω resistor and a
-10 kΩ resistor.
+You need:
+
+- Thin flexible wire in several colours (26 or 28 AWG), 2 × 1 kΩ resistors, heat-shrink tubing and a multimeter.
+- For the power, red and black wire **of 22 to 24 AWG** and a 5 V, 3 A USB-C charger.
+- For the separate socket, a female USB-C socket on a small board, with `5V` (or `VBUS`), `GND`, `D+`, `D−`, `CC1` and `CC2`
+  within reach, and 2 × 5.1 kΩ resistors.
+- For **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N4148 diode, a 100 Ω resistor and a 10 kΩ
+  resistor.
+
+**How to read the letters on the board.** With the USB-C at the top, each letter names **the hole just below it**, not the one
+above ([drawing 5](#4-power-a-single-plug), close up). `DISPLAY` partly covers 28: if you cannot see all of it, count from the
+top, it is the 7th on the left.
 
 ## 1. The jumper and the cable between the boards
 
@@ -69,6 +84,14 @@ and, for **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N
 | 31 and GND, on the main board | no beep |
 | 28 and 29, 28 and GND, 29 and GND, on each board | no beep |
 
+**If just one of them is wrong, plug nothing in.** Find the bad joint and measure again. If you cannot find it, take a photo and
+ask.
+
+**If it ends up not crossed** (28 to 28 and 29 to 29), the boards cannot hear each other, and from outside it looks as if the
+second one were missing. In the panel, the “Mask” tab says “Second board: not connected”, and each eye moves on its own. In the
+“# …” line, the main board says `otra placa: no contesta` and the follower, `principal: no contesta (va sola)`. Unplug
+everything and measure from 28 of one board to 29 of the other: if it does not read about 1000 Ω, that is it.
+
 ## 2. The display and the camera
 
 ![The display ribbon, its power cable and the camera ribbon](img/en/enchufes.svg)
@@ -79,7 +102,7 @@ The same on both boards. Nothing is soldered: the 22-pin ribbon and the power ca
 
 | Connector | What it is for |
 |---|---|
-| **USB-C**, the one on the top edge | Installing the firmware and powering the board. |
+| **USB-C**, the one on the top edge | Installing the firmware, opening the panel and giving power. |
 | **Small white `USB`**, with the letters `V D- D+ G` | Here it only gives the 5 V to the display. Its cable **plugs in**; it is not soldered. |
 
 1. **The power cable, first only on the board,** in the white connector. Check that red lands on **V** and black on **G**.
@@ -103,7 +126,7 @@ with the filter it comes with still on. What you should see, and what to do if y
 | **3V3** | right, 5th from the top | red | 3.3 V splice: `VCC` and `CS` of the sensor, and both 10 kΩ resistors |
 | **20** | right, 6th from the top | purple | `SDA` of the sensor |
 | **21** | right, 7th from the top | teal | `SCL` of the sensor |
-| **GND** | right, 8th from the top | black | GND splice: `GND` and `SDO` of the sensor, both transistors and the black wire of the power bank |
+| **GND** | right, 8th from the top | black | GND splice: `GND` and `SDO` of the sensor, both transistors and the black wire of the 5 V |
 | **22** | right, 9th from the top | orange | circuit of fan 1 |
 | **23** | right, 10th from the top | blue | circuit of fan 2 |
 <!-- /gen -->
@@ -115,15 +138,137 @@ Make both splices (3.3 V and GND) on a small piece of perfboard. The sensor take
 Build and test one fan before making the second one:
 [step by step, with what to measure](../../firmware-p4/README.md#paso-7-los-ventiladores) (in Spanish).
 
-## 4. Power
+## 4. Power: a single plug
 
-- **Each board through its own USB-C**, to one output of the power bank. The fans, to another output, with a cut USB
-  cable.
-- **Do not solder 5 V to the boards** (`VBUS` and `VSYS` stay empty). That way two supplies are never joined.
-- To use the panel with a computer: take the USB-C of the main board out of the power bank and plug it into the computer.
-  Everything else stays as it is.
-- **A power bank that gives 3 A in total.** The sum, not measured yet: up to 0.9 A per eye and 0.15 A per fan, 2 × 0.9 +
-  2 × 0.15 = 2.1 A.
+> **Not tested on a board.** It comes from Waveshare's schematic and from the firmware.
+
+The mask ends up with a single plug in sight. It takes two steps, and step A already works on its own.
+
+![The two power wires between the boards and the separate USB-C socket, with its two resistors](img/en/toma.svg)
+
+**The rules, from step A on and for good:**
+
+- **Only one USB at a time:** the one on the socket or the one on a board. Never two: that would join two supplies.
+- **Red goes to `VSYS`.** Never to `3V3`: 5 V there damages the board. Not to `VBUS` either, which is the hole above.
+- **The first time, with a 5 V, 3 A charger.** Not with the computer or the phone.
+- **Solder, and measure for beeps, with everything unplugged.**
+
+Before step A it is different: each board uses its own USB-C, because no 5 V wire joins them.
+
+### Step A. Power from one board to the other
+
+<!-- gen:entre -->
+| Wire | On the main board | On the follower |
+|---|---|---|
+| red | **VSYS** (right, 2nd from the top) | **VSYS** (right, 2nd from the top) |
+| black | **GND** (right, 3rd from the top) | **GND** (right, 3rd from the top) |
+<!-- /gen -->
+
+1. **Everything unplugged:** the USB-C cables and the charger of the fans. Use wire **of 22 to 24 AWG**: a thick one, of
+   0.75 mm², does not fit the holes.
+2. Solder the red one and the black one. You can tell this `GND` because it is the square one.
+3. Check in good light that the solder does not join `VSYS` with the holes next to it, which are `VBUS` and `GND`.
+4. Measure with the multimeter, with nothing plugged in:
+
+| Between | It should read |
+|---|---|
+| `VSYS` of one board and `VSYS` of the other | beeps |
+| `GND` of one board and `GND` of the other | beeps |
+| `VSYS` and `GND` | no steady beep |
+| `VSYS` and `3V3`, on each board | no steady beep |
+| `VSYS` (red probe) and `VBUS` (black probe), on each board | no beep |
+
+In all of them, if one of the two is `VSYS`, the red probe goes there. Where it says “no steady beep”, a short beep when you
+touch is normal. Do not skip the last one: if the solder joins `VSYS` with `VBUS`, the board loses the part that protects its
+USB-C, and everything seems to work.
+
+**If just one of them is wrong, plug nothing in.** Find the bad joint and measure again. If you cannot find it, take a photo and
+ask.
+
+5. Plug the charger into the USB-C of the **main** board. Nothing in the follower. Both have to turn on. **If anything gets hot
+   or smells, unplug it at once.**
+6. Measure the volts on the follower: red probe on `VSYS` and black on the 8th `GND` hole on the right, which is far away, so
+   the probe cannot join two holes. **Between 4.75 and 5.30 V.** If it does not read that, unplug it and ask. If it does, unplug
+   it and go on.
+
+**That is already a single plug:** the USB-C of the main board, which carries the power of both and the data too. The fans keep
+their separate cable, which does not count as a second USB as long as its red wire does not touch the one of the boards. Do not
+join them.
+
+### Step B. The separate socket
+
+<!-- gen:toma -->
+| On the socket | Colour | On the main board |
+|---|---|---|
+| **5V** | red | **VSYS** (right, 2nd from the top), with the wire of step A |
+| **GND** | black | **GND** (right, 3rd from the top), with the wire of step A |
+| **D−** | white | **24** (left, 19th from the top) |
+| **D+** | green | **25** (left, 20th from the top) |
+| **CC1** | | nothing: a 5.1 kΩ resistor between this contact and the GND of the socket |
+| **CC2** | | nothing: a 5.1 kΩ resistor between this contact and the GND of the socket |
+<!-- /gen -->
+
+- **Both resistors are needed.** Without them, a charger with a USB-C to USB-C cable gives no power. Some sockets already have
+  them: you find out by measuring (point 1).
+- **The wires.** The four wires of a USB data cable fit the holes. The usual colours are red for 5 V, black for `GND`, white for
+  `D−` and green for `D+`, but they change from one cable to another: **check them one by one.** Red and black have to be 22 to
+  24 AWG. It is often printed on the jacket: `24AWG/2C` are the two power ones. If they are thinner, use that cable only for the
+  data.
+- **The data goes only to the main board, to 24 and 25.** Those of the follower stay empty. And **not to the white `USB`
+  connector,** even though it says the same (`D- D+`): those are different ones.
+
+1. **The socket alone, not soldered to the boards and not plugged in.** Measure in ohms: from `CC1` to `GND`, about 5100; from
+   `CC2` to `GND`, about 5100; and from `CC1` to `CC2`, about 10,000.
+   - If it reads nothing, your socket does not have them: solder one on each CC, to `GND`, and measure again.
+   - If the two CC read almost 0 between them, they are joined: each one needs its own resistor. Separate them and measure again; if
+     you cannot separate them, use another socket.
+2. Plug the charger into the socket, with a USB-C to USB-C cable. Between `5V` and `GND` there has to be **between 4.75 and
+   5.30 V**, with no minus sign. Turn the plug over and measure again. Unplug it. **If it does not read that both ways round, do
+   not solder it to the boards:** go over the two resistors and, if it goes on, ask.
+3. **Everything unplugged:** the socket, the USB-C cables and the charger of the fans. Solder the four wires as the table says.
+   The data ones, short and side by side. `VSYS` and `GND` already hold the wire of step A: if the new one does not fit, do not
+   force it. Cut the one of step A and join the three there, with solder and tubing.
+4. **The fans.** Remove their cut USB cable. The red wire that went to it now goes to the red of the socket, and the black one,
+   to the black.
+5. Measure again, with nothing plugged in:
+
+| Between | It should read |
+|---|---|
+| `5V` of the socket and `VSYS` of each board | beeps |
+| `GND` of the socket and `GND` of each board | beeps |
+| `D−` and 24 of the main board | beeps |
+| `D+` and 25 of the main board | beeps |
+| `D−` and `D+` | no beep |
+| `D−` or `D+`, with `5V`, with `GND` and with `3V3` | no beep |
+| `5V` and each CC | no beep |
+| `5V` and `GND` | no steady beep |
+| `5V` and `3V3` of each board | no steady beep |
+| `5V` (red probe) and `VBUS` of each board (black probe) | no beep |
+
+In all of them, if one of the two is `5V`, the red probe goes there.
+
+**If just one of them is wrong, plug nothing in.** Find the bad joint and measure again. If you cannot find it, take a photo and
+ask.
+
+6. **The USB-C of both boards, empty.** Plug the charger into the socket. **If anything gets hot or smells, unplug it at once.**
+   Repeat the measurement of point 6 of step A: if it does not read that, unplug it and ask.
+7. Unplug the charger, plug the computer into the socket and open the panel with “Add by cable”. In the browser's list it is
+   usually called “USB JTAG/serial debug unit”. If no board shows up, or the panel does not find it, unplug it and check that
+   `D−` and `D+` are not swapped.
+
+### How much current
+
+- **Up to 1.8 A with both displays, and 2.1 A with the fans.** It is a sum, not measured: 2 × 0.9 = 1.8, and with the
+  2 × 0.15 of the fans, 2.1. The [WiFi](../../firmware-p4/README.md#paso-12-sin-cable) (in Spanish) takes more, and that is not
+  measured either.
+- **A power bank or a charger that gives 5 V and 3 A from a single output,** with a cable that can take it.
+- **A computer or a phone may fall short.** A wide USB 3 port gives 0.9 A. If the board restarts and says `bajón de tensión`
+  (voltage drop), that is it: lower the brightness in the panel or use a hub with its own power supply.
+
+### Installing the firmware once the boards are joined
+
+Plug in **only the USB-C of the board you are updating**: it powers both. The follower cannot be updated through the socket. The
+main board, from a computer, perhaps can, but it is not tested on a board: use its USB-C.
 
 ## 5. What is not soldered yet
 
@@ -140,14 +285,21 @@ Build and test one fan before making the second one:
 
 ## What today's firmware does
 
-With the cable and the jumper in place, the main board leads and the follower moves its eye in step with it. That part is
-written, but nobody has tested it on a board. How to power up both, and what each one has to say (in Spanish):
+With the cable and the jumper in place, the main board leads and the follower moves its eye in step with it. The two boards have
+already been seen talking to each other. How to power up both, and what each one has to say (in Spanish):
 [step 10 of the first-day guide](../../firmware-p4/README.md#paso-10-la-segunda-placa). If the “# …” line of the main board
 does not say “otra placa:”, it runs an older firmware, and each board moves its eye on its own. You can solder the cable all
 the same.
 
-The camera part is written, but nobody has tested it on a board. If the “# …” line of yours does not say “cámara:”, it runs
-an older firmware.
+The camera part is written, but not tested on a board. If the “# …” line of yours does not say “cámara:”, it runs an older
+firmware.
+
+Data through the separate socket, and the WiFi, are there from version 0.24.1 on. Data through the socket is not tested on a board.
+With an earlier version, the socket gives power but no data.
+
+With a VPN on the phone (Tailscale, for example), the app may not reach the mask over WiFi: turn it off, or leave Chameleon Eyes out
+of it. In Tailscale: tap your photo → “App split tunneling” → exclude mode → tick Chameleon Eyes. Checked on a phone:
+that way it connects with Tailscale on.
 
 ## Where the pins come from
 

@@ -33,7 +33,7 @@ cada dibujo dice lo mismo con texto.
 | **C** | Seeed Studio XIAO ESP32-C3, pequeña y barata | 2 × GC9A01, redonda, 1,28", 240 × 240 | Más adelante. Aún no hay firmware. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, redonda, 1,85" | Más adelante. Aún no hay firmware. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Incluida en cada placa | Más adelante. Aún no hay firmware. |
-| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, redonda, 4", 720 × 720 | Tiene [su propia guía](p4/README.es.md). Hay firmware para las dos placas y para el cable que las une. Todavía sin probar en ninguna placa. |
+| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, redonda, 4", 720 × 720 | Tiene [su propia guía](p4/README.es.md). Hay firmware para las dos placas y para el cable que las une. Las dos pantallas y ese cable ya se han visto en placas de verdad; lo que falta por probar lo dice la guía. |
 
 Abre la que tengas:
 
@@ -718,7 +718,7 @@ en la máscara.
 | Alicates de corte y pelacables | |
 | Pinzas | Los contactos son pequeños. |
 | Polímetro | Opcional, pero encuentra un cable mal puesto o roto en segundos. |
-| Un ordenador con Chrome o Edge | Para instalar el firmware desde el navegador. Con esptool, cualquier ordenador con Python. |
+| Un ordenador con Chrome o Edge, o un móvil Android con la app | Para instalar el firmware. Con la app (0.24.2 o posterior) funciona en la máscara grande; en esta placa, sin probar. Con esptool, cualquier ordenador con Python. |
 
 ## Cómo comparten los cables las dos pantallas
 

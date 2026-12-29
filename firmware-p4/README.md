@@ -3,17 +3,18 @@
 Es el programa de la máscara grande: una placa **Waveshare ESP32-P4-WIFI6** por ojo, cada una con su
 pantalla redonda de 4" (**Waveshare 4-DSI-TOUCH-C**).
 
-> **Nada de esto se ha probado todavía en una placa.** Compila, y lo que se puede probar en un ordenador
-> está probado en un ordenador. Lo que aquí pone «tiene que salir» es lo que dice el programa que hará, no
-> algo que ya se haya visto.
+> **Ya visto en placas de verdad:** instalar el programa desde un ordenador y desde la app, el panel por el cable, las dos
+> pantallas, las dos placas hablándose, y manejar la máscara con un móvil y la app, por el cable y por la WiFi (29-12-2026, con el
+> programa que trae de fábrica la radio).
+>
+> **Sin probar en una placa:** el sensor de aire, los ventiladores, las cámaras y el enchufe único. En esos pasos, «tiene que salir» es lo que dice el programa que hará, no algo que ya se haya visto.
 
-**Hace falta la versión de la web que ya conoce esta placa:** si en
-[«Instalar en la placa»](https://chameleoneyes.com/editor/instalar.html#p4) no está el botón «Ojos grandes
-(ESP32-P4)», todavía no se ha publicado.
+**Esta guía es para el programa 0.24.2 o posterior.** Tu versión sale en el saludo de la placa ([paso 2](#paso-2-la-línea--)).
+Para instalar desde el móvil hace falta la app 0.24.2 o posterior.
 
-Lo que lleva (partes A, B y C): las **dos** placas, cada una con su pantalla y su cámara, unidas por un cable; el panel por
-USB, lo guardado, los dos ventiladores y el sensor de aire. Lo que **no** lleva todavía: los mandos, la WiFi y la pantalla
-táctil.
+Lo que lleva: las **dos** placas, cada una con su pantalla y su cámara, unidas por un cable; el panel por USB, por la placa o por
+una toma aparte; una red WiFi propia para el móvil; lo guardado, los dos ventiladores y el sensor de aire. Lo que **no** lleva
+todavía: los mandos y la pantalla táctil.
 
 - [Parte 1. El primer día](#parte-1-el-primer-día): para quien monta. No hace falta saber programar.
 - [Parte 2. Para quien programa](#parte-2-para-quien-programa): compilar, la tabla de fallos y lo que hay que
@@ -30,14 +31,16 @@ sabes qué ha sido. **Si ves algo que no está aquí, desenchufa, haz una foto o
 
 1. **Desenchúfalo todo para conectar o quitar un cable.** El USB-C y cualquier otra fuente. La luz de encendido
    de la placa tiene que estar apagada.
-2. **Mandan las letras impresas en la placa.** Dónde está cada pin lo enseñan
-   [los dibujos de la guía de montaje](../hardware/p4/README.es.md), sacados del esquema oficial. Si en tu placa una letra
-   no coincide con el dibujo, para y pregunta.
-3. **Los 5 V de la placa, solo a la pantalla.** Los ventiladores llevan los suyos, de otra fuente.
+2. **Mandan las letras impresas en la placa.** Con el USB-C arriba, cada letra nombra **el agujero que tiene justo debajo**.
+   Dónde está cada pin lo enseñan [los dibujos de la guía de montaje](../hardware/p4/README.es.md), sacados del esquema
+   oficial. Si en tu placa una letra no coincide con el dibujo, para y pregunta.
+3. **Los 5 V de la placa, solo a la pantalla.** Los ventiladores llevan los suyos, de otra fuente, hasta que montes la toma
+   aparte ([paso 11](#paso-11-un-solo-enchufe)).
 4. **El sensor de aire, solo a 3,3 V.** Aguanta 3,6 V como mucho: con 5 V se estropea, y puede estropear la
    placa.
 5. **Un ventilador nunca va directo a un pin.** Cada uno, con su transistor.
-6. **Nunca juntes los 5 V de dos fuentes.** Las masas (GND), sí: todas unidas.
+6. **Nunca juntes los 5 V de dos fuentes.** Las masas (GND), sí: todas unidas. Por eso, cuando las dos placas compartan los
+   5 V, se enchufa **un solo USB a la vez**.
 7. Trabaja sobre algo que no conduzca. La tapa de atrás de la pantalla es de aluminio: que no toque la placa.
 8. **Los LEDs infrarrojos de la cámara, lo último de todo,** y como dice el [paso 8](#paso-8-la-cámara). Van junto al
    ojo y su luz no se ve.
@@ -47,12 +50,16 @@ sabes qué ha sido. **Si ves algo que no está aquí, desenchufa, haz una foto o
 
 - La placa, la pantalla con su cinta y su cable de alimentación, el sensor BME680 y los dos ventiladores. Si la placa
   o el sensor traen los pines sin soldar, suéldalos antes de empezar.
-- Un ordenador con Chrome o Edge y un cable USB-C **de datos**. No hay que instalar ningún programa.
+- Un ordenador con Chrome o Edge y un cable USB-C **de datos**. No hay que instalar ningún programa. Para instalar también
+  vale un móvil Android con [la app](https://chameleoneyes.com/app/chameleon-eyes.apk), pero algunos pasos de esta guía piden
+  el ordenador.
 - Un puerto USB 3 (dan hasta 0,9 A; los antiguos, 0,5) o un concentrador con su propio enchufe.
 - Para **cada** ventilador: un transistor AO3400A, una plaquita adaptadora SOT-23 (el transistor mide 3 mm), un
   diodo (1N5819 o 1N4148), una resistencia de 100 Ω y otra de 10 kΩ.
 - Para darles corriente: un cargador USB de los de enchufe ancho (USB-A) y un cable viejo de ese enchufe, que vas
   a cortar.
+- Para el enchufe único: hilo rojo y negro de 22 a 24 AWG, un cargador USB-C de 5 V y 3 A y, si quieres la toma aparte, lo que
+  dice [la guía de montaje](../hardware/p4/README.es.md#qué-se-suelda-y-qué-no).
 - Soldador, estaño, cables Dupont hembra, cinta aislante y dos clemas o dos trocitos de placa perforada.
 - Un multímetro con continuidad (el pitido), voltios de continua y prueba de diodos. Para los LEDs de la cámara, también
   ohmios y miliamperios (`mA`) de continua.
@@ -63,15 +70,20 @@ sabes qué ha sido. **Si ves algo que no está aquí, desenchufa, haz una foto o
 
 La placa sola: ni la pantalla, ni la cámara, ni el sensor, ni los ventiladores.
 
+La página mira el chip, elige el archivo, comprueba lo que ha escrito y no toca lo guardado. **Instala así cada
+placa que tengas:** pueden no llevar la misma versión del chip.
+
+**Si vuelves aquí con la máscara ya montada y con un solo enchufe,** quita antes la batería o el cable de la toma: un solo USB a la
+vez.
+
+### Con un ordenador
+
 1. Enchufa la placa por su USB-C. Se enciende su luz.
 2. En Chrome o Edge, abre <https://chameleoneyes.com/editor/instalar.html#p4>. Tiene que estar elegido «Ojos
    grandes (ESP32-P4)».
 3. Pulsa «Conectar e instalar» y elige la placa en la lista. Suele llevar «CH343» o «Serial» en el nombre.
-4. Espera sin desenchufar. Tarda menos de un minuto y tiene que acabar en «Instalado».
+4. Espera sin desenchufar. Tarda uno o dos minutos y tiene que acabar en «Instalado».
 5. Apunta lo que pone en «Tu placa: ESP32-P4 v…». Es la versión del chip.
-
-La página mira el chip, elige el archivo, comprueba lo que ha escrito y no toca lo guardado. **Instala así cada
-placa que tengas:** pueden no llevar la misma versión.
 
 | Si… | Haz |
 |---|---|
@@ -79,6 +91,33 @@ placa que tengas:** pueden no llevar la misma versión.
 | Dice «La placa no responde» | Mantén pulsado el botón BOOT, pulsa otra vez «Conectar e instalar» y no lo sueltes hasta que salga el porcentaje. |
 | Dice que no trae un firmware para tu versión del chip, o que la memoria de la placa no contesta | No se ha instalado nada. Para y pregunta. |
 | Dice otra cosa | Haz lo que diga la página. |
+
+### Con el móvil
+
+> **Funciona en placas de verdad** (29-12-2026): las dos, instaladas desde un móvil con la app 0.24.2.
+
+Hace falta un móvil Android que admita aparatos por USB (OTG), la app 0.24.2 o posterior y un cable USB-C de datos. Se hace con
+la app: el navegador del móvil solo llega a la placa en algunos.
+
+1. Enchufa el móvil al **USB-C de la propia placa**, no a la toma aparte.
+2. Si Android pregunta si se abre con Chameleon Eyes, acepta. La app va a «Máscaras».
+3. Toca «Instalar o actualizar una placa». Está debajo de la lista o, si se ha abierto tu máscara, abajo en la pestaña
+   «Máscara».
+4. Toca «Ojos grandes (ESP32-P4)» y deja «El último». Si te han dado un archivo para probar, «Un archivo mío».
+5. Toca «Conectar e instalar». Si Android pide permiso para usar la placa, acéptalo.
+6. **Solo si te lo pide la pantalla:** mantén pulsado BOOT, pulsa y suelta RESET, y suelta BOOT. No toques nada en el móvil:
+   sigue sola.
+7. Espera a que ponga «Instalado»: uno o dos minutos. No salgas de la app ni desenchufes. Hasta que acabe, «Atrás» y los botones
+   de arriba no responden: es a propósito.
+8. Desenchufa, enchufa la otra placa y repite desde el punto 3.
+
+| Si… | Haz |
+|---|---|
+| No ve ninguna placa | Prueba otro cable: muchos solo cargan. Hay móviles con los aparatos por USB (OTG) apagados en los ajustes. |
+| Se corta a mitad, o el porcentaje se queda parado | No se ha estropeado. Desenchufa, vuelve a enchufar y toca otra vez «Conectar e instalar». Si se repite, el móvil no da bastante corriente: usa un adaptador con entrada de carga y su cargador puesto, o un ordenador. |
+| Después de usar BOOT y RESET la placa se queda a oscuras | Desenchúfala y vuelve a enchufarla. |
+| Dice que por esa toma no se puede | Estás en la toma aparte. Pasa el cable al USB-C de la placa y deja la toma vacía. |
+| Quieres volver a una versión anterior | En el navegador del móvil, abre <https://chameleoneyes.com/editor/instalar.html#p4> y toca «Otra versión». Más abajo, en «Sin el navegador», descarga el archivo de tu chip (v1.x o v3.x). Luego, en la app, «Un archivo mío». |
 
 ## Paso 2. La línea «# …»
 
@@ -93,7 +132,7 @@ aquí, **el visor**.
 6. Pulsa RESET en la placa. Tiene que salir el saludo:
 
    ```
-   # Chameleon Eyes 0.23.0 en p4-a1b2c3 · chip v3.2 · arranque: corriente
+   # Chameleon Eyes 0.24.2 en p4-a1b2c3 · chip v3.2 · arranque: corriente
    ```
 
    Antes puede salir `<ERROR: …>` o letras sin sentido: es el chip, que al encenderse habla a otra velocidad.
@@ -119,6 +158,11 @@ aquí, **el visor**.
 | Dice `# Chameleon Eyes no puede arrancar` | Copia la línea entera y pregunta. |
 
 Para preguntar, «Download output» guarda en un archivo todo lo que ha salido.
+
+**También se lee en el panel, y en el móvil es la única manera:** con la placa ya conectada por el cable (paso 3), pestaña
+«Máscara» → «Datos de la placa». Salen la última línea y las de cuando algo falla, con un botón «Copiar». El saludo no sale
+ahí, pero si la placa se ha reiniciado sola, la línea lo dice detrás del chip hasta que la desenchufas: `arranque: bajón de
+tensión`.
 
 ## Paso 3. El panel
 
@@ -148,7 +192,7 @@ Deja siempre puesta «Vista previa». Con «Pantallas de la máscara», el cable
 
 ## Paso 4. Encontrar los pines
 
-La placa sola. Aquí solo se mide.
+La placa sola. Aquí solo se mide. Con el USB-C arriba, **cada letra nombra el agujero que tiene justo debajo**.
 
 Para no unir dos pines con la punta, pon un cable Dupont hembra en el pin (con la placa desenchufada) y mide en
 su otra punta, sin que toque nada más.
@@ -175,6 +219,8 @@ ventiladores ni el sensor. Eso se hace en el [paso 10](#paso-10-la-segunda-placa
 lado: arregla el empalme.
 
 ## Paso 5. El sensor de aire (BME680)
+
+> **Sin probar en una placa.**
 
 1. **Todo desenchufado.**
 2. Conecta los cables por las letras de los dos lados:
@@ -289,6 +335,12 @@ puede estropear la pantalla para siempre.
 
 ## Paso 7. Los ventiladores
 
+> **Sin probar en una placa.** Aquí llevan sus 5 V de un cargador aparte. Cuando montes la toma ([paso 11](#paso-11-un-solo-enchufe)),
+> los tomarán de ella.
+>
+> **¿Ya has montado la toma?** Entonces no uses el cargador aparte. Donde pone **+** y **−** del cargador, son el rojo y el negro
+> de la toma, y se enchufa solo ella.
+
 ### La fuente, antes de soldar nada
 
 1. Corta el cable USB viejo y quédate con la mitad del enchufe ancho. Pela un poco el hilo rojo y el negro. Tapa
@@ -389,8 +441,8 @@ ventiladores siguen como estuvieran. Queda por probar (parte 2).
 
 ## Paso 8. La cámara
 
-> **Escrito, pero sin probar en ninguna placa.** «Tiene que salir» es lo que hará el programa si todo va como
-> esperamos. Si ves otra cosa, copia la línea y pregunta.
+> **Sin probar en una placa.** «Tiene que salir» es lo que hará el programa si todo va como esperamos. Si ves otra cosa, copia
+> la línea y pregunta.
 
 Empieza cuando la pantalla ya vaya bien. La cámara mira el ojo que tienes detrás de esa pantalla. Con ella, el ojo de la
 máscara mira adonde miras tú.
@@ -590,8 +642,8 @@ Al subir un paquete, no la desenchufes hasta que el panel diga «Guardado: ya pu
 
 ## Paso 10. La segunda placa
 
-> **Escrito, pero sin probar en ninguna placa.** «Tiene que salir» es lo que hará el programa si todo va como
-> esperamos. Si ves otra cosa, copia la línea y pregunta.
+> Las dos placas hablándose, con sus dos pantallas, ya se han visto. **Sin probar en una placa:** apagar una con la otra en marcha
+> y la cámara derecha. Si ves algo distinto de lo que pone aquí, copia la línea y pregunta.
 
 Izquierda y derecha son siempre **vistas desde fuera, mirando a la máscara de frente.**
 
@@ -627,8 +679,8 @@ puede cerrarse cuando no toca hasta que esté fija y ajustada.
 
 ### Encender las dos
 
-**Cada placa recibe la corriente por su propio USB-C.** Entre ellas van solo los tres hilos: nunca unas los 5 V de una con
-los de la otra.
+**En este paso, cada placa recibe la corriente por su propio USB-C.** Entre ellas van solo los tres hilos, ninguno de 5 V. Si ya
+has soldado el rojo de `VSYS` a `VSYS`, no sigas por aquí: ve al [paso 11](#paso-11-un-solo-enchufe) y **enchufa un solo USB**.
 
 7. Enchufa el USB-C de la derecha a la batería externa y el de la izquierda, al ordenador. Da igual cuál va antes. **Si algo
    se calienta o huele, desenchufa ya las dos.**
@@ -662,6 +714,8 @@ los de la otra.
 
 ### Apagar una
 
+Solo se puede hacer antes del [paso 11](#paso-11-un-solo-enchufe): después, las dos se encienden y se apagan juntas.
+
 Con los ventiladores puestos (paso 7) y en «Automático». **Se quita la corriente de una placa, por su USB-C. Los tres hilos no
 se tocan nunca con algo enchufado.**
 
@@ -682,10 +736,13 @@ placa sola, hasta el punto 26, y la izquierda calibrada.
 
 La cámara derecha, vista desde fuera, mira **tu ojo izquierdo**.
 
-19. Desenchufa las dos placas. Fija la cámara derecha y sus LEDs en la máscara, que no se muevan ni te toquen. Los LEDs, a
+> **¿Ya has hecho el [paso 11](#paso-11-un-solo-enchufe)? Entonces, un solo USB:** el de la toma o el de la izquierda, al
+> ordenador. Para leer la línea de la derecha, quita el cable y enchufa solo el suyo.
+
+19. Desenchúfalo todo. Fija la cámara derecha y sus LEDs en la máscara, que no se muevan ni te toquen. Los LEDs, a
     **3 cm o más del ojo**.
-20. Ponte la máscara y enchufa las dos, como en el punto 7. **Si algo se suelta, se calienta o molesta, desenchúfalas y
-    quítate la máscara.**
+20. Ponte la máscara y enchúfala: antes del paso 11, las dos placas, como en el punto 7; después, un solo USB. **Si algo se
+    suelta, se calienta o molesta, desenchúfalo todo y quítate la máscara.**
 21. Abre el panel con la izquierda (punto 14) y ve a la pestaña «Seguimiento».
 22. Espera unos segundos. Encima de la imagen, en «Cámara», tienen que salir «Izquierda» y «Derecha». Pulsa «Derecha».
 23. Tiene que salir tu otro ojo. La imagen cambia unas 2 veces por segundo, más despacio que la izquierda. Es normal: llega
@@ -700,8 +757,8 @@ siguen a la otra.
 
 Antes de mirar un cable, quítate la máscara y desenchúfalo todo.
 
-**Para leer la línea,** pasa del panel al visor (paso 3) y ábrelo con la izquierda (punto 9). Para leer la de la derecha, sigue
-después con los puntos 10 a 13.
+**Para leer la línea,** pasa del panel al visor (paso 3) y ábrelo con la izquierda (punto 9). Para leer la de la derecha, antes
+del paso 11 sigue con los puntos 10 a 13. Después del paso 11, quita el cable, enchufa solo el de la derecha y abre el visor.
 
 | Si… | Haz |
 |---|---|
@@ -714,10 +771,13 @@ después con los puntos 10 a 13.
 
 Antes de tocar un hilo o una soldadura, **desenchúfalo todo**. Las medidas son las de la guía de montaje (punto 6).
 
+> **¿Ya has hecho el [paso 11](#paso-11-un-solo-enchufe)? Entonces, un solo USB.** Para leer la derecha, quita el cable y enchufa
+> solo el suyo: da corriente a las dos. Los puntos 10 a 13 son para antes, con un USB en cada placa.
+
 | En la izquierda, «otra placa:» dice | Qué hacer |
 |---|---|
 | `bien, … °C, pantalla bien` | Nada. Todo va bien. |
-| `no contesta` | No la ha oído desde que se encendió. Con una sola placa es lo normal. ¿Está enchufada la derecha? Si lo está, lee su línea (puntos 10 a 13). Si dice `principal: bien`, solo falla el hilo azul, el que va del 28 de la derecha al 29 de la izquierda. Si dice otra cosa, repite todas las medidas. |
+| `no contesta` | No la ha oído desde que se encendió. Con una sola placa es lo normal. ¿Tiene corriente la derecha? Si la tiene, lee su línea (puntos 10 a 13, o como dice aquí arriba). Si dice `principal: bien`, solo falla el hilo azul, el que va del 28 de la derecha al 29 de la izquierda. Si dice otra cosa, repite todas las medidas. |
 | `ha dejado de contestar` | La oía, y ya no. Mira que la derecha tenga corriente. Si la tiene, repite las medidas. Puede salir un momento al cambiar de diseño. |
 | `no oye a esta; mira el hilo del 28 de esta al 29 de la otra` | La izquierda oye a la derecha, pero al revés no. Es el hilo naranja: del 28 de la izquierda al 29 de la derecha. Puede salir un momento al encender. |
 | `las dos son principales: falta el puente 31–GND en una` | A la derecha le falta el puente, o está mal soldado. |
@@ -742,28 +802,187 @@ Antes de tocar un hilo o una soldadura, **desenchúfalo todo**. Las medidas son 
 | `se oye a sí misma: 28 y 29 unidos` | Lo mismo que en la izquierda. |
 | `lleva otro firmware (…) y no se entienden` | Lo mismo que en la izquierda. |
 
+**Si cada una dice que la otra no contesta, y las dos tienen corriente,** lo más probable es que el cable esté sin cruzar: el 28
+de cada placa va al 29 de la otra. En el panel se ve igual que si la segunda no estuviera: «Otra placa: no está conectada».
+
 | En cualquiera de las dos | Qué hacer |
 |---|---|
 | Acaba en `(1 mensaje roto)` o `(12 mensajes rotos)` | Uno o dos al encender son normales, y alguno suelto más tarde no es una avería. Si el número sube en cada línea, el cable falla: repasa las soldaduras, sobre todo la de `GND`, y hazlo más corto si puedes. |
 | Después del saludo sale `# cable: no arranca (…); esta placa va sola` | El fallo es de la placa, no de los hilos. Desenchúfala y vuelve a enchufarla. Si se repite, copia la línea y pregunta. |
 
-**Cuando instales una versión nueva, instálala en las dos,** de una en una y sin soltar los hilos. Enchufa al ordenador solo
-el USB-C de la que toque: en la lista, las dos se llaman igual.
+**Cuando instales una versión nueva, instálala en las dos,** de una en una y sin soltar los hilos. Enchufa solo el USB-C de la
+que toque: en la lista, las dos se llaman igual, y después del paso 11 no puede haber dos USB puestos.
+
+## Paso 11. Un solo enchufe
+
+> **Sin probar en una placa.** Sale del esquema de Waveshare y del programa.
+
+Hasta aquí cada placa iba por su USB-C. Ahora la máscara se queda con un solo enchufe. Hay dos maneras, y la primera ya vale sola:
+
+- **A. El USB-C de la placa izquierda.** Dos hilos entre las placas, rojo y negro, y ya da corriente a las dos.
+- **B. Una toma USB-C aparte,** donde quieras ponerla. Lleva la corriente y los datos.
+
+El dibujo, las tablas de los hilos y **todas las medidas** están en
+[el punto 4 de la guía de montaje](../hardware/p4/README.es.md#4-la-corriente-un-solo-enchufe). No te saltes ninguna: un hilo
+de 5 V en otro agujero puede estropear la placa.
+
+> **Desde ahora, un solo USB a la vez:** el de la toma o el de una placa. Nunca dos.
+
+### A. Dos hilos entre las placas
+
+1. **Desenchúfalo todo:** los USB-C y el cargador de los ventiladores. Suelda y mide como dice allí: rojo de `VSYS` a `VSYS` y
+   negro de `GND` a `GND`. **Si una sola medida no sale, no enchufes nada.** Busca la soldadura que falla y mide otra vez. Si no
+   la encuentras, haz una foto y pregunta.
+2. **La primera vez, con un cargador de 5 V y 3 A,** en el USB-C de la izquierda. La derecha, sin enchufar. Tienen que verse los
+   dos ojos. **Si algo se calienta o huele, desenchufa ya.** Mide los voltios que dice allí: si no dan, desenchufa y pregunta.
+3. Desenchufa el cargador y enchufa el ordenador en su sitio. El panel se abre como siempre (paso 3) y se manejan los dos ojos.
+
+### B. La toma aparte
+
+4. Prueba la toma sola. Después, **con todo desenchufado,** suéldala y mide, como dice allí. **Si una sola medida no sale, no
+   enchufes nada:** lo mismo que en el punto 1.
+5. Otra vez, primero el cargador, ahora en la toma. Los USB-C de las dos placas, vacíos. Tienen que verse los dos ojos. **Si algo
+   se calienta o huele, desenchufa ya.** Mide otra vez los voltios: si no dan, desenchufa y pregunta.
+6. Desenchufa el cargador y enchufa el ordenador a la toma. En el panel, «Añadir por cable». La placa sale en la lista con otro
+   nombre, «USB JTAG/serial debug unit» o parecido. En la app, si hay varias enchufadas, es «Placa (USB del chip)».
+7. Quita el ordenador y pon una batería en la toma. Los ojos tienen que ir igual.
+
+La línea «# …» también sale por la toma. En el visor, elige la placa con ese otro nombre; la velocidad da igual.
+
+### Lo que cambia
+
+- **En los pasos de antes,** donde diga «enchufa el USB-C», es el enchufe que uses ahora. Donde diga «desenchúfalo todo», también
+  la toma.
+- **Para leer la línea de la derecha o instalar en ella,** quita el cable de donde esté y enchufa solo el USB-C de la derecha. Da
+  corriente a las dos. Por la toma se maneja la máscara entera, pero no se actualiza la segunda placa.
+- **Para instalar en la izquierda,** usa su USB-C. Por la toma, desde un ordenador, sin probar en una placa.
+- **Por el cable, la placa atiende a un solo aparato: el último que se conecta.** Al otro no le avisa. Si vuelves al primero,
+  elige otra vez la máscara en su panel.
+- **La corriente:** hasta 1,8 A con las dos pantallas y 2,1 A con los ventiladores. Es una cuenta, sin medir. La batería o el
+  cargador tienen que dar 5 V y 3 A por una sola salida. Un ordenador o un móvil pueden quedarse cortos.
+
+| Si… | Haz |
+|---|---|
+| Con un cable de USB-C a USB-C no se enciende nada, y con uno de enchufe ancho (USB-A), sí | Faltan las dos resistencias de 5,1 kΩ de la toma, o una está mal soldada. |
+| Se enciende, pero el ordenador no ve ninguna placa | Prueba otro cable: muchos solo cargan. Si sigue, desenchufa y mira que `D−` y `D+` no estén cambiados: `D−` al 24 y `D+` al 25. |
+| Se enciende solo un ojo | Desenchufa y repite las medidas del paso A. |
+| El saludo dice `arranque: bajón de tensión` | No le llega corriente. Otro cable u otro cargador; o menos brillo. |
+| Después del saludo sale `# toma USB: no arranca (…); el panel, por el USB-C de la placa` | Desenchufa y vuelve a enchufar. Si se repite, usa el USB-C de la placa, copia la línea y pregunta. |
+| En el visor falta el principio, saludo incluido | Es normal por la toma: hasta que el ordenador la reconoce, la placa no escribe nada. |
+| En «Seguimiento» → «Placa por USB», el panel dice que esa placa lleva otro firmware, o ninguno | Puede que hayas elegido la toma de la máscara, que también sale en la lista. Esa es la de los ojos: elige la cámara. |
+
+## Paso 12. Sin cable
+
+> **Funciona en una placa de verdad** (29-12-2026), con el programa que trae de fábrica la radio. Si ves otra cosa, copia la línea y
+> pregunta.
+
+La placa izquierda puede poner **su propia red WiFi**. El móvil entra en ella y maneja la máscara con la app de Android, sin
+cable, sin internet y sin la WiFi de tu casa. En un ordenador, el panel va siempre por el cable.
+
+- **Viene apagada.** Enciéndela solo si la vas a usar.
+- **Al encenderla o apagarla, los ojos se paran unos segundos.** Es normal.
+- **Pide más corriente.** Cuánta, no está medido. Usa una batería o un cargador que dé 3 A.
+- **Caben dos móviles a la vez.**
+- **La clave solo se dice y se cambia por el cable.** Por la red, la máscara no la da.
+- La derecha no pone red: sigue a la izquierda por su cable, como siempre.
+
+### Preparar el móvil
+
+Se hace una vez. Si el móvil puede con las dos pantallas, es lo más corto:
+
+1. Enchufa el móvil a la máscara: a la toma o, si no la tienes, al USB-C de la izquierda. Ábrela en la app, en «Máscaras».
+2. Pestaña «Máscara» → «Sin cable» → «Usar sin cable». Los ojos se paran un momento.
+3. **No desenchufes hasta que ponga «Listo».** Antes, la máscara aún lo está guardando.
+4. Pon la máscara en su batería y espera unos 15 segundos: la red se enciende después que la pantalla y la cámara.
+5. Toca la máscara en la lista de la app. Si Android pregunta si se conecta a su red, acepta.
+
+**Si el móvil lleva una VPN,** puede entrar en la red y aun así no dejar que la app hable con la máscara. Desde la 0.24.3, la app
+avisa de que hay una VPN encendida. Apaga la VPN o deja Chameleon Eyes fuera de ella. En Tailscale: toca tu foto → «App split tunneling» → modo excluir → marca
+Chameleon Eyes. Comprobado en un móvil: así conecta con Tailscale encendido.
+
+Si la máscara se apaga al enchufarla al móvil, es que no le da bastante corriente. Prepárala con un ordenador y, si tampoco
+puede, pon en medio un concentrador USB con su propio enchufe.
+
+**Si se reinicia al tocar «Usar sin cable» y luego sale «Apagada», también es corriente:** se ha caído al encender la radio, antes
+de guardar que la querías. En «Datos de la placa», la línea dice `arranque: bajón de tensión`; si se apagó del todo, no dice nada.
+No insistas con el mismo cable y el mismo móvil: usa un ordenador o el concentrador, y enciéndela otra vez.
+
+Con un ordenador, se prepara así:
+
+1. En el panel, pestaña «Máscara» → «Sin cable» → «Encendida». Salen el nombre de la red, que empieza por `chameleon-`, y la
+   clave.
+2. En la app, «Máscaras» → «Añadir por WiFi». Escribe los dos.
+3. Pide el PIN: son 4 cifras que salen en las pantallas de la máscara. Escríbelas en la app.
+
+**Si apagas la red desde el móvil,** para volver a encenderla hace falta el cable. **Si cambias la clave,** los móviles de antes
+dejan de entrar y hay que prepararlos otra vez.
+
+### Cuando no se enciende sola
+
+La red se enciende sola cada vez que das corriente a la máscara. Hay dos casos en los que no, a propósito:
+
+- **Después de un bajón de tensión.** Encender la radio pide corriente y podría volver a tirarla. Pon otro cargador u otra
+  batería.
+- **Después de dos fallos seguidos** del programa.
+
+En los dos, desenchufa y vuelve a enchufar para que lo intente otra vez. O, con el cable puesto, pulsa «Encendida» en el panel.
+
+**Si la máscara se reinicia una y otra vez desde que encendiste la red, y el saludo dice `corriente`,** el cargador se queda tan
+corto que se apaga del todo, y la placa no puede saberlo. Pon un cargador de 5 V y 3 A. El ordenador no lo arregla: suele dar
+menos.
+
+### Lo que dice la línea de la red
+
+El panel solo dice que no ha podido encenderla. **El porqué está en la línea «# …» de la izquierda,** al final, detrás de «red:».
+Se lee con el cable puesto: pestaña «Máscara» → «Datos de la placa», o en el visor.
+
+Si va bien, dice algo así. Con la red apagada no sale «red:», y en la derecha, nunca.
+
+```
+red: 1 móvil, interna 23 KB (mínimo 14), pila 1,9 KB, radio: 2.13.1
+```
+
+Lo del final es el programa que trae ese chip. Si pone `radio: no dice cuál`, es de los primeros, que no saben decirlo: no es un
+fallo.
+
+| «red:» dice | Qué es | Qué hacer |
+|---|---|---|
+| `aún sin encender` | Van antes la pantalla y la cámara. | Espera: 15 segundos como mucho. |
+| `apagada esta vez, por un bajón de tensión: prueba con otro cable u otro cargador` | No le llegaba bastante corriente y se ha reiniciado. | Eso. Cámbialo antes de volver a encenderla. |
+| `apagada esta vez, por los reinicios seguidos` | El programa ha fallado dos veces o más. | Ve a [«Si la placa se reinicia sola»](#si-la-placa-se-reinicia-sola). |
+| `no hay memoria para la red` | Los diseños guardados ocupan el sitio. | Borra alguno en «Paquetes» y pulsa «Encendida». |
+| `no hay memoria para la radio`, `no hay memoria para el servidor de la red` | Falta otra memoria, la de dentro del chip. Borrar diseños no la libera. | Desenchufa y vuelve a enchufar. Si se repite, copia la línea y pregunta. |
+| `la radio no contesta` | El chip de la WiFi, que va aparte en la placa, no responde. Si detrás pone algo entre paréntesis, es que ha dejado de hacerlo. | Si había contestado antes, la placa lo intenta sola a los 10 segundos, dos veces. Si sigue, desenchufa y vuelve a enchufar. Si se repite, copia la línea y pregunta. |
+| `la radio tarda demasiado en poner la red (…)` | Contesta, pero no le da tiempo. | Lo mismo. |
+| `la radio no ha querido poner la red (…)` | Ha contestado que no. | Pulsa «Encendida» otra vez. Si se repite, desenchufa y vuelve a enchufar; si sigue, copia la línea y pregunta. |
+| `la radio lleva un programa que no vale (…)` | Ese chip trae de fábrica su propio programa, y el de tu placa, el del paréntesis, no sabe poner esta red. | Instalar otra vez el nuestro no lo cambia. Usa la máscara por el cable, copia la línea y pregunta. |
+| `el servidor no arranca` | La red salía, pero la parte que atiende a los móviles no. | Desenchufa y vuelve a enchufar. Si se repite, copia la línea y pregunta. |
+| `apagada esta vez: no salen números al azar para su clave` | La placa no puede inventar una clave segura, y sin ella no pone la red. En el panel no sale «Sin cable». | Lo mismo. |
+
+Lo que va entre paréntesis es para quien lo arregle: en qué paso se ha quedado, con qué error, a los cuántos milisegundos y qué
+programa lleva la radio. Por ejemplo, `(start, 4150 ms; programa: 2.13.1)`. Por eso hay que copiar la línea entera.
+
+Cada vez que la placa lo intenta, los ojos se paran unos segundos. Si tampoco sale con los dos intentos de más, lo deja, y el
+panel dice que no ha podido encenderla.
 
 ## Si la placa se reinicia sola
 
-Se nota en que el saludo vuelve a salir en el visor. Mira qué pone detrás de `arranque:`.
+Se nota en que el saludo vuelve a salir en el visor. Mira qué pone detrás de `arranque:`. En el panel y en la app el saludo no se
+ve, pero si se ha reiniciado sola lo dice la línea de «Datos de la placa», hasta que la desenchufas.
 
 | Dice | Qué es |
 |---|---|
 | `corriente` | Se ha enchufado o se ha pulsado RESET. Puede que salga también al abrir o cerrar el visor o el panel: no se sabe. Si sale sin tocar nada, falla el cable o el enchufe. |
-| `bajón de tensión` | No le llega bastante corriente. Prueba otro cable, y un puerto USB 3 o un concentrador con su enchufe. |
+| `USB` | Lo ha pedido el ordenador por la toma aparte: al instalar, y puede que al abrir o cerrar el panel. No es un fallo. |
+| `bajón de tensión` | No le llega bastante corriente. Prueba otro cable, y un puerto USB 3 o un concentrador con su enchufe. Con las dos placas en un solo enchufe, un cargador de 3 A. Esa vez, la red WiFi no se enciende sola. |
 | `vigilante` o `fallo` | El programa se ha colgado o se ha roto. Copia el saludo y todo lo que haya justo antes. |
+| `programa` u `otra` | No debería salir. Copia la línea y pregunta. |
 
 Si se cuelga varias veces seguidas, la placa deja de usar cosas para poder salir, y lo dice:
 
-- **`2 seguidos`: la cámara se queda apagada.** Desenchufa, repasa su cinta y prueba otra vez. Si se repite, desenchufa,
-  quita la cámara y prueba sin ella. Si así va bien, pregunta.
+- **`2 seguidos`: la cámara se queda apagada,** y la red WiFi no se enciende sola. Desenchufa, repasa la cinta de la cámara y
+  prueba otra vez. Si se repite, desenchufa, quita la cámara y prueba sin ella. Si así va bien, pregunta. Si no llevas cámara
+  y empezó al encender la red, apágala en el panel (paso 12) y pregunta.
 - **`3 seguidos`: la pantalla se queda apagada, y la cámara también.** Desenchufa, repasa la cinta y los 5 V y prueba otra
   vez. Si se repite, desenchufa, quita la cinta y los 5 V de la pantalla y prueba sin ella. Si así va bien, pregunta.
 - **`5 seguidos`: tampoco carga lo guardado,** ni guarda nada nuevo. No ha borrado nada. Desenchufa, quita la pantalla
@@ -777,7 +996,8 @@ Si se cuelga varias veces seguidas, la placa deja de usar cosas para poder salir
 
 ### Borrar lo guardado
 
-Es el último recurso. Borra **los paquetes y todos los ajustes**, sin vuelta atrás. El programa se queda.
+Es el último recurso. Borra **los paquetes y todos los ajustes**, sin vuelta atrás. También la red WiFi y su clave: hay que
+preparar otra vez los móviles. El programa se queda.
 
 La web todavía no tiene un botón para esto: hay que hacerlo con Python. Si no lo ves claro, deja la placa
 desenchufada y pregunta: no se estropea por esperar. En Windows:
@@ -824,7 +1044,9 @@ Nada de esto hace falta para que la máscara funcione. Apunta lo que puedas:
 - **Si soltar la placa la reinicia:** con el ojo encendido, cierra la pestaña del panel. ¿Se apaga el ojo un momento
   y vuelve? ¿Y con «Disconnect», en el visor?
 - **Lo que gasta,** si tienes un medidor USB para poner entre el ordenador y la placa: la placa sola, con la
-  pantalla y el brillo al 100 %, y además con la cámara y los LEDs.
+  pantalla y el brillo al 100 %, y además con la cámara y los LEDs. Con un solo enchufe, la máscara entera: sin la red WiFi, con
+  ella y con los ventiladores a tope. Los 2,1 A de esta guía son una cuenta.
+- **Con la red WiFi encendida y un móvil mirando:** la línea entera, y si los `fps` son los mismos que con la red apagada.
 - **Qué pasa sin los 5 V de la pantalla.** Es la **única** vez que se quita un cable con todo encendido: hazlo solo si
   lo ves claro.
   1. Con el ojo encendido y el visor abierto, saca del conector blanco de la placa el cable de corriente de la pantalla.
@@ -899,6 +1121,8 @@ Los de `boards/p4_round4c_x2.h`:
 | Cable entre las dos placas: UART1 a 2 000 000 baudios | 28 (TX), 29 (RX). El 28 de cada una, al 29 de la otra. |
 | Puente de la seguidora, a masa | 31. Se mira al arrancar. |
 | Panel, por el CH343: UART0 a 2 000 000 baudios | 37 (TX), 38 (RX) |
+| Panel, por la toma aparte: el USB propio del chip (`0x303A`). Solo en la principal | 24 (D−), 25 (D+) |
+| La radio, un ESP32-C6 en la misma placa: ranura 1 de la SDIO | 18 (CLK), 19 (CMD), 14 a 17 (D0 a D3) y 54 (su reinicio) |
 
 **La cámara no tiene un pin que la apague:** lleva corriente siempre que la tenga la placa. Por eso su cinta solo se toca
 con todo desenchufado, y si deja a masa el GPIO7 o el 8, el programa no puede hacer nada.
@@ -942,21 +1166,54 @@ Ante la duda, gana la pantalla: un fallo de la cámara no la apaga ni la reinici
 - Con 2 reinicios seguidos por un cuelgue ya no se enciende la cámara; con 3, tampoco la pantalla.
 - Los ajustes de la cámara van en `calibration.json`, en `tracker.cameras`, uno por ojo.
 
+## Los dos puertos del panel
+
+Quién manda lo decide `main/panel_ports.h`, que se prueba en el PC; `main/serial_link.{h,cpp}` solo mueve bytes. El USB del chip es
+el mismo código que en la XIAO (`firmware/shared/eyes_usb`).
+
+- **El panel está en el último puerto por el que ha llegado un `hello`.** Lo que llegue por el otro sin saludar se tira sin
+  contestar. Al que pierde el puerto no se le avisa.
+- **Las líneas `# …` salen por los dos.** Si el panel de la toma deja de leer, a los 5 s salen solo por el puente.
+- **Lo que entra por la toma cuenta como cable:** da la clave de la red y prepara móviles.
+- **Si el programa se rompe,** el aviso del chip sale solo por el CH343. Por la toma se ve la causa en el saludo siguiente.
+- **La seguidora no arranca ese USB:** su 24 y su 25 quedan sueltos.
+- `CONFIG_ESP_CONSOLE_SECONDARY_NONE` y `CONFIG_USJ_ENABLE_USB_SERIAL_JTAG` tienen que seguir en `y`. `compilar.sh` se para si no.
+
+## La red
+
+La red es la de la XIAO (`firmware/shared/eyes_net`). Lo suyo de esta placa es la radio (`main/radio_c6.{h,cpp}`, con `esp_hosted` y
+`esp_wifi_remote`) y juntar las dos cosas (`main/mask_net.{h,cpp}`). Los textos de la línea están en `main/radio_text.h`.
+
+- **Con la red apagada no se arranca nada.** `esp_hosted` se arrancaría solo antes de `app_main`: lo impide una envoltura de
+  `esp_hosted_init`, y `compilar.sh` mira que esté.
+- **Encenderla o apagarla para la tarea principal,** 3,8 s como mucho cada vez.
+- **Los topes están en `main/net_room.h`, y son cuentas, no medidas:** 40 KB de RAM interna libre (19 de la radio, 12 del
+  servidor y 9 de margen) y 1061 KB de PSRAM. El dibujo del ojo no se mueve de la RAM interna para hacerle sitio.
+- **Reiniciar la P4 no reinicia al C6.** Por eso `resetRadio()` va en cada arranque: si no, seguiría en el aire la red de antes.
+- **Qué programa del C6 vale:** de la 1.0.2 a la 2.x, menos de la 2.1.0 a la 2.1.10. No lo cambiamos nosotros.
+- **La clave** sale de `main/secret_random.cpp`, sembrado con el ruido del conversor analógico. Sin semilla, esa vez no hay WiFi
+  ni se empareja a nadie.
+- **Los mandos no van por aquí:** `esp_hosted` no deja pasar ESP-NOW.
+- **Sin remedio:** si el C6 se cae justo mientras se inicia la SDIO, ESP-IDF reinicia la placa. Cuenta como un fallo.
+
 ## Lo que dice al arrancar
 
-El saludo acaba en `arranque:` y la causa. Después, si algo ha ido mal, una línea por cada cosa.
+El saludo acaba en `arranque:` y la causa. Si no es `corriente` ni `USB`, la línea «# …» la repite toda la sesión, detrás del chip:
+el saludo sale una sola vez, y el panel no lo enseña. Después, si algo ha ido mal, una línea por cada cosa.
 
 | Dice | Qué es |
 |---|---|
 | `arranque: corriente` | Se ha enchufado **o se ha pulsado RST**. Este chip no los distingue: `arranque: botón` no puede salir. |
+| `arranque: USB` | Un reinicio pedido por la toma aparte (el USB del chip), como el del instalador. Vale como RST: borra la cuenta de reinicios. |
 | `arranque: vigilante` | Un cuelgue: la tarea principal ha estado 5 s sin dar una vuelta. |
-| `arranque: fallo` | El programa se ha roto. Lo que lo explica sale justo antes por el mismo cable: cópialo. |
-| `arranque: bajón de tensión` | La fuente o el cable no dan bastante. No suma en la cuenta de reinicios ni la borra. |
+| `arranque: fallo` | El programa se ha roto. Lo que lo explica sale justo antes, solo por el USB-C de la placa: cópialo. |
+| `arranque: bajón de tensión` | La fuente o el cable no dan bastante. No suma en la cuenta de reinicios ni la borra. La red no se enciende sola esa vez. |
 | `arranque: programa`, `otra` | Un reinicio pedido por el programa, o algo sin clasificar. |
-| `(2 seguidos)`, `(3 seguidos: …)`, `(5 seguidos: …)` | Reinicios seguidos por «vigilante» o «fallo» (`firmware/shared/eyes_saved/restarts.h`). Desde 2 no se enciende la cámara; desde 3, tampoco la pantalla; desde 5 no se toca su bus ni se carga lo guardado, pero se abre para poder borrar un paquete desde el panel; desde 8, ni se abre. Vuelve a cero con un minuto de vueltas buenas, al enchufarla y con RST. |
+| `(2 seguidos)`, `(3 seguidos: …)`, `(5 seguidos: …)` | Reinicios seguidos por «vigilante» o «fallo» (`firmware/shared/eyes_saved/restarts.h`). Desde 2 no se enciende la cámara, ni la red sola; desde 3, tampoco la pantalla; desde 5 no se toca su bus ni se carga lo guardado, pero se abre para poder borrar un paquete desde el panel; desde 8, ni se abre. Vuelve a cero con un minuto de vueltas buenas, al enchufarla, con RST y si lo piden por la toma. |
 | `# Chameleon Eyes no puede arrancar: … (…)` | Falta algo imprescindible. Lo repite cada segundo y no sigue. Si pregunta por la PSRAM, `CONFIG_SPIRAM_SPEED_80M` sirve para descartar que sea su velocidad (va a 200 MHz). |
 | `# vigilante: no arranca (…)` | Sin vigilante: si se cuelga, no se reinicia sola. |
 | `# memoria: no se ha podido apartar la RAM interna de reserva (…)` | Sigue, pero encender otra vez la pantalla puede fallar. |
+| `# toma USB: no arranca (…); el panel, por el USB-C de la placa` | El USB del chip no ha arrancado. Lo demás sigue. No se vuelve a probar hasta reiniciar. |
 | `# cable: no arranca (…); esta placa va sola` | No se ha podido poner la UART1: `ESP_ERR_NO_MEM` es, casi seguro, que no hay 8 KB seguidos de RAM interna para la pila de quien la instala; `ESP_FAIL`, que falta memoria para el propio controlador, que va en la PSRAM. Lo demás sigue. No se vuelve a probar hasta reiniciar. |
 | `# pantalla: no se puede preparar (…)` | Falla el I²C, el regulador del DSI o el ampliador. No se vuelve a probar hasta reiniciar. |
 | `# cámara: apagada esta vez, por los reinicios seguidos; …` | Van 2 o más. La línea «# …» dice `cámara: apagada`. Vuelve a probarse al desenchufar. |
@@ -991,7 +1248,7 @@ Tras un mal reinicio, la primera línea «# …» sale al segundo y la pantalla 
 | `pantalla: apagada tras 3 reinicios seguidos; …` | Ver «Lo que dice al arrancar». |
 | `pantalla: aún sin encender` | Solo en la primera línea tras un mal reinicio. |
 | `(sin ID)` | No ha dado su identificador (orden 0x04). No impide nada. |
-| Hay luz, pero no se ve nada | `kDpiMhz = 80`, el reloj de Waveshare. 40 no está probado en esta pantalla. |
+| Hay luz, pero no se ve nada | Primero, la cinta y los 5 V: dos pantallas ya se han visto con el reloj de ahora, 40. Si no es eso, `kDpiMhz = 80`, el de Waveshare. |
 | Imagen azul, desplazada o que parpadea | Al DSI no le llegan los píxeles a tiempo desde la PSRAM. Prueba en este orden: «Vista previa» en el panel; `kDpiMhz = 30` (49 Hz; tiene que dividir a 240); y, solo en los chips v3.x, `CONFIG_SPIRAM_SPEED_250M`. |
 | Rojo y azul cambiados | `kBgr = true`. |
 | Imagen girada | Pestaña «Pantallas» del panel. No se toca el código. |
@@ -1011,25 +1268,28 @@ Tras un mal reinicio, la primera línea «# …» sale al segundo y la pantalla 
 | `otra placa: …`, `principal: …` | Texto a texto, en el [paso 10](#lo-que-dice-la-línea). Se da por perdida a los 1000 ms sin su estado, y su versión, a los 3000 sin presentarse. |
 | `(… mensajes rotos)` | Los que no cuadran con su CRC-32, desde el arranque. Alguno es normal al encender una placa con la otra en marcha: empieza a escuchar a mitad de un mensaje. Al abrir un diseño no debería salir ninguno: lo que repite la principal cabe en los 64 KB. Si no dejan de subir: cable largo, masa floja, o bajar `kLinkBaud` en las dos. |
 | `aire: no lo lleva`, `ventiladores: los lleva la principal` | Lo normal en la seguidora. Si sale en la izquierda, su GPIO31 está a masa. |
-| `aire: no contesta (0x76 ni 0x77)` | Cables, 3V3, `CS` a 3V3. Si no, «Lo que hay que mirar», más abajo. |
+| `aire: no contesta (0x76 ni 0x77)` | Cables, 3V3, `CS` a 3V3. Si no, el punto 11 de [«Lo que falta por mirar»](#lo-que-falta-por-mirar-en-una-placa). |
 | `placa: sin medida` | El sensor de dentro del chip. A los 10 s, los ventiladores a tope. |
 | `ventiladores: sin tomar` | Los pines siguen sueltos, a tope. Es lo normal hasta que hay medidas (10 s si no contesta el sensor de aire). Si sigue, no se ha podido poner el PWM: se vuelve a probar en cada vuelta. |
 | Los ventiladores no paran nunca | ¿Contesta el sensor de aire? ¿Pasa «placa:» de 60 °C, en cualquiera de las dos? ¿Ha dejado de contestar la otra? |
+| `red: …` | Texto a texto, en el [paso 12](#lo-que-dice-la-línea-de-la-red). Los KB de `interna` son los de la RAM que vale para la DMA, no toda. |
 | `guardando…` | Se está escribiendo un paquete, o un ajuste que lleva más de 2 s. Un apagón a medias no rompe el archivo anterior, pero el cambio se pierde. |
 | `sin guardar: …` y un archivo | Ese no se ha podido escribir. Se repite cada 10 s. |
 | `sin guardar: la flash no se puede usar, …` | Ver «Borrar lo guardado». |
 | La línea «# …» no sale | Con «Pantallas de la máscara» no cabe entre mensaje y mensaje. Cerrar la pestaña del panel no la suelta: hay que elegir otra máscara, o RST. |
+| Un panel se queda parado, y otro va | El otro ha saludado por el otro puerto. En el primero, elegir otra vez la máscara. |
 | El panel dice que la placa no contesta | Un panel de antes de esta versión (abre a 115 200), otro CH34x, o el archivo del otro chip. |
 | El panel dice que el puerto no se abre | Lo tiene otra página u otro programa. |
 | El panel dice «la máscara no ha contestado» | 20 s sin respuesta. También puede salir al bajar un paquete de más de 3 MB, sin que pase nada. |
 | El panel dice que la placa se ha reiniciado | Mira `arranque:` en el saludo siguiente. |
 
-## Lo que hay que mirar en cuanto haya una placa
+## Lo que falta por mirar en una placa
 
-Nada de esto tiene una orden en el programa. Lo marcado con (P) necesita una compilación de prueba.
+Ya se ha visto en placas de verdad: instalar desde un ordenador, el panel por el cable, las dos pantallas, las dos placas
+hablándose y la app por el cable. Lo de aquí abajo pide más que eso. Nada tiene una orden en el programa. Lo marcado con (P)
+necesita una compilación de prueba.
 
-1. **El instalador:** que entre en modo de descarga por el CH343 y vuelva solo, que encienda la flash de los chips
-   v3.1 y v3.2, y el nombre que le da Windows al puerto.
+1. **El instalador:** que encienda la flash de los chips v3.1 y v3.2, y el nombre que le da Windows al puerto.
 2. **La versión del chip,** y que el saludo diga la misma que la página.
 3. **La memoria:** «RAM libre» en el primer arranque. Tiene que pasar de los 32 KB de la reserva.
 4. **Que no se pierdan mensajes** a 2 000 000 baudios: cambiar de paquete y subir uno grande, con la pantalla
@@ -1095,12 +1355,13 @@ línea diga `cámara: no contesta (0x36)`.
 
 ### Con las dos placas
 
-En este orden. El cable va soldado: para el 7 hace falta un conector en los hilos de datos, o un cable de pruebas.
+En este orden. El cable va soldado: para el 7 hace falta un conector en los hilos de datos, o un cable de pruebas. **El 2, el 7,
+el 9 y el 11 piden un USB en cada placa, o una apagada: solo antes de unir los `VSYS`.** Después, un solo USB a la vez.
 
-1. **Cada una sola con este programa: igual que antes.** Comparar la «RAM libre» con la del programa anterior: no debe
-   cambiar, o muy poco, ni sin el puente ni con él. Los búferes del cable van en la PSRAM. Si baja más de 1 KB, algo va
-   donde no debe.
-2. **Una encendida y la otra apagada, en los dos sentidos:** la apagada no revive por el cable. Con 1 kΩ le llegan, como
+1. **Cada una sola con este programa: igual que antes.** La «RAM libre» baja unos 10 u 11 KB respecto a la 0.23.0, también con
+   la red apagada, y no es un fallo: 5,8 fijos y 3,9 de `esp_timer` por la WiFi, y 1 por la toma. Con el puente o sin él, lo
+   mismo: los búferes del cable van en la PSRAM. Si baja 2 KB más que eso, algo va donde no debe.
+2. **Una encendida y la otra apagada, en los dos sentidos** (antes de unir los `VSYS`)**:** la apagada no revive por el cable. Con 1 kΩ le llegan, como
    mucho, 3,3 V ÷ 1000 Ω = 3,3 mA.
 3. **Las dos encendidas:** `bien` en las dos líneas y, a los 10 minutos, ningún mensaje roto más que los del arranque.
    Si los hay a 2 000 000 baudios con las resistencias puestas, el cable es demasiado largo o falta la masa.
@@ -1109,14 +1370,47 @@ En este orden. El cable va soldado: para el 7 hace falta un conector en los hilo
 5. **Cambiar de diseño** y cronometrar la copia (el camaleón, 1–2 s; uno de 341 KB, unos 3 s). El ojo izquierdo no da
    tirones.
 6. **Arrastrar el giro y el brillo del ojo derecho** desde el panel: va cambiando mientras se arrastra.
-7. **Soltar un hilo de datos en marcha y volver a ponerlo.** Al segundo, la seguidora va sola; a los 10 s, ventiladores
+7. **Soltar un hilo de datos en marcha y volver a ponerlo** (antes de unir los `VSYS`)**.** Al segundo, la seguidora va sola; a los 10 s, ventiladores
    a tope; al volver, todo como antes. Repetirlo a media copia, y reiniciando cada placa. La masa no se suelta nunca con
    corriente.
 8. **Con la seguidora más caliente que la principal,** los ventiladores van a la velocidad que le toca a la de la
    seguidora. Los grados de las dos salen en la línea.
-9. **Las dos por USB al ordenador:** el panel abre la del ojo izquierdo. Con solo la derecha, sale el aviso.
+9. **Las dos por USB al ordenador** (antes de unir los `VSYS`)**:** el panel abre la del ojo izquierdo. Con solo la derecha, sale el aviso.
 10. **Una placa con otra versión** (cambiar `PROJECT_VER` sin commit): el panel y la línea lo dicen, y siguen juntas.
-11. **Con la otra placa apagada, o un hilo de datos suelto,** la que queda encendida no pierde fps ni mensajes del
+11. **Con la otra placa apagada, o un hilo de datos suelto** (antes de unir los `VSYS`)**,** la que queda encendida no pierde fps ni mensajes del
     panel.
 12. **Cuánto tarda la seguidora en abrir un diseño.** Lo hace al recibir el último trozo, en la tarea principal: si pasa
     de 1 s, la principal dice `ha dejado de contestar` un momento. No es un fallo, pero hay que saberlo.
+
+### Con un solo enchufe
+
+1. **Los hilos `VSYS`–`VSYS` y `GND`–`GND`,** con un cargador en la principal: los voltios en la seguidora y la corriente total, con el
+   brillo al 100 %. Los 1,8 A y los 2,1 A son una cuenta.
+2. **Que el ordenador y el móvil vean la placa por la toma,** como `0x303A:0x1001`, y que el panel entre.
+3. **Cuánto tarda una pareja de pantallas por ella,** y si mientras tanto se pierden mensajes por el puente o por el cable entre
+   placas: son 64 bytes por interrupción, en el núcleo 1.
+4. **Con un cargador o una batería en la toma,** que la placa note que no hay nadie y no espere.
+5. **Desenchufar a mitad de un mensaje y volver a enchufar.** Y, tras un reinicio, si el ordenador sigue viendo el puerto.
+6. **Instalar en la principal por la toma:** desde un ordenador, y desde la app: si la placa se va del USB al
+   reiniciarla, la página lo dice y manda al USB-C de la placa.
+
+### Con la red
+
+1. **Si la red sale antes de 3,8 s.** Que el C6 contesta y su programa vale ya se ha visto (2026-12-29).
+2. **La RAM interna:** si hay 40 KB libres para encenderla, y cuántos quedan con dos móviles.
+3. **Los fps y el «ojo … ms»,** con la red y un móvil mirando: no deben bajar más de un 5 %.
+4. **Encenderla y apagarla diez veces,** y que la memoria libre quede igual.
+5. **El C6 que se cae con un móvil recibiendo:** que la placa siga en pie y la red vuelva a los 10 s.
+6. **La corriente al encenderla,** y qué pasa con un cargador corto: `bajón de tensión`, o apagarse del todo.
+7. **La semilla de la clave:** que el ruido dé lo que dice ESP-IDF y no estorbe al sensor de temperatura.
+8. **Las dos placas:** cuánto va sola la seguidora mientras la principal se para, y si se juntan bien después.
+
+### Instalar desde la app
+
+Ya se ha instalado así en dos placas (2026-12-29). Falta apuntar:
+
+1. **Si el CH343 entra solo en el modo de instalar, con las señales que manda Android.** De esa vez no se sabe. Si no entra, quedan BOOT
+   y RESET.
+2. **Cuánto tarda de verdad,** y que la pantalla del móvil no se apague mientras.
+3. **Que al acabar la placa se reinicie sola.**
+4. **Que el móvil dé corriente bastante** con la pantalla puesta.

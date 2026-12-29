@@ -32,7 +32,7 @@ says the same in text.
 | **C** | Seeed Studio XIAO ESP32-C3, small and cheap | 2 × GC9A01, round, 1.28", 240 × 240 | Coming later. No firmware yet. |
 | **D** | ESP32-P4-WIFI6 | 2 × ST77916, round, 1.85" | Coming later. No firmware yet. |
 | **E** | 2 × ESP32-P4-WIFI6-Touch-LCD-4C | Built into each board | Coming later. No firmware yet. |
-| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, round, 4", 720 × 720 | Has [its own guide](p4/README.md). There is firmware for both boards and for the cable that joins them. Not tested on any board yet. |
+| **F** | 2 × ESP32-P4-WIFI6 | 2 × 4-DSI-TOUCH-C, round, 4", 720 × 720 | Has [its own guide](p4/README.md). There is firmware for both boards and for the cable that joins them. Both displays and that cable have been seen on real boards; the guide says what is still to be tested. |
 
 Open the one you have:
 
@@ -714,7 +714,7 @@ into the mask.
 | Wire cutters and a wire stripper | |
 | Tweezers | The pads are small. |
 | Multimeter | Optional, but it finds a wrong or broken wire in seconds. |
-| A computer with Chrome or Edge | To install the firmware from the browser. With esptool, any computer with Python. |
+| A computer with Chrome or Edge, or an Android phone with the app | To install the firmware. With the app (0.24.2 or later) it works on the big mask; on this board, not tested. With esptool, any computer with Python. |
 
 ## How the two displays share the wires
 

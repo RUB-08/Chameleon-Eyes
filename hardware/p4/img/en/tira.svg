@@ -93,7 +93,7 @@
 <path d="M298 680L516 680" fill="none" stroke="#1e1e1e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="298" cy="680" r="5" fill="#1e1e1e" stroke="#f7f5ef" stroke-width="1.2"/>
 <rect x="516" y="656" width="324" height="48" fill="#ffffff" stroke="#1d2430" stroke-width="1.6"/>
-<text x="532" y="676" font-size="13.5" fill="#1d2430" font-weight="700">Cut USB cable, to the power bank</text>
+<text x="532" y="676" font-size="13.5" fill="#1d2430" font-weight="700">To the socket, or to a cut USB cable</text>
 <text x="532" y="694" font-size="12.5" fill="#1d2430">red: +5 V   ·   black: GND</text>
 <rect x="640" y="92" width="200" height="182" fill="#5b3f8c"/>
 <text x="740" y="115" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">BME680 sensor</text>
@@ -232,5 +232,5 @@
 <text x="283" y="738" font-size="12.5" fill="#1d2430" text-anchor="middle" font-weight="700">Two splices</text>
 <text x="40" y="778" font-size="13.5" fill="#1d2430">The sensor takes 3V3 only. 5 V destroys it.</text>
 <text x="40" y="800" font-size="13.5" fill="#1d2430">Next to 3V3 there is EN, which is not a supply: count from the top, 3V3 is the fifth.</text>
-<text x="40" y="822" font-size="13.5" fill="#1d2430">The 5 V for the fans comes from the power bank, not from the board. All GNDs are joined.</text>
+<text x="40" y="822" font-size="13.5" fill="#1d2430">The 5 V for the fans comes from the socket (drawing 5) or from a separate cable, never from both. All GNDs are joined.</text>
 </svg>
