@@ -1401,7 +1401,10 @@ escribe la flash. El porqué de cada cosa, en
 - **La tarea que escribe** solo existe mientras tiene trabajo. Su pila (6 KB) va en la RAM interna: ESP-IDF apaga la caché un momento para
   comprobar un programa, y con la pila en la PSRAM la placa se reiniciaría. Mientras copia, la seguidora tiene unos 7 KB menos (sin PSRAM, medido; en la P4 pueden ser unos 11 al comprobar la imagen: es una cuenta, no una medida) de «RAM
   libre»; en reposo, menos de 1 KB en las dos.
-- **La cuenta de los intentos** va en la NVS de la principal (`programa`/`cuenta`).
+- **La cuenta de los intentos** va en la NVS de la principal (`programa`/`cuenta`). Si no hay memoria para la tarea que la apunta, la
+  principal lo vuelve a pedir en cada vuelta: no gasta ningún intento, y entretanto los diseños se copian.
+- **Mientras la principal guarda un diseño no manda trozos:** los lee de la misma flash, y cada lectura esperaría a que acabara un borrado.
+  Ese rato no cuenta como «sin avanzar».
 - **Un programa a prueba no puede escribir en `guardado` algo que el de antes no entienda:** si vuelve atrás, lo tiene que poder leer.
 - **Antes de publicar una versión:** ponerla por el cable en dos placas de verdad y después poner otra encima, también por el cable.
 
@@ -1484,6 +1487,7 @@ el saludo sale una sola vez, y el panel no lo enseña. Después, si algo ha ido 
 | `# flash: lo guardado se queda sin cargar tras 5 reinicios seguidos; …` | No se ha cargado nada. Desde el panel se puede borrar un paquete, si no son ya 8. |
 | `# flash: «…» no ha cabido o no se puede leer` | Se salta ese archivo y no se borra. En memoria caben 4 MB. |
 | `# sensores: no arrancan; los ventiladores irán a tope` | No hay memoria para su tarea. |
+| `# programa: falta memoria interna para actualizar la otra placa; lo sigue intentando` | Solo en la principal, debajo de cada línea «# …» mientras pase. No hay 6 KB seguidos de RAM interna para la tarea que mira su programa y apunta los intentos. Todo lo demás sigue. |
 
 Tras un mal reinicio, la primera línea «# …» sale al segundo y la pantalla espera a que haya salido.
 

@@ -37,7 +37,8 @@ máscara de verdad.)
 - **Android:** [descarga la app](https://chameleoneyes.com/app/chameleon-eyes.apk) (APK; Android te pide
   permitir instalar apps de fuera de la tienda). Funciona sin conexión.
 - **iPhone y cualquier otro:** usa la web desde el navegador.
-- **En español o en inglés:** sigue el idioma del navegador o del móvil; los botones ES | EN de arriba lo cambian.
+- **En español o en inglés:** sigue el idioma del navegador o del móvil; los botones ES | EN de arriba lo cambian
+  (en la lista de diseños de la app, «Aspecto e idioma»).
 
 ### La máscara
 

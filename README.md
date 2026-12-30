@@ -36,7 +36,8 @@ length. There are six ready-made heads too. (The one below is a 3D picture of ou
 - **Android:** [download the app](https://chameleoneyes.com/app/chameleon-eyes.apk) (APK; Android will ask
   you to allow installing apps from outside the store). Works offline.
 - **iPhone and anything else:** use the web app in your browser.
-- **English or Spanish:** it follows your browser or phone language; the ES | EN buttons at the top change it.
+- **English or Spanish:** it follows your browser or phone language; the ES | EN buttons at the top change it
+  (in the app's list of designs, «Theme and language»).
 
 ### The mask
 
