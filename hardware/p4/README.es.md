@@ -8,8 +8,8 @@ máscara de frente) y la otra, la **seguidora** (el ojo derecho). Las dos llevan
 
 > **Ya visto en placas de verdad:** las dos pantallas, el cable entre las placas, el panel por el USB-C de la placa, instalar el
 > programa desde la app de Android y la WiFi (29-12-2026, con el programa que trae de fábrica la radio).
-> **Sin probar en una placa:** el enchufe único del [punto 4](#4-la-corriente-un-solo-enchufe), las cámaras, los ventiladores y
-> el sensor de aire.
+> **Sin probar en una placa:** el enchufe único del [punto 4](#4-la-corriente-un-solo-enchufe), las cámaras, los ventiladores,
+> el sensor de aire, el giroscopio y el táctil de las pantallas.
 >
 > Los pines salen del esquema eléctrico oficial, comparado con la foto de Waveshare y con el programa. Si en tu placa una
 > letra no coincide con el dibujo, manda la placa: para y pregunta.
@@ -36,9 +36,11 @@ Si algo falla, está explicado paso a paso en [la guía del primer día](../../f
 | Puente entre 31 y GND | solo en la seguidora | sí |
 | Cable de 3 hilos entre las placas | 28, 29 y GND de las dos | sí |
 | Sensor de aire y ventiladores | solo en la principal, seis pines seguidos | sí |
+| Giroscopio | solo en la principal, con los mismos hilos del sensor de aire: `3V3`, `20`, `21` y `GND` | sí, en el [punto 3](#el-giroscopio-bmi160) |
 | Rojo y negro para la corriente | `VSYS` y `GND` de las dos | sí, en el [punto 4](#4-la-corriente-un-solo-enchufe) |
 | Toma USB-C aparte | esos mismos `VSYS` y `GND`, y el 24 y el 25 de la principal | sí, y puede esperar |
 | Pantallas y cámaras | los conectores de cada placa | no, se enchufan |
+| El táctil de las pantallas | ya va en la cinta de cada pantalla | no, no hay nada que montar |
 | Los 5 V de la pantalla | el conector blanco `USB` de cada placa | no, se enchufa el cable que trae |
 | LEDs infrarrojos | 3V3 y GND de cada placa | sí, pero [lo último de todo](#5-lo-que-todavía-no-se-suelda) |
 
@@ -50,6 +52,7 @@ Hace falta:
   2 resistencias de 5,1 kΩ.
 - Para **cada** ventilador, un transistor AO3400A en una plaquita SOT-23, un diodo 1N5819 o 1N4148, una resistencia de 100 Ω
   y otra de 10 kΩ.
+- Para el giroscopio, un módulo BMI160 y seis hilos finos. Si trae los pines sin soldar, suéldaselos antes.
 
 **Cómo se leen las letras de la placa.** Con el USB-C arriba, cada letra nombra **el agujero que tiene justo debajo**, no el de
 encima ([dibujo 5](#4-la-corriente-un-solo-enchufe), de cerca). `DISPLAY` tapa en parte el 28: si no lo ves entero, cuenta
@@ -112,31 +115,85 @@ Igual en las dos placas. Nada se suelda: la cinta de 22 pines y el cable de corr
    [así](../../firmware-p4/README.md#la-cinta).
 3. La tapa de la pantalla es de aluminio. Pon algo que no conduzca entre ella y la placa.
 
-**La cámara, cuando la pantalla ya funcione.** Todo desenchufado, su cinta va en `CAMERA`. De momento, sin LEDs y con el
-filtro que trae puesto. Qué tiene que salir y qué hacer si no sale:
+**La cámara, cuando la pantalla ya funcione.** Todo desenchufado, su cinta va en `CAMERA`. De momento, sin LEDs.
+- La **BerryBase RPIZ-CAM-NO** (una OV5647 sin filtro de infrarrojos) mide 6 cm en total. Acaba en una cinta de 22 contactos, que va directa
+  a `CAMERA`. No hay que quitarle ningún filtro, y no hace falta la cinta de la Raspberry Pi 5.
+- Una cámara **con** filtro se deja con el filtro puesto, y pide la cinta de la Raspberry Pi 5 (de 22 a 15 pines).
+
+Qué tiene que salir y qué hacer si no sale:
 [paso 8 de la guía del primer día](../../firmware-p4/README.md#paso-8-la-cámara).
 
-## 3. El sensor y los ventiladores
+## 3. El sensor, el giroscopio y los ventiladores
 
-![Los seis pines de la principal, los dos empalmes, el sensor y los dos ventiladores](img/es/tira.svg)
+![Los seis pines de la principal, los dos empalmes, el sensor, el giroscopio y los dos ventiladores](img/es/tira.svg)
 
 <!-- gen:tira -->
 | Pin de la principal | Dónde está | Color | Adónde va |
 |---|---|---|---|
-| **3V3** | derecha, 5.º desde arriba | rojo | empalme de 3,3 V: `VCC` y `CS` del sensor, y las dos resistencias de 10 kΩ |
-| **20** | derecha, 6.º desde arriba | morado | `SDA` del sensor |
-| **21** | derecha, 7.º desde arriba | turquesa | `SCL` del sensor |
-| **GND** | derecha, 8.º desde arriba | negro | empalme de GND: `GND` y `SDO` del sensor, los dos transistores y el negro de los 5 V |
+| **3V3** | derecha, 5.º desde arriba | rojo | empalme de 3,3 V: `VCC` y `CS` del sensor, `3V3` y `CS` del giroscopio, y las dos resistencias de 10 kΩ |
+| **20** | derecha, 6.º desde arriba | morado | `SDA` del sensor y `SDA` del giroscopio |
+| **21** | derecha, 7.º desde arriba | turquesa | `SCL` del sensor y `SCL` del giroscopio |
+| **GND** | derecha, 8.º desde arriba | negro | empalme de GND: `GND` y `SDO` del sensor, `GND` y `SAO` del giroscopio, los dos transistores y el negro de los 5 V |
 | **22** | derecha, 9.º desde arriba | naranja | circuito del ventilador 1 |
 | **23** | derecha, 10.º desde arriba | azul | circuito del ventilador 2 |
 <!-- /gen -->
 
-Haz los dos empalmes (3,3 V y GND) en un trocito de placa perforada. El sensor, **solo a 3,3 V**: con 5 V se rompe.
+Haz los dos empalmes (3,3 V y GND) en un trocito de placa perforada. El sensor y el giroscopio, **solo a 3,3 V**: con 5 V se
+rompen. En cada empalme tienen que caber los hilos del sensor, los del giroscopio y los de los ventiladores.
 
 ![El circuito de un ventilador](img/es/ventilador.svg)
 
 Monta y prueba un ventilador antes de hacer el segundo:
 [paso a paso, con lo que hay que medir](../../firmware-p4/README.md#paso-7-los-ventiladores).
+
+### El giroscopio (BMI160)
+
+> **Sin probar en una placa.** Es lo que hará el programa 0.25.0 o uno posterior, no algo que ya se haya visto.
+
+Va **solo en la principal**. No usa pines propios: comparte los cuatro hilos del sensor de aire. Es un módulo pequeño, con
+varios pines. Usa solo estos seis. Los demás, sin nada.
+
+<!-- gen:giroscopio -->
+| Pin del giroscopio | Va a, en la principal | Color |
+|---|---|---|
+| `3V3` (o `VIN`, si solo trae ese) | **3V3** (derecha, 5.º desde arriba) | rojo |
+| `GND` | **GND** (derecha, 8.º desde arriba) | negro |
+| `SCL` | **21** (derecha, 7.º desde arriba) | turquesa |
+| `SDA` | **20** (derecha, 6.º desde arriba) | morado |
+| `CS`: así se queda hablando por I²C | **3V3** (derecha, 5.º desde arriba) | rojo |
+| `SAO`: así su dirección es la 0x68 | **GND** (derecha, 8.º desde arriba) | negro |
+| los demás pines | nada | |
+<!-- /gen -->
+
+- **Solo a 3,3 V.** Con 5 V se rompe, y puede romper también la placa. Si el módulo trae `3V3` y `VIN`, usa `3V3`.
+- **`CS` y `SAO` no se dejan sueltos:** `CS` a 3,3 V y `SAO` a `GND`.
+
+1. **Todo desenchufado.** Suelda los seis hilos como dice la tabla. Los de `3V3`, `CS`, `GND` y `SAO`, a los empalmes. Los de
+   `SDA` y `SCL`, unidos con estaño y funda a los hilos del sensor de aire que van a 20 y a 21.
+2. Mide con el multímetro, sin enchufar nada:
+
+| Entre | Tiene que dar |
+|---|---|
+| `3V3` y `GND`, en la principal | no pita seguido |
+| `3V3` y `VSYS`, en la principal | no pita seguido |
+| `20` y `21` | no pita seguido |
+| `20` y `3V3`, y `21` y `3V3` | no pita seguido |
+| `20` y `GND`, y `21` y `GND` | no pita seguido |
+
+Donde pone «no pita seguido», un pitido corto al tocar es normal. **Si una sola no sale, no enchufes nada.** Busca la soldadura
+que falla y mide otra vez. Si no la encuentras, haz una foto y pregunta.
+
+3. Enchufa el USB-C. **Si algo se calienta o huele, desenchufa ya.** Con la punta negra en `GND`, mide `20` y `21`: unos 3,3 V
+   cada una. **Si alguna pasa de 3,6 V, desenchufa y no sigas.**
+4. Mira la línea «# …» ([paso 2 de la guía del primer día](../../firmware-p4/README.md#paso-2-la-línea--)). Tiene que decir
+   `giroscopio: bien (BMI160)`. Qué hacer con cada otra cosa que diga:
+   [paso 13](../../firmware-p4/README.md#paso-13-el-giroscopio).
+5. En la app: «Movimiento» → «Giroscopio» → «Cómo está puesto». Es un asistente de dos pasos.
+
+**Dónde ponerlo en la máscara:**
+- **Plano** y **pegado a algo rígido** que se mueva con tu cabeza. Si baila, las medidas salen falsas.
+- **Lejos de los ventiladores:** vibran.
+- Pégalo con la máscara apagada, y repite «Cómo está puesto» cada vez que cambie de sitio.
 
 ## 4. La corriente: un solo enchufe
 
@@ -248,6 +305,9 @@ En todas, si una de las dos es `5V`, la punta roja va ahí.
 **Si una sola no sale, no enchufes nada.** Busca la soldadura que falla y mide otra vez. Si no la encuentras, haz una foto y
 pregunta.
 
+**Aísla cada soldadura de la toma por separado,** con funda. `D−` y `D+` aguantan 3,3 V: si uno toca los 5 V, la placa se puede
+estropear.
+
 6. **Los USB-C de las dos placas, vacíos.** Enchufa el cargador a la toma. **Si algo se calienta o huele, desenchufa ya.** Repite
    la medida del punto 6 del paso A: si no da eso, desenchufa y pregunta.
 7. Desenchufa el cargador, enchufa el ordenador a la toma y abre el panel con «Añadir por cable». En la lista del navegador
@@ -269,8 +329,9 @@ principal, desde un ordenador, quizá sí, pero está sin probar en una placa: u
 
 ## 5. Lo que todavía no se suelda
 
-- **Los LEDs infrarrojos**, hasta que hayas comprobado la cámara, primero con su filtro y después sin él
-  ([paso 8](../../firmware-p4/README.md#paso-8-la-cámara)). Van muy cerca del ojo y su luz no se ve:
+- **Los LEDs infrarrojos**, hasta que hayas comprobado la cámara: con la BerryBase, que no lleva filtro, basta con ver su imagen;
+  con una que lo lleve, primero con el filtro y después sin él ([paso 8](../../firmware-p4/README.md#paso-8-la-cámara)). Van muy
+  cerca del ojo y su luz no se ve:
   - A **3 cm o más del ojo**. **2 LEDs por cámara para empezar, y 4 como mucho.**
   - Solo de 850 nm, SMD 1206, sin lente: las cuentas son para ese LED y están en la
     [guía de las demás máscaras](../README.es.md), en «Luz infrarroja para la cámara». **Si el tuyo es otro, no lo pongas
@@ -289,8 +350,22 @@ no dice «otra placa:», lleva un programa de antes, y cada placa mueve su ojo p
 La parte de la cámara está escrita, pero sin probar en una placa. Si la línea «# …» de la tuya no dice «cámara:», lleva un
 programa de antes.
 
-Los datos por la toma aparte y la WiFi están desde la versión 0.24.1. Los datos por la toma, sin probar en una placa. Con una
-anterior, la toma da corriente, pero no datos.
+### Tocar los ojos y el modo foto
+
+No hay nada que soldar ni que enchufar: el táctil va en la propia pantalla, por su cinta. **Sin probar en una placa.** Desde
+el programa 0.25.0, en cualquiera de los dos ojos (izquierda y derecha, vistas desde fuera):
+
+- **Deslizar un dedo a la izquierda:** la expresión siguiente, en los dos ojos. **A la derecha:** la anterior.
+- **Dejar el dedo o la mano:** ese ojo se cierra, y se abre al soltar.
+- **Un toque corto con dos dedos:** entra o sale del **modo foto**: ojos abiertos, sin parpadear y mirando al frente.
+
+Cada gesto se apaga por separado en la app, pestaña «Movimiento» → «Tocar los ojos». El modo foto también tiene su botón en
+«Ojos». El táctil nota la piel, no una pata de peluche. Cómo probarlo y qué hacer si algo falla:
+[paso 14 de la guía del primer día](../../firmware-p4/README.md#paso-14-tocar-los-ojos-y-el-modo-foto). Si la línea «# …» de la
+tuya no dice «táctil:», lleva un programa de antes.
+
+Los datos por la toma aparte y la WiFi están desde la versión 0.24.1. Los datos por la toma, vistos en una
+placa de verdad con un ordenador (30-12-2026). Con una versión anterior, la toma da corriente, pero no datos.
 
 Con una VPN en el móvil (Tailscale, por ejemplo), la app puede no llegar a la máscara por la WiFi: apágala, o deja Chameleon Eyes
 fuera de ella. En Tailscale: toca tu foto → «App split tunneling» → modo excluir → marca Chameleon Eyes. Comprobado en un

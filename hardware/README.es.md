@@ -419,7 +419,9 @@ placa pueden estar ya ocupados. Abre el que quieras:
 
 > **Aún no hay firmware.** El plan: un giroscopio para que los ojos sigan el movimiento de la cabeza
 > y un sensor de luz para que las pupilas y el brillo de las pantallas reaccionen a la luz que hay
-> alrededor. Las piezas y los pines pueden cambiar antes de que funcione.
+> alrededor. Las piezas y los pines pueden cambiar antes de que funcione. Esto es para las máscaras de esta página. **La máscara
+> grande (ESP32-P4) es distinta:** su firmware ya lee un giroscopio (sin probar en una placa), y tiene
+> [su propia guía](p4/README.es.md#el-giroscopio-bmi160).
 
 | Pieza | Cuántas | Notas |
 |---|---|---|

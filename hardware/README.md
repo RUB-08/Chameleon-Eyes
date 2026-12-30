@@ -415,7 +415,8 @@ already be in use. Open the one you want:
 
 > **No firmware yet.** The plan: a gyroscope so that the eyes follow the movement of the head, and a
 > light sensor so that the pupils and the brightness of the displays react to the light around
-> you. Parts and pins may change before it works.
+> you. Parts and pins may change before it works. This is for the masks on this page. **The big mask (ESP32-P4) is different:** its
+> firmware already reads a gyroscope (not tested on a board), and it has [its own guide](p4/README.md#the-gyroscope-bmi160).
 
 | Part | How many | Notes |
 |---|---|---|

@@ -7,14 +7,16 @@ pantalla redonda de 4" (**Waveshare 4-DSI-TOUCH-C**).
 > pantallas, las dos placas hablándose, y manejar la máscara con un móvil y la app, por el cable y por la WiFi (29-12-2026, con el
 > programa que trae de fábrica la radio).
 >
-> **Sin probar en una placa:** el sensor de aire, los ventiladores, las cámaras y el enchufe único. En esos pasos, «tiene que salir» es lo que dice el programa que hará, no algo que ya se haya visto.
+> **Sin probar en una placa:** el sensor de aire, los ventiladores, las cámaras, el táctil, el giroscopio, el enchufe único y que una
+> placa actualice a la otra. En esos pasos, «tiene que salir» es lo que dice el programa que hará, no algo que ya se haya visto.
 
-**Esta guía es para el programa 0.24.2 o posterior.** Tu versión sale en el saludo de la placa ([paso 2](#paso-2-la-línea--)).
-Para instalar desde el móvil hace falta la app 0.24.2 o posterior.
+**Esta guía es para el programa 0.25.0 o posterior.** Tu versión sale en el saludo de la placa ([paso 2](#paso-2-la-línea--)).
+Con uno anterior vale todo menos el [paso 13](#paso-13-el-giroscopio) y el [paso 14](#paso-14-tocar-los-ojos-y-el-modo-foto).
+Para instalar desde el móvil hace falta la app 0.25.0 o posterior para poner la 0.25.0 (con la 0.24.3, «El último» es la 0.24.2, que no tiene los interruptores de los gestos): se instala primero la app y después las placas.
 
 Lo que lleva: las **dos** placas, cada una con su pantalla y su cámara, unidas por un cable; el panel por USB, por la placa o por
-una toma aparte; una red WiFi propia para el móvil; lo guardado, los dos ventiladores y el sensor de aire. Lo que **no** lleva
-todavía: los mandos y la pantalla táctil.
+una toma aparte; una red WiFi propia para el móvil; lo guardado, los dos ventiladores, el sensor de aire, el giroscopio, los gestos
+en las pantallas (deslizar, dejar el dedo y tocar con dos) y el modo foto. Lo que **no** lleva todavía: los mandos.
 
 - [Parte 1. El primer día](#parte-1-el-primer-día): para quien monta. No hace falta saber programar.
 - [Parte 2. Para quien programa](#parte-2-para-quien-programa): compilar, la tabla de fallos y lo que hay que
@@ -36,7 +38,7 @@ sabes qué ha sido. **Si ves algo que no está aquí, desenchufa, haz una foto o
    oficial. Si en tu placa una letra no coincide con el dibujo, para y pregunta.
 3. **Los 5 V de la placa, solo a la pantalla.** Los ventiladores llevan los suyos, de otra fuente, hasta que montes la toma
    aparte ([paso 11](#paso-11-un-solo-enchufe)).
-4. **El sensor de aire, solo a 3,3 V.** Aguanta 3,6 V como mucho: con 5 V se estropea, y puede estropear la
+4. **El sensor de aire y el giroscopio, solo a 3,3 V.** Aguantan 3,6 V como mucho: con 5 V se estropean, y pueden estropear la
    placa.
 5. **Un ventilador nunca va directo a un pin.** Cada uno, con su transistor.
 6. **Nunca juntes los 5 V de dos fuentes.** Las masas (GND), sí: todas unidas. Por eso, cuando las dos placas compartan los
@@ -48,7 +50,8 @@ sabes qué ha sido. **Si ves algo que no está aquí, desenchufa, haz una foto o
 
 ## Qué hace falta
 
-- La placa, la pantalla con su cinta y su cable de alimentación, el sensor BME680 y los dos ventiladores. Si la placa
+- La placa, la pantalla con su cinta y su cable de alimentación, el sensor BME680, los dos ventiladores y, si lo vas a poner, el
+  módulo BMI160 del giroscopio (paso 13). Si la placa
   o el sensor traen los pines sin soldar, suéldalos antes de empezar.
 - Un ordenador con Chrome o Edge y un cable USB-C **de datos**. No hay que instalar ningún programa. Para instalar también
   vale un móvil Android con [la app](https://chameleoneyes.com/app/chameleon-eyes.apk), pero algunos pasos de esta guía piden
@@ -63,7 +66,8 @@ sabes qué ha sido. **Si ves algo que no está aquí, desenchufa, haz una foto o
 - Soldador, estaño, cables Dupont hembra, cinta aislante y dos clemas o dos trocitos de placa perforada.
 - Un multímetro con continuidad (el pitido), voltios de continua y prueba de diodos. Para los LEDs de la cámara, también
   ohmios y miliamperios (`mA`) de continua.
-- Para la cámara: una OV5647, la cinta de cámara de la Raspberry Pi 5 (de 22 a 15 pines) y un mando de la tele. Y para el
+- Para la cámara: la **BerryBase RPIZ-CAM-NO** (una OV5647 sin filtro de infrarrojos, de 6 cm en total, con su cinta de 22 contactos, que va
+  directa a `CAMERA`) o, si es otra OV5647 con filtro, la cinta de cámara de la Raspberry Pi 5 (de 22 a 15 pines). Y un mando de la tele. Y para el
   final, LEDs infrarrojos de 850 nm, SMD 1206 y sin lente, con una resistencia de 1 kΩ para cada uno.
 
 ## Paso 1. Instalar el programa
@@ -96,7 +100,7 @@ vez.
 
 > **Funciona en placas de verdad** (29-12-2026): las dos, instaladas desde un móvil con la app 0.24.2.
 
-Hace falta un móvil Android que admita aparatos por USB (OTG), la app 0.24.2 o posterior y un cable USB-C de datos. Se hace con
+Hace falta un móvil Android que admita aparatos por USB (OTG), la app 0.25.0 o posterior (para poner la 0.25.0; con la 0.24.3, «El último» es la 0.24.2 y no tiene los interruptores de los gestos; se instala primero la app) y un cable USB-C de datos. Se hace con
 la app: el navegador del móvil solo llega a la placa en algunos.
 
 1. Enchufa el móvil al **USB-C de la propia placa**, no a la toma aparte.
@@ -117,7 +121,7 @@ la app: el navegador del móvil solo llega a la placa en algunos.
 | Se corta a mitad, o el porcentaje se queda parado | No se ha estropeado. Desenchufa, vuelve a enchufar y toca otra vez «Conectar e instalar». Si se repite, el móvil no da bastante corriente: usa un adaptador con entrada de carga y su cargador puesto, o un ordenador. |
 | Después de usar BOOT y RESET la placa se queda a oscuras | Desenchúfala y vuelve a enchufarla. |
 | Dice que por esa toma no se puede | Estás en la toma aparte. Pasa el cable al USB-C de la placa y deja la toma vacía. |
-| Quieres volver a una versión anterior | En el navegador del móvil, abre <https://chameleoneyes.com/editor/instalar.html#p4> y toca «Otra versión». Más abajo, en «Sin el navegador», descarga el archivo de tu chip (v1.x o v3.x). Luego, en la app, «Un archivo mío». |
+| Quieres volver a una versión anterior | **Antes, deja los gestos y el modo foto como venían, y quita los botones con acción:** si los has cambiado, la 0.24.2 no entiende esos ajustes y arranca con los de serie (parpadeo, brillo, mirada, botones). Los diseños no se pierden. En el navegador del móvil, abre <https://chameleoneyes.com/editor/instalar.html#p4> y toca «Otra versión». Más abajo, en «Sin el navegador», descarga el archivo de tu chip (v1.x o v3.x). Luego, en la app, «Un archivo mío». |
 
 ## Paso 2. La línea «# …»
 
@@ -132,20 +136,21 @@ aquí, **el visor**.
 6. Pulsa RESET en la placa. Tiene que salir el saludo:
 
    ```
-   # Chameleon Eyes 0.24.2 en p4-a1b2c3 · chip v3.2 · arranque: corriente
+   # Chameleon Eyes 0.25.0 en p4-a1b2c3 · chip v3.2 · arranque: corriente
    ```
 
    Antes puede salir `<ERROR: …>` o letras sin sentido: es el chip, que al encenderse habla a otra velocidad.
 7. Espera 15 segundos. Con la placa sola, la línea es así (los números de la tuya serán otros):
 
    ```
-   # p4-a1b2c3 · chip v3.2 · 0.0 fps · ojo 0.0 ms (RAM), ampliar 0.0, espera 32.9 · pantalla: no contesta (0x45) · cámara: no contesta (0x36) · otra placa: no contesta · aire: no contesta (0x76 ni 0x77) · placa: 45 °C · ventiladores: 100 % · guardado: bien · panel: no · RAM libre 60 KB, PSRAM 20000 KB · pila libre 20 KB
+   # p4-a1b2c3 · chip v3.2 · 0.0 fps · ojo 0.0 ms (RAM), ampliar 0.0, espera 32.9 · pantalla: no contesta (0x45) · cámara: no contesta (0x36) · táctil: no contesta · otra placa: no contesta · aire: no contesta (0x76 ni 0x77) · giroscopio: no contesta · placa: 45 °C · ventiladores: 100 % · guardado: bien · panel: no · RAM libre 60 KB, PSRAM 20000 KB · pila libre 20 KB
    ```
 
-   Mira solo que «pantalla:», «cámara:», «otra placa:», «aire:», «ventiladores:» y «guardado:» digan lo mismo que aquí. Los
+   Mira solo que «pantalla:», «cámara:», «táctil:», «otra placa:», «aire:», «giroscopio:», «ventiladores:» y «guardado:» digan
+   lo mismo que aquí (sin la pantalla puesta, «táctil:» puede decir `sin mirar` unos segundos). Los
    10 primeros segundos, los ventiladores ponen `sin tomar`: también quiere decir a tope. Si no sale «cámara:», la placa
    lleva un programa de antes de la cámara: vale para todos los pasos menos el 8 y el 10. Si solo falta «otra placa:», para
-   todos menos el 10.
+   todos menos el 10. Si faltan «táctil:» y «giroscopio:», para todos menos el 13 y el 14.
 8. Pulsa «Disconnect».
 
 | Si… | Haz |
@@ -206,8 +211,9 @@ su otra punta, sin que toque nada más.
    `EN`, que **no** vale.
 4. **Los demás.** Busca por sus letras los pines `20`, `21`, `22`, `23` y `31`. Mide el 20 y el 21: unos 3,3 V.
 5. Desenchufa la placa. Marca con cinta de colores los pines de masa y de 3,3 V.
-6. **Haz dos empalmes.** Del único pin de 3,3 V tienen que salir cuatro cables. Lleva un cable del pin a una clema
-   o a un trocito de placa perforada, con sitio para esos cuatro y uno más: el de los LEDs de la cámara. Haz otro igual
+6. **Haz dos empalmes.** Del único pin de 3,3 V tienen que salir hasta seis cables: dos del sensor de aire, dos de las
+   resistencias de los ventiladores y dos del giroscopio. Lleva un cable del pin a una clema
+   o a un trocito de placa perforada, con sitio para esos seis y uno más: el de los LEDs de la cámara. Haz otro igual
    desde un `GND`.
 7. Mide en continuidad entre los dos empalmes: no tiene que pitar seguido. (Un pitido corto al tocar es normal.)
 8. Enchufa la placa y mide los voltios entre los dos empalmes: entre 3,1 y 3,5. Desenchufa.
@@ -246,6 +252,8 @@ no haya cables sueltos y que `CS` vaya a 3,3 V.
 
 Cuando lo montes en la máscara, ponlo cerca de la cara y lejos de las placas y las pantallas. Si no, mide el
 calor de ellas.
+
+El giroscopio comparte los hilos de este sensor y se monta después: [paso 13](#paso-13-el-giroscopio).
 
 ## Paso 6. La pantalla
 
@@ -300,7 +308,7 @@ prueba otra vez; si se repite, copia las líneas y pregunta.
 Cópiala y sigue. Si un día se queda a oscuras, desenchufa y vuelve a enchufar: puede que no note sola un corte. Con
 `… se prueba cada minuto`, además, se apaga hasta 3 segundos cada minuto.
 
-**Si se ve el ojo pero la línea dice** `bien, pero el I²C está atascado: ¿la cinta de la cámara?`, la placa no puede
+**Si se ve el ojo pero la línea dice** `bien, pero el I²C está atascado: ¿la cinta de la pantalla o la de la cámara?`, la placa no puede
 hablar con la pantalla para saber cómo está ni para cambiarle el brillo. No se apaga por eso. Desenchufa y mira, por este
 orden: el cable de los 5 V de la pantalla, su cinta y, si has puesto una cámara, la cinta de la cámara.
 
@@ -311,8 +319,8 @@ orden: el cable de los 5 V de la pantalla, su cinta y, si has puesto una cámara
 | `bien` | Espera unos segundos y vuelve a enchufar. Si sigue igual, mira si el cristal da algo de luz, copia la línea y pregunta. |
 | `no contesta (0x45)` | La cinta no hace contacto, está en el conector de la cámara o está al revés. Mira también los 5 V. |
 | `no se puede preguntar: el I²C está atascado` | Mira, por este orden: el cable de los 5 V de la pantalla (el pin y la medida); su cinta, que esté recta y metida hasta el fondo; y, si has puesto una cámara, la cinta de la cámara. Si al quitar la cámara se arregla, era ella. |
-| `a oscuras: el I²C está atascado, ¿la cinta de la cámara?` | Lo mismo, y en el mismo orden. |
-| `bien, pero el I²C está atascado: ¿la cinta de la cámara?`, y no se ve el ojo | Lo mismo. Lo más probable es que a la pantalla no le lleguen los 5 V. |
+| `a oscuras: el I²C está atascado, ¿la cinta de la pantalla o la de la cámara?` | Lo mismo, y en el mismo orden. |
+| `bien, pero el I²C está atascado: ¿la cinta de la pantalla o la de la cámara?`, y no se ve el ojo | Lo mismo. Lo más probable es que a la pantalla no le lleguen los 5 V. |
 | `no arranca (no atiende las órdenes: ¿le llegan los 5 V?)` | Mira los 5 V: el cable, el pin y la medida. |
 | `no contesta a las órdenes; se prueba cada minuto (…)` | Lo mismo. Si los 5 V llegan tarde, puede tardar **alrededor de un minuto** en verse el ojo: espera antes de desenchufar. |
 | `se ha soltado`, y no vuelve | La cinta o los 5 V. |
@@ -447,7 +455,17 @@ ventiladores siguen como estuvieran. Queda por probar (parte 2).
 Empieza cuando la pantalla ya vaya bien. La cámara mira el ojo que tienes detrás de esa pantalla. Con ella, el ojo de la
 máscara mira adonde miras tú.
 
-Hazlo en este orden: **la cámara con su filtro, después sin él, y los LEDs al final.** Así, si algo falla, sabes qué es.
+> **¿Tu cámara lleva filtro?** La **BerryBase RPIZ-CAM-NO** es una OV5647 **sin filtro de infrarrojos**. Mide 6 cm en total y trae su cinta,
+> con 22 contactos, que va directa de la cámara a `CAMERA`. Con ella:
+> - **No hay nada que quitar:** sáltate el apartado «Quitar el filtro».
+> - **No hace falta la cinta de la Raspberry Pi 5,** ni lo de sus dos extremos (el punto 4).
+> - **Se sigue comprobando el sentido de los contactos antes de enchufar** (el punto 5).
+> - **Va a 4 o 5 cm del ojo.** Su enfoque es fijo: la lente no se gira.
+>
+> Cualquier otra OV5647 lleva filtro y sigue todo lo de aquí.
+
+Con una cámara con filtro, hazlo en este orden: **la cámara con su filtro, después sin él, y los LEDs al final.** Con la BerryBase,
+**la cámara, y los LEDs al final.** Así, si algo falla, sabes qué es.
 
 En la otra placa se hace igual, con su cámara y con el USB-C puesto en ella. Pero **antes de unirlas** (paso 10), porque
 después el panel ya no abre la derecha, y solo hasta el punto 26. Ahora ajusta y calibra solo la izquierda. La derecha se
@@ -458,16 +476,16 @@ La imagen de tu ojo solo va al panel, por los cables y mientras la miras. Ningun
 
 ### Enchufarla
 
-Sin LEDs, y **con el filtro que trae la cámara puesto.**
+Sin LEDs. Si la cámara trae filtro, **déjaselo puesto.**
 
 1. **Todo desenchufado:** el USB-C y el cargador de los ventiladores. La cinta nunca se pone ni se quita con corriente.
 2. Mide en continuidad entre los empalmes de 3,3 V y `GND` (en una placa sin empalmes, entre sus pines `3V3` y `GND`).
    No tiene que pitar seguido.
 3. Busca el conector que dice **`CAMERA`**. El otro, `DISPLAY`, es el de la pantalla.
-4. La cinta es la de cámara de la Raspberry Pi 5. El extremo estrecho, de 22 contactos, va a la placa; el ancho, de 15, a
-   la cámara.
+4. **BerryBase RPIZ-CAM-NO:** su cinta, de 22 contactos, va de la cámara a `CAMERA`, sin nada en medio. **Otra cámara:**
+   la cinta es la de la Raspberry Pi 5. El extremo estrecho, de 22 contactos, va a la placa; el ancho, de 15, a la cámara.
 5. **Mira los contactos,** las rayitas de metal de cada punta. Solo están en una cara, y esa cara tiene que tocar los
-   contactos del conector. Mira dentro, con luz, en qué lado están: en esta placa no lo hemos comprobado.
+   contactos del conector. Mira dentro, con luz, en qué lado están: en esta placa no lo hemos comprobado, tampoco con la BerryBase.
 6. Abre la pestaña de cada conector, mete la cinta recta y hasta el fondo, y cierra la pestaña. **Si no entra sola, no la
    fuerces.** No la dobles.
 7. **Mide otra vez entre 3,3 V y `GND`.** No tiene que pitar seguido. Si pita, los 3,3 V dan a masa: quita la cinta, vuelve a
@@ -512,32 +530,37 @@ sentido, no enchufes: haz las fotos y pregunta.
 **La pantalla tiene que seguir funcionando aunque la cámara falle.** Si con la cámara puesta deja de verse el ojo o salen
 franjas, desenchufa, quita la cinta de la cámara y prueba sin ella. Apunta qué ha pasado y pregunta.
 
-### Ver la imagen, con el filtro puesto
+### Ver la imagen
 
-Con la luz normal de la habitación, y la cámara en la mesa.
+Con la luz normal de la habitación, y la cámara en la mesa. Si tu cámara lleva filtro, con el filtro puesto.
 
 10. Vuelve al panel (paso 3, «Para volver al panel») y abre la pestaña «Seguimiento».
 11. En «De dónde sale la imagen» tiene que estar elegida «La cámara de la máscara». Si pone «Cámaras de la
     máscara», púlsalo y espera unos segundos: el nombre cambia cuando la encuentra.
 12. Tiene que salir una imagen en gris, pequeña, que cambia unas 4 veces por segundo.
 13. Pasa la mano por delante: se tiene que ver. Tapa la lente: la imagen se tiene que poner negra.
-14. Pon un papel con letras a la distancia a la que va a quedar tu ojo. Si salen borrosas, enfoca: la lente va a rosca.
-    Gírala con los dedos, muy poco cada vez, mirando la imagen. Si no gira, no la fuerces y pregunta.
-    Si no consigues que se lean, apunta a qué distancia se ven mejor y pregunta antes de quitar el filtro.
-15. Apunta a la cámara con el mando de la tele y pulsa un botón. Con el filtro, su luz **casi no se ve**.
+14. Pon un papel con letras a la distancia a la que va a quedar tu ojo. **Con la BerryBase, a 4 o 5 cm:** su enfoque es fijo y no
+    se gira la lente. Si salen borrosas, acércala o aléjala un poco, dentro de esos 4 o 5 cm, y apunta a qué distancia se ven mejor.
+    **Otra cámara:** si salen borrosas, enfoca: la lente va a rosca. Gírala con los dedos, muy poco cada vez, mirando la imagen.
+    Si no gira, no la fuerces y pregunta. Si no consigues que se lean, apunta a qué distancia se ven mejor y pregunta antes de
+    quitar el filtro.
+15. Apunta a la cámara con el mando de la tele y pulsa un botón. Con filtro, su luz **casi no se ve**. Con la BerryBase, que no
+    lo lleva, ya se tiene que ver **un punto blanco muy claro**.
 
-**«No veo la pupila» es normal todavía.** Con el filtro puesto y sin LEDs, no dice nada de si la cámara va bien.
+**«No veo la pupila» es normal todavía.** Sin LEDs, y con el filtro puesto si la cámara lo lleva, no dice nada de si la cámara va
+bien.
 
 | Si… | Haz |
 |---|---|
 | En lugar de la imagen sale un aviso | Haz lo que diga, y mira «cámara:» en la línea. |
 | Solo pone que las medidas llegan por el cable de sus cámaras | El panel no ha encontrado la cámara. Mira «cámara:» en la línea. |
 | La imagen sale a franjas o cortada | Pulsa «Guardar esta imagen», apunta cuándo pasa y pregunta. |
-| Al pulsar el mando ya se ve un punto blanco muy claro | Tu cámara no lleva filtro. Sáltate el apartado siguiente. |
+| Al pulsar el mando ya se ve un punto blanco muy claro | Tu cámara no lleva filtro, como la BerryBase. Sáltate el apartado siguiente. |
 
 ### Quitar el filtro
 
-Solo cuando todo lo anterior haya salido bien. Puede que no se pueda volver a poner, y una cámara abierta no se suele poder
+**Solo para las cámaras que lo llevan.** La BerryBase RPIZ-CAM-NO no lo lleva: sáltate este apartado y sigue en «Los LEDs
+infrarrojos». Para las demás, solo cuando todo lo anterior haya salido bien. Puede que no se pueda volver a poner, y una cámara abierta no se suele poder
 devolver.
 
 16. **Todo desenchufado.** El filtro es un cristalito que suele ir detrás de la lente. Cómo se quita depende de la cámara,
@@ -596,7 +619,7 @@ Todo esto se hace en la mesa, **sin la máscara puesta**:
 
 - Su conector: que no esté al revés y que esté metido hasta el fondo.
 - El LED, por si está al revés: mide otra vez su corriente (puntos 21 a 24).
-- Si no se ve ninguno, puede que la cámara siga con el filtro. Vuelve al punto 18.
+- Si no se ve ninguno, y tu cámara lleva filtro, puede que siga ahí. Vuelve al punto 18.
 
 ### Ajustar y calibrar
 
@@ -658,7 +681,8 @@ Entre las dos van tres hilos.
 Una placa soldada no se suele poder devolver. Prueba antes las dos.
 
 1. **Instala el programa en las dos, de una en una,** como en el [paso 1](#paso-1-instalar-el-programa). Tienen que llevar la
-   misma versión: es el número que sale en el saludo, detrás de «Chameleon Eyes» (paso 2).
+   misma versión: es el número que sale en el saludo, detrás de «Chameleon Eyes» (paso 2). Después, desde la 0.25.0, basta con
+   instalar en la izquierda: ver [«Actualizar las dos»](#actualizar-las-dos).
 2. Decide cuál va a ser la derecha y ponle una etiqueta. **El sensor y los ventiladores van en la otra.**
 3. **Prueba cada una sola,** sin puente ni hilos. En las dos tiene que verse un ojo (paso 6). Si ya tienes las cámaras, haz
    también el [paso 8](#paso-8-la-cámara): entero en la izquierda, y en la derecha **solo hasta el punto 26**. Sin el puente,
@@ -782,8 +806,10 @@ Antes de tocar un hilo o una soldadura, **desenchúfalo todo**. Las medidas son 
 | `no oye a esta; mira el hilo del 28 de esta al 29 de la otra` | La izquierda oye a la derecha, pero al revés no. Es el hilo naranja: del 28 de la izquierda al 29 de la derecha. Puede salir un momento al encender. |
 | `las dos son principales: falta el puente 31–GND en una` | A la derecha le falta el puente, o está mal soldado. |
 | `se oye a sí misma: 28 y 29 unidos` | Los hilos naranja y azul se tocan, o sus soldaduras. |
-| `lleva otro firmware (…) y no se entienden` | Instala la misma versión en las dos ([paso 1](#paso-1-instalar-el-programa)). Hasta entonces, cada ojo va por su cuenta. |
-| `…, lleva` y un número de versión | Se entienden, pero no llevan la misma. Instala la misma en las dos. |
+| `lleva otro firmware (…) y no se entienden` | Hasta que lleven la misma versión, cada ojo va por su cuenta. A los 10 segundos la izquierda le pone la suya: ver [«Actualizar las dos»](#actualizar-las-dos). |
+| `…, lleva` y un número de versión | Se entienden, pero no llevan la misma. A los 10 segundos la izquierda le pone la suya. |
+| `… · actualizándola: 40 %`, `comprobando`, `reiniciando` o `a prueba con el nuevo` | Espera unos dos minutos sin desenchufar nada. |
+| `… · sin actualizar:` y un motivo | Búscalo en [«Actualizar las dos»](#actualizar-las-dos). |
 | `…, copiando el diseño 43 %` | Espera. Si pasa un minuto y el número no sube, copia tres líneas y pregunta. |
 | `…, pantalla arrancando` | Normal unos segundos. Si sigue, lee la línea de la derecha. |
 | `contesta, …, su pantalla no contesta` o `su pantalla falla` | Es la pantalla derecha. Lee la línea de esa placa y busca lo que dice en el [paso 6](#paso-6-la-pantalla). |
@@ -801,6 +827,7 @@ Antes de tocar un hilo o una soldadura, **desenchúfalo todo**. Las medidas son 
 | `las dos son seguidoras: sobra un puente 31–GND` | La izquierda también tiene el 31 unido a `GND`. Quita ese puente. |
 | `se oye a sí misma: 28 y 29 unidos` | Lo mismo que en la izquierda. |
 | `lleva otro firmware (…) y no se entienden` | Lo mismo que en la izquierda. |
+| `bien · recibiendo su programa`, `comprobando su programa` o `a prueba con su programa` | La izquierda la está actualizando. Espera. |
 
 **Si cada una dice que la otra no contesta, y las dos tienen corriente,** lo más probable es que el cable esté sin cruzar: el 28
 de cada placa va al 29 de la otra. En el panel se ve igual que si la segunda no estuviera: «Otra placa: no está conectada».
@@ -810,12 +837,37 @@ de cada placa va al 29 de la otra. En el panel se ve igual que si la segunda no 
 | Acaba en `(1 mensaje roto)` o `(12 mensajes rotos)` | Uno o dos al encender son normales, y alguno suelto más tarde no es una avería. Si el número sube en cada línea, el cable falla: repasa las soldaduras, sobre todo la de `GND`, y hazlo más corto si puedes. |
 | Después del saludo sale `# cable: no arranca (…); esta placa va sola` | El fallo es de la placa, no de los hilos. Desenchúfala y vuelve a enchufarla. Si se repite, copia la línea y pregunta. |
 
-**Cuando instales una versión nueva, instálala en las dos,** de una en una y sin soltar los hilos. Enchufa solo el USB-C de la
-que toque: en la lista, las dos se llaman igual, y después del paso 11 no puede haber dos USB puestos.
+### Actualizar las dos
+
+> **Sin probar en una placa.** Solo se ha visto con dos placas de mentira en un ordenador.
+
+**Desde la 0.25.0 se instala solo en la izquierda,** la principal, sin soltar los hilos. Ella le pone el mismo programa a la derecha
+por el cable. **Al poner la 0.25.0 hay que instalar todavía en las dos,** de una en una: la derecha no sabe recibirlo hasta que lo
+lleva. Enchufa solo el USB-C de la que toque: en la lista, las dos se llaman igual, y después del paso 11 no puede haber dos USB
+puestos.
+
+Tarda unos dos minutos, y las dos siguen moviendo los ojos:
+
+- A los 10 segundos de encenderse, la izquierda empieza a copiar. En el panel, en «Otra placa», sale el porcentaje.
+- Al acabar, el ojo derecho se apaga unos segundos: esa placa se reinicia con el programa nuevo.
+- Lo tiene un minuto a prueba. Si algo va mal, vuelve sola al de antes.
+
+**No desenchufes la máscara mientras tanto.** Si lo haces no se estropea: sigue con el programa de antes, y al encenderla empieza otra
+vez.
+
+Manda siempre la izquierda. Si instalas otra versión solo en la derecha, a los 10 segundos le vuelve a poner la suya.
+
+| Si la línea de la izquierda dice `sin actualizar:` | Qué hacer |
+|---|---|
+| `aún no sabe por el cable (una vez con su USB-C)` | La derecha lleva un programa de antes de la 0.25.0. Instálalo una vez con su USB-C. |
+| `lleva otro chip (con su USB-C)` | Una es v1.x y la otra v3.x, y llevan programas distintos. Hay que instalar cada una con su USB-C, siempre. |
+| `tres intentos y no ha salido` | Mira que no salgan `mensajes rotos`. En el panel, en «Máscara», pulsa «Intentarlo otra vez». Si sigue igual, copia la línea y pregunta. |
+| `no se puede guardar` | Desenchúfala, vuelve a enchufarla y pulsa «Intentarlo otra vez». Si sigue igual, copia las líneas de las dos y pregunta. |
+| `un mal arranque, o apagada cinco veces a medias` | Desenchúfala y vuelve a enchufarla. Si no empieza sola en 20 segundos, pulsa «Intentarlo otra vez». |
 
 ## Paso 11. Un solo enchufe
 
-> **Sin probar en una placa.** Sale del esquema de Waveshare y del programa.
+> **La toma aparte funciona en una placa de verdad** (30-12-2026), con un ordenador. Con el móvil y con una batería, sin probar.
 
 Hasta aquí cada placa iba por su USB-C. Ahora la máscara se queda con un solo enchufe. Hay dos maneras, y la primera ya vale sola:
 
@@ -864,6 +916,7 @@ La línea «# …» también sale por la toma. En el visor, elige la placa con e
 | Si… | Haz |
 |---|---|
 | Con un cable de USB-C a USB-C no se enciende nada, y con uno de enchufe ancho (USB-A), sí | Faltan las dos resistencias de 5,1 kΩ de la toma, o una está mal soldada. |
+| Windows dice que no reconoce el dispositivo USB | `D−` y `D+` están cambiados, o uno toca otro hilo. **Desenchufa ya y mide:** si uno toca los 5 V, la placa se puede estropear. `D−` va al 24 y `D+` al 25; aísla cada uno con funda. |
 | Se enciende, pero el ordenador no ve ninguna placa | Prueba otro cable: muchos solo cargan. Si sigue, desenchufa y mira que `D−` y `D+` no estén cambiados: `D−` al 24 y `D+` al 25. |
 | Se enciende solo un ojo | Desenchufa y repite las medidas del paso A. |
 | El saludo dice `arranque: bajón de tensión` | No le llega corriente. Otro cable u otro cargador; o menos brillo. |
@@ -964,6 +1017,186 @@ programa lleva la radio. Por ejemplo, `(start, 4150 ms; programa: 2.13.1)`. Por 
 
 Cada vez que la placa lo intenta, los ojos se paran unos segundos. Si tampoco sale con los dos intentos de más, lo deja, y el
 panel dice que no ha podido encenderla.
+
+## Paso 13. El giroscopio
+
+> **Sin probar en una placa.** «Tiene que salir» es lo que hará el programa si todo va como esperamos. Si ves otra cosa, copia la
+> línea y pregunta.
+
+Es un módulo BMI160, que mide los giros y los movimientos de la cabeza. Con él, los ojos compensan lo que gira la cabeza. Va
+**solo en la principal** y comparte los hilos del sensor de aire. Hace falta el programa 0.25.0 o posterior: si la línea «# …» no
+dice «giroscopio:», lleva uno de antes.
+
+Hazlo cuando el sensor de aire ya funcione (paso 5): si falla uno de los dos, el otro puede fallar por los mismos hilos.
+
+### Conectarlo
+
+Solo a 3,3 V. Con 5 V se rompe, y puede romper también la placa.
+
+1. **Todo desenchufado.** Conecta los cables por las letras de los dos lados. Si el módulo trae `3V3` y `VIN`, usa `3V3`.
+
+   | Giroscopio | Placa |
+   |---|---|
+   | `3V3` (o `VIN`, si solo trae ese) | empalme de 3,3 V. **Nunca 5 V.** |
+   | `CS` | empalme de 3,3 V |
+   | `GND` | empalme de `GND` |
+   | `SAO` | empalme de `GND` |
+   | `SDA` | unido al hilo del sensor de aire que va al pin 20 |
+   | `SCL` | unido al hilo del sensor de aire que va al pin 21 |
+   | los demás pines | nada |
+
+   `CS` a 3,3 V y `SAO` a `GND` no se dejan sueltos. El dibujo está en
+   [la guía de montaje](../hardware/p4/README.es.md#el-giroscopio-bmi160).
+2. Mide en continuidad, sin enchufar nada. Un pitido corto al tocar es normal; lo que no puede es pitar seguido:
+
+   | Entre | Tiene que dar |
+   |---|---|
+   | `3V3` y `GND`, en la placa | no pita seguido |
+   | `3V3` y `VSYS`, en la placa | no pita seguido |
+   | los pines 20 y 21 | no pita seguido |
+   | el 20 y el 21, cada uno con `3V3` | no pita seguido |
+   | el 20 y el 21, cada uno con `GND` | no pita seguido |
+
+   **Si una sola no sale, no enchufes nada.** Busca la soldadura que falla y mide otra vez.
+3. Enchufa el USB-C. **Si algo se calienta o huele, desenchufa ya.** Con la punta negra en `GND`, mide en voltios el 20 y el 21:
+   unos 3,3 V cada uno. **Si alguno pasa de 3,6 V, desenchufa y no sigas.**
+
+### La línea
+
+4. Abre el visor (paso 2, puntos 2 a 5) y espera 15 segundos. Detrás de «aire:» tiene que decir:
+
+   ```
+   giroscopio: bien (BMI160)
+   ```
+
+| «giroscopio:» dice | Qué hacer (siempre desenchufando antes de tocar nada) |
+|---|---|
+| No sale «giroscopio:» | La placa lleva un programa de antes de la 0.25.0, o es la seguidora, que no lo lleva. |
+| `sin mirar` | Normal los primeros segundos. Si sigue, copia la línea y pregunta. |
+| `bien (BMI160)` | Mide. |
+| `no contesta` | No está, o un cable. Se busca cada 2 segundos. Mira que `SDA` y `SCL` no estén cambiados ni sueltos, que le llegue el 3,3 V y que `CS` esté a 3,3 V y `SAO` a `GND`. Sin giroscopio sale así, y el sensor de aire y los ventiladores siguen como siempre. |
+| `contesta otra cosa (0x…)` | El módulo trae otro chip, que no se usa. Apunta el número y pregunta. |
+| `contesta, pero falla` | Es un BMI160, pero no se le puede creer: se olvida de sus ajustes, pierde la corriente un momento, da siempre lo mismo o tiene un eje clavado. Se arranca otra vez cada 2 segundos. Mira `3V3` y `GND` por si hay un contacto flojo. Si sigue, copia la línea y pregunta. |
+
+Deja la máscara quieta un rato y vuelve a mirar: tiene que seguir en `bien (BMI160)`.
+
+### Enseñarle cómo está puesto
+
+Mientras no sepa cómo está pegado, **el giroscopio no mueve los ojos.** Se le enseña en dos pasos, con la máscara puesta y el
+panel conectado (paso 3) o la app:
+
+5. Pestaña «Movimiento» → sección «Giroscopio» → «Cómo está puesto» → «Empezar».
+6. «Quédate quieto mirando al frente»: dos segundos sin mover la cabeza.
+7. «Sube la cabeza y vuelve».
+8. Al acabar dice «Hecho. Mueve la cabeza: si los ojos van al revés, repítelo». Muévela y mira los ojos.
+
+| Dice | Qué hacer |
+|---|---|
+| «Te has movido. Repítelo sin mover la cabeza.» | Eso. |
+| «Está pegado muy torcido. Ponlo recto y repítelo.» | Despégalo y pégalo más recto. |
+| «No se ha movido bastante. Repítelo subiendo más la cabeza.» | Eso. |
+| «La cabeza ha girado hacia un lado. Repítelo subiéndola recta.» | Eso. |
+| «El giroscopio no da medidas. Mira cómo está conectado.» | Mira la línea «# …» y la tabla de arriba. |
+
+«Giroscopio» → «Activo» lo enciende y lo apaga. Si cambias el giroscopio de sitio, repite «Cómo está puesto».
+
+### Dónde ponerlo en la máscara
+
+- **Plano.**
+- **Pegado a algo rígido** que se mueva con tu cabeza. Si baila, las medidas salen falsas.
+- **Lejos de los ventiladores:** vibran.
+
+## Paso 14. Tocar los ojos y el modo foto
+
+> **Sin probar en una placa.** «Tiene que salir» es lo que hará el programa si todo va como esperamos. Si ves otra cosa, copia la
+> línea y pregunta.
+
+No hay nada que soldar ni que enchufar: el táctil va en la propia pantalla, por su cinta, y cada placa lee el de la suya. Hace
+falta el programa 0.25.0 o posterior: si la línea «# …» no dice «táctil:», lleva uno de antes.
+
+### Los tres gestos
+
+Valen en cualquiera de los dos ojos. Izquierda y derecha, vistas desde fuera.
+
+| Gesto | Qué pasa |
+|---|---|
+| Deslizar un dedo a la izquierda | La expresión siguiente, en los dos ojos. |
+| Deslizar un dedo a la derecha | La expresión anterior, en los dos ojos. |
+| Dejar el dedo o la mano puesto | Ese ojo se cierra, y se abre al soltar. |
+| Un toque corto con dos dedos | Entra o sale del **modo foto**. |
+
+- **Las expresiones** van en el orden del diseño, con la normal incluida. Al acabar, vuelve a empezar.
+- **Deslizar:** con un solo dedo, de lado y rápido (menos de medio segundo), como una quinta parte del ancho de la pantalla.
+- **Espera un poco entre un deslizamiento y otro,** unos 0,7 segundos. Si haces dos seguidos, el segundo no cuenta.
+- **Cerrar el ojo:** deja el dedo quieto un instante (poco más de una décima de segundo). Una mano que se posa resbalando cierra
+  cuando se para. Si dejas algo tocando el ojo 30 segundos, el ojo se abre solo y no vuelve a cerrarse hasta que lo sueltes del todo.
+- **Dos dedos:** exactamente dos, a la vez, y un toque corto, sin moverlos.
+- **El táctil nota la piel,** no una pata de peluche. Si el agua lo confunde, no se sabe todavía.
+
+### El modo foto
+
+Para hacer fotos del traje sin que salga parpadeando o mirando a otro lado.
+
+- **Ojos abiertos, sin parpadeo automático y mirando al frente.** Se queda la expresión que haya.
+- **El brillo pasa al del modo foto.** De serie es el 100 %.
+- **Se quita solo a los 2 minutos.** En «Movimiento» → «Modo foto» se cambia el tiempo, o se elige «Hasta que lo quites».
+- **Al entrar y al salir, los ojos parpadean una vez,** para que quien esté fuera lo sepa. El ojo que estás tocando, no: ese se
+  abre o se cierra sin más.
+- **También se entra desde la app:** el botón «Modo foto», la primera fila de «Ojos». Y con un mando.
+- **Mientras dura, solo vale el toque de dos dedos:** ni deslizar ni cerrar el ojo. La mirada automática (las cámaras, el
+  giroscopio, el reposo) no mueve los ojos. La mirada que diriges a mano desde la app, sí, para posar.
+- Los ventiladores y las animaciones del diseño siguen igual.
+- **No se guarda:** al apagar y encender, la máscara arranca normal.
+
+### Cada función se apaga por separado
+
+En la app, pestaña «Movimiento». Se guardan en la máscara. Las tres primeras están en la sección «Tocar los ojos».
+
+| Interruptor | De serie |
+|---|---|
+| «Deslizar para cambiar de expresión» | encendido |
+| «Cerrar el ojo al tocarlo» | encendido |
+| «Modo foto con dos dedos» | encendido |
+| «Giroscopio» → «Activo» | encendido |
+
+Con los tres primeros apagados, la placa deja de leer el táctil y la línea dice `táctil: apagado`. Apagar «Modo foto con dos
+dedos» quita el gesto, no el botón «Modo foto» de la app.
+
+> **Si un ojo se apaga unos 5 segundos después de encender la placa:** en la app, apaga los tres gestos («Movimiento» →
+> «Tocar los ojos») y desenchufa. Si el táctil no contesta, la placa prueba sola, a los 4 o 6 segundos de encenderse la pantalla,
+> a darle corriente con una orden al chip de la pantalla. Eso no se ha visto todavía en una placa de verdad. Después, vuelve a
+> enchufarla y cuenta qué ha pasado.
+
+### La línea
+
+1. Abre el visor (paso 2, puntos 2 a 5) y espera 15 segundos. Detrás de «cámara:» tiene que decir `táctil: bien (GT928)`.
+2. Toca la pantalla con un dedo, cerca del borde, a las once del reloj. Espera unos segundos: la línea tiene que cambiar a algo
+   parecido a `táctil: bien (GT928), dedo 0,29 0,14`. Son dónde está el dedo, mirando a la máscara: `0,00 0,00` es arriba a la
+   izquierda y `1,00 1,00`, abajo a la derecha. Hazlo en las dos pantallas.
+
+| «táctil:» dice | Qué hacer |
+|---|---|
+| No sale «táctil:» | La placa lleva un programa de antes de la 0.25.0. |
+| `sin mirar` | Normal los primeros 10 segundos. Si sigue, copia la línea y pregunta. |
+| `apagado` | Los tres gestos están apagados en la app, o van 2 o más reinicios seguidos. Mira [«Si la placa se reinicia sola»](#si-la-placa-se-reinicia-sola). |
+| `no contesta` | Mira la cinta de la pantalla: en `DISPLAY`, recta y hasta el fondo. A los 4 o 6 segundos de encenderse la pantalla, la placa prueba sola a darle corriente. |
+| `bien (GT928, encendido por 0x94)` | No contestaba, y lo ha hecho cuando la placa le ha dado corriente. Vale. Apunta que ha salido así. |
+| `no contesta (tampoco con 0x94)` o cualquier otra cosa entre paréntesis detrás de «no contesta» | Copia la línea y pregunta. La tabla de fallos de la parte 2 dice qué es cada una. |
+| `contesta otra cosa (…)` | Hay un chip distinto del esperado. Apunta el número y pregunta. |
+| `dedo …` sin que nadie toque | Mira que no haya agua ni nada pegado al cristal. A los 30 segundos ese ojo se abre. |
+| El dedo sale en otro sitio (cambiado de lado, o arriba y abajo al revés) | No se puede arreglar desde la app. Apunta dónde has tocado y qué dice la línea, y pregunta. |
+
+### Probar los gestos
+
+3. **Dejar el dedo:** ese ojo se cierra y, al soltar, se abre. Con la mano entera, también.
+4. **Deslizar** un dedo a la izquierda: cambia la expresión de los dos ojos. A la derecha, vuelve. Espera un poco entre un
+   deslizamiento y otro.
+5. **Dos dedos,** un toque corto: los ojos parpadean una vez y se quedan abiertos y quietos, mirando al frente. En el panel, en «Ojos»,
+   la fila «Modo foto» pone «Quitarlo». Otro toque de dos dedos: parpadean otra vez y vuelve todo.
+6. **En modo foto,** prueba a deslizar y a dejar el dedo: no tiene que pasar nada.
+7. **Apaga cada interruptor** de «Movimiento» → «Tocar los ojos» y comprueba que ese gesto ya no hace nada y los demás siguen.
+8. **Mira que la pantalla no lo note:** los fotogramas por segundo y la luz, tocando con la mano entera y sin tocar. Si algo va
+   raro (parpadea, se oscurece, se atasca), apaga los tres gestos y mira si deja de pasar. Así se sabe si era el táctil.
 
 ## Si la placa se reinicia sola
 
@@ -1069,7 +1302,8 @@ PROYECTO=firmware-p4 ./dev-idf ./compilar.sh
 
 Usa ESP-IDF 5.5.7 (los demás firmwares siguen con la 5.4.2, que no vale para los chips v3.x). Compila las dos
 versiones, mira la pila de cada tarea con `tools/check_pila.py`, comprueba que el arranque suelta los
-ventiladores y que el `.bin` no llega a lo guardado, y deja:
+ventiladores y mira el `.bin` con `tools/check_reparto.py` (que no toque lo guardado, que arranque lo instalado y que quepa en los 2 MB que
+tiene cada programa), y deja:
 
 | Archivo, en `firmware-p4/build/` | Chip |
 |---|---|
@@ -1081,7 +1315,11 @@ GPIO31 y masa dice cuál es la seguidora (el ojo derecho).
 
 `tools/editor.sh` deja la web en `editor/dist`, con los dos archivos al lado (y los de las otras placas: si alguno no sale
 del código de ahora, se para y dice qué compilar). Las pruebas de PC
-(`firmware-p4/tests/`) van con las demás: `./dev ctest --preset pc`.
+(`firmware-p4/tests/`) van con las demás: `./dev ctest --preset pc`. La de actualizar la otra placa va aparte, y tarda unos 15 minutos:
+
+```sh
+PROYECTO=firmware-p4 ./dev-idf python3 tests/qemu_programa/prueba.py
+```
 
 ## Instalar y mirar sin la web publicada
 
@@ -1116,7 +1354,7 @@ Los de `boards/p4_round4c_x2.h`:
 | Para qué | GPIO |
 |---|---|
 | Luz de la pantalla (0x45, 0x96) y órdenes de la cámara (0x36): I²C 0 | 7 (SDA), 8 (SCL). Los mismos, por las dos cintas. |
-| Sensor de aire: I²C 1 | 20 (SDA), 21 (SCL) |
+| Sensor de aire (0x76 o 0x77) y, solo en la principal, giroscopio (0x68): I²C 1 | 20 (SDA), 21 (SCL). Los mismos hilos para los dos. |
 | Ventiladores | 22 y 23 |
 | Cable entre las dos placas: UART1 a 2 000 000 baudios | 28 (TX), 29 (RX). El 28 de cada una, al 29 de la otra. |
 | Puente de la seguidora, a masa | 31. Se mira al arrancar. |
@@ -1145,25 +1383,45 @@ mueve bytes.
   [`protocol/README.md`](../protocol/README.md#el-cable-entre-las-dos-placas-de-los-ojos-versión-1).
 - **Nada espera al escribir.** Si no cabe, ese mensaje se pierde y el siguiente lo arregla.
 - **Los búferes:** 16 KB de entrada y 8 de salida en la principal; 64 y 8 en la seguidora, que no lee mientras abre un diseño.
-  Con la imagen, la seguidora manda 4338 bytes por vuelta como mucho: en los 16 KB caben tres vueltas (unos 90 ms) sin que la
+  Con la imagen, la seguidora manda 4363 bytes por vuelta como mucho: en los 16 KB caben tres vueltas (unos 90 ms) sin que la
   principal lea. Van en la PSRAM, como los del panel, así que no cambian la «RAM libre». También la copia de la imagen que
   lleva cada punta.
 
-## Lo que comparten la pantalla y la cámara
+## El programa de la otra placa
 
-Ante la duda, gana la pantalla: un fallo de la cámara no la apaga ni la reinicia.
+Quién ofrece, quién pide y cuándo se da por bueno está en `core/` (`eyes/board_update.h`), con sus pruebas. `main/firmware_store.cpp` lee y
+escribe la flash. El porqué de cada cosa, en
+`docs/superpowers/specs/2026-12-29-actualizar-la-otra-placa-design.md`.
+
+- **La flash** (`partitions.csv`): dos sitios de 2 MB, `ota_0` y `ota_1`. Por el USB se instala en `ota_0` y se vacía `otadata`, que es lo que
+  dice cuál arranca. Por el cable se escribe el que no se esté usando.
+- **La tabla y el arranque no cambian por el cable.** La derecha se queda con los que le dejó su USB: toda versión tiene que valer con ellos.
+- **El programa nuevo arranca a prueba.** Si en 60 s oye a la principal, se da por bueno; si no, a los 120 s vuelve el de antes. Lo vigila
+  también un temporizador que no depende del bucle principal.
+- **La tarea que escribe** solo existe mientras tiene trabajo. Su pila (6 KB) va en la RAM interna: ESP-IDF apaga la caché un momento para
+  comprobar un programa, y con la pila en la PSRAM la placa se reiniciaría. Mientras copia, la seguidora tiene unos 7 KB menos (sin PSRAM, medido; en la P4 pueden ser unos 11 al comprobar la imagen: es una cuenta, no una medida) de «RAM
+  libre»; en reposo, menos de 1 KB en las dos.
+- **La cuenta de los intentos** va en la NVS de la principal (`programa`/`cuenta`).
+- **Un programa a prueba no puede escribir en `guardado` algo que el de antes no entienda:** si vuelve atrás, lo tiene que poder leer.
+- **Antes de publicar una versión:** ponerla por el cable en dos placas de verdad y después poner otra encima, también por el cable.
+
+## Lo que comparten la pantalla, su táctil y la cámara
+
+Ante la duda, gana la pantalla: un fallo de la cámara o del táctil no la apaga ni la reinicia.
 
 | Qué | Quién manda | Cómo se reparte |
 |---|---|---|
-| I²C 0 (0x45 y 0x36) | `BoardBus` | Un turno por mensaje. Mirar las líneas y reiniciar el bus, también dentro del turno. |
+| I²C 0 (0x45, 0x36 y el táctil, 0x5D o 0x14) | `BoardBus` | Un turno por mensaje. Mirar las líneas y reiniciar el bus, también dentro del turno. |
 | Corriente del DSI y el CSI (LDO 3, 2500 mV) | nadie | Cada una la coge por su cuenta y ninguna la suelta. |
 | DW-GDMA | la pantalla (`DmaGate`) | La misma interrupción para las dos, en el núcleo 1. Antes de cerrarse la pantalla, la cámara suelta su canal; se la espera 200 ms como mucho. |
 | Caché, a lo grande | quien tenga `CacheTurn` | La principal, mientras amplía el ojo; la cámara, de 32 000 en 32 000 bytes. |
-| Núcleo 1 | las dos UART y los barridos | Después, los sensores y los recados; al final, la cámara y guardar. |
+| Núcleo 1 | las dos UART y los barridos | Después, los sensores y los recados; al final, la cámara, el táctil y guardar. |
 
-- La cámara empieza cuando la pantalla ya está encendida o ha fallado, o a los 10 s.
+- La cámara y el táctil empiezan cuando la pantalla ya está encendida o ha fallado, o a los 10 s.
+- El táctil se lee cada 20 ms: 0,5 ms de bus sin tocar, 3,5 con la mano entera (calculado). De una mano se leen 3 dedos. Si no contesta, se busca cada 2 s. Con
+  los tres gestos apagados no se lee.
 - Si se reinicia la pantalla, la cámara se aparta y vuelve sola. Si se reinicia la cámara, la pantalla no se entera.
-- Con 2 reinicios seguidos por un cuelgue ya no se enciende la cámara; con 3, tampoco la pantalla.
+- Con 2 reinicios seguidos por un cuelgue ya no se enciende la cámara ni se lee el táctil; con 3, tampoco la pantalla.
 - Los ajustes de la cámara van en `calibration.json`, en `tracker.cameras`, uno por ojo.
 
 ## Los dos puertos del panel
@@ -1207,9 +1465,9 @@ el saludo sale una sola vez, y el panel no lo enseña. Después, si algo ha ido 
 | `arranque: USB` | Un reinicio pedido por la toma aparte (el USB del chip), como el del instalador. Vale como RST: borra la cuenta de reinicios. |
 | `arranque: vigilante` | Un cuelgue: la tarea principal ha estado 5 s sin dar una vuelta. |
 | `arranque: fallo` | El programa se ha roto. Lo que lo explica sale justo antes, solo por el USB-C de la placa: cópialo. |
-| `arranque: bajón de tensión` | La fuente o el cable no dan bastante. No suma en la cuenta de reinicios ni la borra. La red no se enciende sola esa vez. |
+| `arranque: bajón de tensión` | La fuente o el cable no dan bastante. No suma en la cuenta de reinicios ni la borra. Esa vez la red no se enciende sola, y si el táctil no contesta no se prueba con 0x94. |
 | `arranque: programa`, `otra` | Un reinicio pedido por el programa, o algo sin clasificar. |
-| `(2 seguidos)`, `(3 seguidos: …)`, `(5 seguidos: …)` | Reinicios seguidos por «vigilante» o «fallo» (`firmware/shared/eyes_saved/restarts.h`). Desde 2 no se enciende la cámara, ni la red sola; desde 3, tampoco la pantalla; desde 5 no se toca su bus ni se carga lo guardado, pero se abre para poder borrar un paquete desde el panel; desde 8, ni se abre. Vuelve a cero con un minuto de vueltas buenas, al enchufarla, con RST y si lo piden por la toma. |
+| `(2 seguidos)`, `(3 seguidos: …)`, `(5 seguidos: …)` | Reinicios seguidos por «vigilante» o «fallo» (`firmware/shared/eyes_saved/restarts.h`). Desde 2 no se enciende la cámara, ni se lee el táctil, ni se enciende la red sola; desde 3, tampoco la pantalla; desde 5 no se toca su bus ni se carga lo guardado, pero se abre para poder borrar un paquete desde el panel; desde 8, ni se abre. Vuelve a cero con un minuto de vueltas buenas, al enchufarla, con RST y si lo piden por la toma. |
 | `# Chameleon Eyes no puede arrancar: … (…)` | Falta algo imprescindible. Lo repite cada segundo y no sigue. Si pregunta por la PSRAM, `CONFIG_SPIRAM_SPEED_80M` sirve para descartar que sea su velocidad (va a 200 MHz). |
 | `# vigilante: no arranca (…)` | Sin vigilante: si se cuelga, no se reinicia sola. |
 | `# memoria: no se ha podido apartar la RAM interna de reserva (…)` | Sigue, pero encender otra vez la pantalla puede fallar. |
@@ -1219,6 +1477,7 @@ el saludo sale una sola vez, y el panel no lo enseña. Después, si algo ha ido 
 | `# cámara: apagada esta vez, por los reinicios seguidos; …` | Van 2 o más. La línea «# …» dice `cámara: apagada`. Vuelve a probarse al desenchufar. |
 | `# cámara: no se usa, porque el I²C de la placa no ha arrancado` | Antes sale la de la pantalla, con el error. La línea dice `cámara: apagada`. |
 | `# cámara: no hay memoria` | No se han podido apartar los 1,7 MB de la PSRAM. Lo mismo. |
+| `# táctil: apagado esta vez, por los reinicios seguidos; …` | Van 2 o más. La línea dice `táctil: apagado`. Vuelve a probarse al desenchufar. |
 | `# flash: lo guardado no se podía leer y se ha borrado` | Normal la primera vez si la placa traía otro programa. |
 | `# flash: no se puede usar; lo que cambies se perderá al apagar` | No se ha podido leer ni preparar. Ver «Borrar lo guardado». |
 | `# flash: no hay memoria para la tarea que guarda; …` | Se ha cargado, pero nada de esa sesión se guarda. |
@@ -1234,8 +1493,8 @@ Tras un mal reinicio, la primera línea «# …» sale al segundo y la pantalla 
 |---|---|
 | `pantalla: no contesta (0x45)` | No llega el I²C de la cinta (cinta, conector o sentido), o esa parte de la pantalla no tiene corriente. Se pregunta cada 5 s. |
 | `pantalla: no se puede preguntar: el I²C está atascado` | Una de las dos líneas (GPIO7 u 8) está a masa. Primero, la pantalla: sin corriente las puede dejar así (cable de 5 V), o su cinta está mal puesta. Después, si hay cámara, su cinta: va en las mismas líneas. Se prueba cada 5 s. |
-| `pantalla: bien, pero el I²C está atascado: ¿la cinta de la cámara?` | Lo mismo, con la pantalla ya encendida. Pregunte lo que pregunte por la cámara, mira antes los 5 V y la cinta de la pantalla. El vídeo no va por esas líneas, así que no se apaga; el brillo se queda como estaba. Al soltarse, sigue o se vuelve a encender sola si ha perdido la corriente. |
-| `pantalla: a oscuras: el I²C está atascado, ¿la cinta de la cámara?` | Lo mismo, justo antes de dar la luz, que va por ahí. Se enciende sola al soltarse. |
+| `pantalla: bien, pero el I²C está atascado: ¿la cinta de la pantalla o la de la cámara?` | Lo mismo, con la pantalla ya encendida. Mira primero los 5 V y la cinta de la pantalla: el táctil va por ella. El vídeo no va por esas líneas, así que no se apaga; el brillo se queda como estaba. Al soltarse, sigue o se vuelve a encender sola si ha perdido la corriente. |
+| `pantalla: a oscuras: el I²C está atascado, ¿la cinta de la pantalla o la de la cámara?` | Lo mismo, justo antes de dar la luz, que va por ahí. Se enciende sola al soltarse. |
 | `pantalla: arrancando` | Los pasos de encenderla, algo menos de 1,5 s. Si sale siempre, algo la hace volver a empezar. |
 | `pantalla: a oscuras (…)` y no pasa de ahí | Hay barridos (sin ellos pasaría a «sin vídeo»), pero no llega el primer ojo o falla la orden de la luz (0x96). |
 | `pantalla: no arranca (…)` | El paréntesis dice el paso. `DSI: …`, el controlador; `no atiende las órdenes: ¿le llegan los 5 V?`, el cristal no confirma; `no salen las órdenes`, la cola del DSI atascada; `vídeo: …`, al empezar los barridos. Se repite cada 5 s. |
@@ -1265,9 +1524,33 @@ Tras un mal reinicio, la primera línea «# …» sale al segundo y la pantalla 
 | `cámara: colgada; desenchufa la placa` | Su tarea ha dejado de dar vueltas. No tiene vigilante: no reinicia la placa ni apaga la pantalla. |
 | `cámara: bien (…)`, pero no son 30 ± 2 imágenes por segundo | `kCameraVts` (`main/ov5647.h`). |
 | `cámara: bien (…)`, con más de 33 ms | No llega a mirarlas todas: se queda con la última. Los ms cuentan también la espera a la caché. |
+| No sale `táctil:` | Un programa de antes de leerlo. |
+| `táctil: sin mirar` | Aún no ha empezado su tarea: hasta 10 s. Si sigue, no hay memoria para ella o no va el I²C de la pantalla. |
+| `táctil: apagado` | Los tres gestos están apagados en la app, o van 2 o más reinicios seguidos. |
+| `táctil: no contesta` | Nadie en 0x5D ni en 0x14, o el I²C está atascado. La pantalla sigue. Con ella encendida, a los 4 o 6 s se prueba sola a darle corriente (la fila de abajo). |
+| `táctil: bien (GT928, encendido por 0x94)` | No contestaba, y lo ha hecho al escribir 3 en el registro 0x94 del chip de la pantalla (0x45): en el controlador de Linux de Waveshare es la corriente y el reinicio del táctil. Se prueba una vez por cada encendido de la pantalla, y tres como mucho por arranque. Cuenta también si aparece en los 10 s siguientes y no había contestado nunca. Si luego se pierde y vuelve él solo, dirá `bien (GT928)`. Tras RST puede salir solo `bien (GT928)`: ese chip sigue con corriente y se acuerda. Para verlo, desenchufa. |
+| `táctil: no contesta (tampoco con 0x94)` | Desde que se escribió no ha contestado nunca. La cinta, o un táctil que no es ese. |
+| `táctil: no contesta (0x94 no se ha podido escribir)` | El chip de la pantalla no ha cogido la orden. |
+| `táctil: no contesta (0x94 apaga la pantalla: no se repite)` | La pantalla ha caído menos de 3 s después de escribirlo. Se vuelve a encender sola, y no se escribe más hasta reiniciar la placa. |
+| `táctil: no contesta (0x94 sin probar: 0x95 no es de fiar)` | La placa ha dejado de vigilar la corriente de la pantalla (lo dice su parte de la línea). Si 0x94 la apagara no se notaría, y el ojo se quedaría a oscuras: no se escribe. |
+| `táctil: no contesta (0x94 sin probar: hubo un bajón de tensión)` | La placa ha arrancado por un bajón, y pudo darlo esa orden. Para que se pruebe otra vez, desenchufa y enchufa. |
+| `táctil: contesta otra cosa (…)` | El paréntesis es lo que dice ser. Los GT9xx parecidos (911, 9271) usan los mismos registros: bastaría con dejarlos pasar en `main/touch_panel.h`. |
+| `táctil: bien (GT928), dedo 0,52 0,33` | Dónde está el dedo, mirando a la máscara: 0,00 es la izquierda y arriba. Si no cuadra, `kTouchSwapXY`, `kTouchFlipX` y `kTouchFlipY`: en `boards/p4_round4c_x2.h` pone cómo. |
+| `… dedo 0,52 0,33 cada 20 ms` | Lo más que ha tardado en llegar un dato nuevo desde que está puesto. Se mira cada 20 ms: menos no puede salir. |
+| `táctil: contesta, pero aún no dice su tamaño` | Es él, pero no ha leído su configuración. Se prueba cada 2 s. Si sigue, la ha perdido. |
+| Deslizar no cambia la expresión | ¿Está apagado en «Movimiento»? ¿Es modo foto (solo vale el toque de dos dedos)? ¿Han pasado 0,7 s del anterior? ¿Es un solo dedo, y de lado? |
+| El ojo no se cierra al dejar el dedo | Mismo orden: el interruptor, el modo foto y si el dedo se movía. Con 2 dedos exactos tarda 0,4 s, y con 3 o más vale 0,15 s aunque se muevan. |
+| El modo foto no entra con dos dedos | Han de ser exactamente dos, los dos antes de 150 ms, y quitarlos antes de 400 ms y sin moverlos. Mira el interruptor «Modo foto con dos dedos». |
+| Dice `dedo …` sin que nadie lo toque | Agua o algo pegado al cristal. A los 30 s ese ojo se abre, y no vuelve a contar hasta que se suelte del todo. |
 | `otra placa: …`, `principal: …` | Texto a texto, en el [paso 10](#lo-que-dice-la-línea). Se da por perdida a los 1000 ms sin su estado, y su versión, a los 3000 sin presentarse. |
 | `(… mensajes rotos)` | Los que no cuadran con su CRC-32, desde el arranque. Alguno es normal al encender una placa con la otra en marcha: empieza a escuchar a mitad de un mensaje. Al abrir un diseño no debería salir ninguno: lo que repite la principal cabe en los 64 KB. Si no dejan de subir: cable largo, masa floja, o bajar `kLinkBaud` en las dos. |
 | `aire: no lo lleva`, `ventiladores: los lleva la principal` | Lo normal en la seguidora. Si sale en la izquierda, su GPIO31 está a masa. |
+| No sale `giroscopio:` | Un programa de antes de la 0.25.0, o la seguidora, que no lo lleva. |
+| `giroscopio: sin mirar` | Aún no ha empezado la tarea de los sensores. |
+| `giroscopio: bien (BMI160)` | Mide. |
+| `giroscopio: no contesta` | No está, o un cable (en 0x68). Se busca cada 2 s. El aire y los ventiladores siguen como siempre. |
+| `giroscopio: contesta otra cosa (0x24)` | Otro chip: no se usa ni se le escribe nada. El número es lo que dice ser. |
+| `giroscopio: contesta, pero falla` | Es un BMI160, pero no se le puede creer: no se queda con los ajustes, ha perdido la corriente un momento, da siempre lo mismo o tiene un eje en el tope. Se arranca otra vez cada 2 s. Si con la máscara quieta se repite, puede ser un módulo con menos ruido que el de Bosch: `kMostUseless`. |
 | `aire: no contesta (0x76 ni 0x77)` | Cables, 3V3, `CS` a 3V3. Si no, el punto 11 de [«Lo que falta por mirar»](#lo-que-falta-por-mirar-en-una-placa). |
 | `placa: sin medida` | El sensor de dentro del chip. A los 10 s, los ventiladores a tope. |
 | `ventiladores: sin tomar` | Los pines siguen sueltos, a tope. Es lo normal hasta que hay medidas (10 s si no contesta el sensor de aire). Si sigue, no se ha podido poner el PWM: se vuelve a probar en cada vuelta. |
@@ -1344,14 +1627,45 @@ línea diga `cámara: no contesta (0x36)`.
    buena, una compilación de prueba (P) que la cierre a media imagen: que vuelva sola.
 8. **La exposición y la ganancia a mano:** que cambien la imagen y que se queden. Si no, solo automático.
 9. **Los tiempos:** los 10 ms por imagen son una estimación. Hasta 33 no se pierde ninguna.
-10. **La pupila de verdad,** sin filtro y con LEDs: que se vea y que el detector la siga. Con el filtro no dice nada.
-11. **El enfoque** a la distancia del ojo, el calor de la placa cerrada y el consumo con cámara y LEDs.
+10. **La pupila de verdad,** sin filtro (la BerryBase ya va así) y con LEDs: que se vea y que el detector la siga. Con el filtro no dice nada.
+11. **El enfoque** a 4 o 5 cm del ojo (el de la BerryBase es fijo), el calor de la placa cerrada y el consumo con cámara y LEDs.
 12. **Las dos cámaras a la vez,** con las placas unidas. Está escrito y probado en el PC; por un cable de verdad, no:
     - que la medida de la derecha llegue y que cada párpado siga a su ojo;
     - que, con solo la izquierda calibrada, la mirada sea la suya y no salte al guiñarlo;
     - que su imagen salga en el panel, entera y unas 2 veces por segundo;
     - que mientras tanto no bajen los fps de ninguna, no salgan mensajes rotos y los dos ojos sigan a la vez;
     - que al soltar un hilo de datos a media imagen el panel deje de enseñarla y, al volver, siga solo.
+
+### Con el táctil
+
+1. **Que conteste,** sin su pin de reinicio, y en qué estado queda tras RST y tras desenchufar: `táctil: bien (GT928)` en las dos. Si
+   dice `encendido por 0x94`, que la pantalla ni parpadee en ese momento, y entonces ya se puede escribir siempre al encenderla.
+2. **Los ejes:** un dedo a las once del reloj, en cada pantalla (`boards/p4_round4c_x2.h`).
+3. **Que la pantalla no lo note:** los fps y la luz, tocando con la mano entera, y con la cámara puesta.
+4. **Que al soltar diga siempre 0 dedos,** también con la mano entera. Si no, ese ojo se queda cerrado hasta los 30 s. Para saber si
+   se puede notar antes: un dedo quieto 10 s, y mirar el `cada … ms` de la línea. Si ronda los 20, el GT928 repite con el dedo quieto.
+5. **La RAM libre** antes y después: tiene que bajar menos de 1 KB.
+6. **Los gestos, ojo a ojo,** con los números de la tabla del diseño (`docs/superpowers/specs/2026-12-29-tactil-foto-giroscopio-design.md`):
+   que deslizar cambie de expresión en los dos ojos y no dos veces seguidas, que dejar el dedo cierre solo ese ojo, que dos dedos
+   entren y salgan del modo foto, y que una mano que se posa resbalando cierre al pararse.
+7. **Un dedo que cruza de un ojo al otro** cuenta una sola vez, aunque tarde más de 0,7 s.
+8. **Con el dedo puesto en la pantalla derecha,** soltar el cable entre placas: ese ojo se abre.
+9. **Si el agua lo confunde,** y si a la cámara o a la luz de la pantalla les molesta compartir el I²C.
+10. **Con el brillo del modo foto al 100 %,** cuántas rayas quedan en una foto.
+11. **El ojo que se apaga a los 5 segundos** (0x94): si pasa, y si lo arregla apagar los tres gestos. Es la primera vez que se escribe ese registro en una placa de verdad.
+
+### Con el giroscopio
+
+Antes, sin él: que la línea diga `giroscopio: no contesta` y el aire y los ventiladores sigan como siempre.
+
+1. **Que conteste:** `giroscopio: bien (BMI160)` en menos de 3 s. Si dice `contesta otra cosa (0x…)`, el módulo trae otro chip: apuntar el número.
+2. **Enchufarlo y desenchufarlo con la máscara encendida:** `no contesta` y otra vez `bien` a los 2 o 3 s, sin que se pierda el aire.
+3. **`get_imu` con la máscara quieta en la mesa:** `accel` tiene que pesar entre 0,8 y 1,2 g, y `rate`, menos de 10 °/s por eje. Con los
+   ventiladores a tope, que no baile más de 1 °/s ni de 0,05 g: si baila más, el cero no se aprende.
+4. **`samples` de `get_imu`:** unas 100 por segundo.
+5. **Quieta un rato,** que la línea siga en `bien (BMI160)`. Si pasara a `contesta, pero falla`, ese módulo tiene menos ruido que el de Bosch, y hay que subir `kMostUseless`.
+6. **«Cómo está puesto»** con la máscara puesta, y que después los ojos vayan hacia donde se gira la cabeza (y no al revés).
+7. **La RAM interna libre y los fps** de la línea, antes y después.
 
 ### Con las dos placas
 
@@ -1376,11 +1690,29 @@ el 9 y el 11 piden un USB en cada placa, o una apagada: solo antes de unir los `
 8. **Con la seguidora más caliente que la principal,** los ventiladores van a la velocidad que le toca a la de la
    seguidora. Los grados de las dos salen en la línea.
 9. **Las dos por USB al ordenador** (antes de unir los `VSYS`)**:** el panel abre la del ojo izquierdo. Con solo la derecha, sale el aviso.
-10. **Una placa con otra versión** (cambiar `PROJECT_VER` sin commit): el panel y la línea lo dicen, y siguen juntas.
+10. **Una placa con otra versión** (cambiar `PROJECT_VER` sin commit): el panel y la línea lo dicen, y a los 10 s la principal le pone la
+    suya.
 11. **Con la otra placa apagada, o un hilo de datos suelto** (antes de unir los `VSYS`)**,** la que queda encendida no pierde fps ni mensajes del
     panel.
 12. **Cuánto tarda la seguidora en abrir un diseño.** Lo hace al recibir el último trozo, en la tarea principal: si pasa
     de 1 s, la principal dice `ha dejado de contestar` un momento. No es un fallo, pero hay que saberlo.
+
+### Actualizar la otra placa
+
+En este orden, con las dos ya en la 0.25.0 por su USB-C. Otra versión se hace cambiando `PROJECT_VER`, sin commit.
+
+1. **Instalar la 0.25.0 encima de la 0.24.2,** en las dos: los diseños, los ajustes y el nombre siguen ahí.
+2. **La «RAM libre» de las dos,** en reposo: no más de 4 KB menos que con la 0.24.2.
+3. **Una versión nueva solo en la principal,** con las líneas de las dos a la vista si se puede: cuánto tarda la copia, que los `fps` no
+   bajen en ninguna de las dos mientras copia, y ningún mensaje roto. Es lo que más importa: si borrar la flash para el ojo derecho o pierde
+   letras del cable, se ve aquí.
+4. **El reinicio de la derecha:** cuántos segundos se queda en negro, que diga `a prueba con su programa` y que al minuto deje de decirlo.
+   Al apagar y encender, sigue con el nuevo.
+5. **Otra encima,** también por el cable: la segunda vez escribe en el otro sitio.
+6. **Quitar la corriente a media copia, y otra vez con el programa a prueba.** Tiene que volver el de antes, y empezar solo al encenderla.
+7. **Una versión que no hable por el cable** (quitar `answer()` de `main.cpp`, sin commit): a los dos minutos vuelve la de antes, y a los tres
+   intentos la principal lo dice y lo deja. «Intentarlo otra vez» empieza de nuevo.
+8. **Instalar por el USB-C de la derecha** estando en el segundo sitio: arranca la que se instala.
 
 ### Con un solo enchufe
 

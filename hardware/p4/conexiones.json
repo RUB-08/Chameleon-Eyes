@@ -32,6 +32,10 @@
     "v1": {"color": "#f07a1a", "color_nombre": {"es": "naranja", "en": "orange"}, "lado": "derecha", "indice": 8, "firmware": "kFanGpio[0]"},
     "v2": {"color": "#1f6fd0", "color_nombre": {"es": "azul", "en": "blue"}, "lado": "derecha", "indice": 9, "firmware": "kFanGpio[1]"}
   },
+  "giroscopio": {
+    "nota": "BMI160 solo en la principal. Comparte los hilos del sensor de aire (tira.v33, sda, scl, gnd): sin pines propios en la placa. Cada pin del módulo dice a qué hilo de la tira va.",
+    "pines": [["3V3", "v33"], ["GND", "gnd"], ["SCL", "scl"], ["SDA", "sda"], ["CS", "v33"], ["SAO", "gnd"]]
+  },
   "enchufe": {
     "entre": {
       "v5": {"color": "#d62828", "color_nombre": {"es": "rojo", "en": "red"},

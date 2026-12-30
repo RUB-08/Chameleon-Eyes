@@ -109,7 +109,8 @@ caso](hardware/README.es.md#si-las-dos-pantallas-enseñan-lo-mismo).
 La **[guía de montaje](hardware/README.es.md)** tiene las listas de piezas, los dibujos paso a paso, el
 esquema eléctrico y otras placas que valen con el mismo firmware. También enseña
 [lo que viene después](hardware/README.es.md#el-sistema-entero): giroscopio y sensor de luz (todavía
-sin firmware), seguimiento de ojos y mando.
+sin firmware en las máscaras pequeñas; la grande ya tiene el giroscopio, [sin probar en una placa](hardware/p4/README.es.md#el-giroscopio-bmi160)),
+seguimiento de ojos y mando.
 
 **Instalar el firmware**, de una de estas dos formas:
 
@@ -141,13 +142,14 @@ versiones anteriores al lado) y la app de Android. Instalar desde el navegador n
 - **Probar el prototipo de la máscara** con las pantallas de verdad y ajustarlo (velocidad, colores).
 - Cambiar de ojos, expresión y brillo desde la app sin cable. Por la WiFi de la propia máscara funciona en
   la máscara grande; en la XIAO falta probarlo. Por Bluetooth, más adelante.
-- Ojos que se mueven al girar la cabeza.
+- Ojos que se mueven al girar la cabeza. Escrito para la máscara grande (giroscopio), sin probar en una placa; las pequeñas, más adelante.
 - Mandos y guantes para cambiar de expresión sin quitarte la máscara. El firmware del mando está
   escrito (`remote/`); falta probarlo.
 - Seguimiento de tus ojos: la máscara mira y parpadea contigo. El detector ya funciona en el
   panel (pestaña *Seguimiento*) y el firmware de la cámara está escrito; falta probarlo en la
   máscara.
-- Acabar la máscara grande (ESP32-P4): probar lo que falta, los mandos y un menú táctil.
+- Acabar la máscara grande (ESP32-P4): probar en las placas lo que está escrito y aún no se ha visto (gestos táctiles y modo foto,
+  giroscopio, cámaras, ventiladores y sensor de aire), y los mandos. Más adelante, un menú en la pantalla táctil.
 - Más adelante: que los ojos miren a quien tienes delante (con una cámara) y que el brillo se
   ajuste solo a la luz.
 

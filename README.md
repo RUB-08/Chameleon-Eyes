@@ -103,7 +103,8 @@ tell if this is your case](hardware/README.md#if-both-displays-show-the-same-thi
 The **[build guide](hardware/README.md)** has the parts lists, step-by-step drawings, the schematic
 and other boards that work with the same firmware. It also shows
 [what comes next](hardware/README.md#the-whole-system): gyroscope and light sensor (no firmware
-yet), eye tracking and the remote.
+yet on the small masks; the big one already has the gyroscope, [not tested on a board](hardware/p4/README.md#the-gyroscope-bmi160)),
+eye tracking and the remote.
 
 **Install the firmware**, either way:
 
@@ -135,12 +136,13 @@ earlier versions next to it) and the Android app. Installing from the browser ne
 - **Testing the mask prototype** with the real screens and tuning it (speed, colors).
 - Change eyes, expression and brightness from the app without a cable. Over the mask's own WiFi it
   works on the big mask; on the XIAO, what's left is testing it. Over Bluetooth comes later.
-- Eyes that move when you turn your head.
+- Eyes that move when you turn your head. Written for the big mask (gyroscope), not tested on a board; the small masks, later.
 - Remotes and gloves to change expression without taking the mask off. The remote's firmware is
   written (`remote/`); what's left is testing it.
 - Eye tracking: the mask looks and blinks with you. The detector already works in the panel
   (*Tracking* tab) and the camera firmware is written; what's left is testing it in the mask.
-- Finishing the big mask (ESP32-P4): testing what is left, the remotes and a touch menu.
+- Finishing the big mask (ESP32-P4): testing on the boards what is written but not seen yet (touch gestures and photo mode,
+  gyroscope, cameras, fans, air sensor), and the remotes. Later, a menu on the touch screen.
 - Later on: eyes that look at whoever is in front of you (with a camera) and brightness that
   adapts to the light on its own.
 

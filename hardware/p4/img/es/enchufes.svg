@@ -156,9 +156,9 @@
 <text x="605" y="560.2" font-size="12.5" fill="#1d2430">Se enchufa, no se suelda.</text>
 <circle cx="84" cy="489.9" r="13" fill="#1d2430"/>
 <text x="84" y="494.9" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
-<text x="105" y="494.9" font-size="12.5" fill="#1d2430">Cinta de cámara</text>
-<text x="105" y="511.9" font-size="12.5" fill="#1d2430">de Raspberry Pi 5</text>
-<text x="105" y="528.9" font-size="12.5" fill="#1d2430">(de 22 a 15 pines)</text>
+<text x="105" y="494.9" font-size="12.5" fill="#1d2430">Cinta de la cámara</text>
+<text x="105" y="511.9" font-size="12.5" fill="#1d2430">BerryBase: 22 pines, la suya</text>
+<text x="105" y="528.9" font-size="12.5" fill="#1d2430">Otras: Pi 5 (22 a 15 pines)</text>
 <path d="M300 104L373.8 104" fill="none" stroke="#f7f5ef" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round"/>
 <path d="M300 104L373.8 104" fill="none" stroke="#5d6673" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
 <circle cx="373.8" cy="104" r="3" fill="#5d6673" stroke="#f7f5ef" stroke-width="1"/>
@@ -175,5 +175,5 @@
 <text x="40" y="683" font-size="13.5" fill="#1d2430">1. La cinta de la pantalla, en el conector DISPLAY. CAMERA es igual por fuera: mira las letras.</text>
 <text x="40" y="705" font-size="13.5" fill="#1d2430">2. El cable de corriente, en el conector blanco «USB»: el rojo en la V y el negro en la G.</text>
 <text x="40" y="727" font-size="13.5" fill="#1d2430">    Primero, solo en la placa: con el USB-C puesto, en la otra punta tiene que haber entre 4,75 y 5,30 V.</text>
-<text x="40" y="749" font-size="13.5" fill="#1d2430">3. La cinta de la cámara, en CAMERA, cuando la pantalla ya funcione. Sin LEDs y con su filtro.</text>
+<text x="40" y="749" font-size="13.5" fill="#1d2430">3. La cinta de la cámara, en CAMERA, cuando la pantalla ya funcione. Sin LEDs. Si trae filtro, puesto.</text>
 </svg>

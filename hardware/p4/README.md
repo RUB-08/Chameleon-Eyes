@@ -8,7 +8,8 @@ other is the **follower** (the right eye). Both run the same firmware.
 
 > **Already seen on real boards:** both displays, the cable between the boards, the panel over the board's USB-C, installing the
 > firmware from the Android app and the WiFi (2026-12-29, with the program the radio comes with from the factory).
-> **Not tested on a board:** the single plug of [section 4](#4-power-a-single-plug), the cameras, the fans and the air sensor.
+> **Not tested on a board:** the single plug of [section 4](#4-power-a-single-plug), the cameras, the fans, the air sensor, the
+> gyroscope and the touch of the displays.
 >
 > The pins come from the official schematic, compared with Waveshare's photo and with the firmware. If a letter on your board
 > does not match the drawing, trust the board: stop and ask.
@@ -36,9 +37,11 @@ If something fails, [the first-day guide](../../firmware-p4/README.md) (in Spani
 | Jumper between 31 and GND | only on the follower | yes |
 | 3-wire cable between the boards | 28, 29 and GND of both | yes |
 | Air sensor and fans | only on the main board, six pins in a row | yes |
+| Gyroscope | only on the main board, on the same wires as the air sensor: `3V3`, `20`, `21` and `GND` | yes, in [section 3](#the-gyroscope-bmi160) |
 | Red and black for the power | `VSYS` and `GND` of both | yes, in [section 4](#4-power-a-single-plug) |
 | Separate USB-C socket | those same `VSYS` and `GND`, and 24 and 25 of the main board | yes, and it can wait |
 | Displays and cameras | the connectors of each board | no, they plug in |
+| The touch of the displays | already in the ribbon of each display | no, there is nothing to build |
 | The 5 V for the display | the white `USB` connector of each board | no, its cable plugs in |
 | Infrared LEDs | 3V3 and GND of each board | yes, but [last of all](#5-what-is-not-soldered-yet) |
 
@@ -50,6 +53,7 @@ You need:
   within reach, and 2 × 5.1 kΩ resistors.
 - For **each** fan, an AO3400A transistor on a SOT-23 adapter, a 1N5819 or 1N4148 diode, a 100 Ω resistor and a 10 kΩ
   resistor.
+- For the gyroscope, a BMI160 module and six thin wires. If its pins come unsoldered, solder them first.
 
 **How to read the letters on the board.** With the USB-C at the top, each letter names **the hole just below it**, not the one
 above ([drawing 5](#4-power-a-single-plug), close up). `DISPLAY` partly covers 28: if you cannot see all of it, count from the
@@ -112,31 +116,86 @@ The same on both boards. Nothing is soldered: the 22-pin ribbon and the power ca
    [like this](../../firmware-p4/README.md#la-cinta) (in Spanish).
 3. The back cover of the display is aluminium. Put something that does not conduct between it and the board.
 
-**The camera, once the display works.** With everything unplugged, its ribbon goes into `CAMERA`. For now, no LEDs, and
-with the filter it comes with still on. What you should see, and what to do if you do not:
+**The camera, once the display works.** With everything unplugged, its ribbon goes into `CAMERA`. For now, no LEDs.
+- The **BerryBase RPIZ-CAM-NO** (an OV5647 with no infrared filter) is 6 cm long in all. It ends in a 22-contact ribbon that goes straight
+  into `CAMERA`. There is no filter to remove, and you do not need the Raspberry Pi 5 ribbon.
+- A camera **with** a filter keeps the filter on, and needs the Raspberry Pi 5 ribbon (22 to 15 pins).
+
+What you should see, and what to do if you do not:
 [step 8 of the first-day guide](../../firmware-p4/README.md#paso-8-la-cámara) (in Spanish).
 
-## 3. The sensor and the fans
+## 3. The sensor, the gyroscope and the fans
 
-![The six pins of the main board, the two splices, the sensor and both fans](img/en/tira.svg)
+![The six pins of the main board, the two splices, the sensor, the gyroscope and both fans](img/en/tira.svg)
 
 <!-- gen:tira -->
 | Pin of the main board | Where it is | Colour | Where it goes |
 |---|---|---|---|
-| **3V3** | right, 5th from the top | red | 3.3 V splice: `VCC` and `CS` of the sensor, and both 10 kΩ resistors |
-| **20** | right, 6th from the top | purple | `SDA` of the sensor |
-| **21** | right, 7th from the top | teal | `SCL` of the sensor |
-| **GND** | right, 8th from the top | black | GND splice: `GND` and `SDO` of the sensor, both transistors and the black wire of the 5 V |
+| **3V3** | right, 5th from the top | red | 3.3 V splice: `VCC` and `CS` of the sensor, `3V3` and `CS` of the gyroscope, and both 10 kΩ resistors |
+| **20** | right, 6th from the top | purple | `SDA` of the sensor and `SDA` of the gyroscope |
+| **21** | right, 7th from the top | teal | `SCL` of the sensor and `SCL` of the gyroscope |
+| **GND** | right, 8th from the top | black | GND splice: `GND` and `SDO` of the sensor, `GND` and `SAO` of the gyroscope, both transistors and the black wire of the 5 V |
 | **22** | right, 9th from the top | orange | circuit of fan 1 |
 | **23** | right, 10th from the top | blue | circuit of fan 2 |
 <!-- /gen -->
 
-Make both splices (3.3 V and GND) on a small piece of perfboard. The sensor takes **3.3 V only**: 5 V destroys it.
+Make both splices (3.3 V and GND) on a small piece of perfboard. The sensor and the gyroscope take **3.3 V only**: 5 V destroys
+them. Each splice must have room for the wires of the sensor, of the gyroscope and of the fans.
 
 ![The circuit of one fan](img/en/ventilador.svg)
 
 Build and test one fan before making the second one:
 [step by step, with what to measure](../../firmware-p4/README.md#paso-7-los-ventiladores) (in Spanish).
+
+### The gyroscope (BMI160)
+
+> **Not tested on a board.** This is what firmware 0.25.0 or later is meant to do, not something that has been seen.
+
+It goes **only on the main board**. It uses no pins of its own: it shares the four wires of the air sensor. It is a small module
+with several pins. Use only these six. The others, nothing.
+
+<!-- gen:giroscopio -->
+| Pin of the gyroscope | Goes to, on the main board | Colour |
+|---|---|---|
+| `3V3` (or `VIN`, if it only has that) | **3V3** (right, 5th from the top) | red |
+| `GND` | **GND** (right, 8th from the top) | black |
+| `SCL` | **21** (right, 7th from the top) | teal |
+| `SDA` | **20** (right, 6th from the top) | purple |
+| `CS`: this keeps it talking over I²C | **3V3** (right, 5th from the top) | red |
+| `SAO`: this makes its address 0x68 | **GND** (right, 8th from the top) | black |
+| the other pins | nothing | |
+<!-- /gen -->
+
+- **3.3 V only.** 5 V destroys it, and it can destroy the board too. If the module has both `3V3` and `VIN`, use `3V3`.
+- **`CS` and `SAO` are not left loose:** `CS` to 3.3 V and `SAO` to `GND`.
+
+1. **Everything unplugged.** Solder the six wires as the table says. Those of `3V3`, `CS`, `GND` and `SAO` go to the splices.
+   Those of `SDA` and `SCL` are joined, with solder and heat-shrink, to the wires of the air sensor that go to 20 and 21.
+2. Measure with the multimeter, with nothing plugged in:
+
+| Between | It must read |
+|---|---|
+| `3V3` and `GND`, on the main board | does not beep continuously |
+| `3V3` and `VSYS`, on the main board | does not beep continuously |
+| `20` and `21` | does not beep continuously |
+| `20` and `3V3`, and `21` and `3V3` | does not beep continuously |
+| `20` and `GND`, and `21` and `GND` | does not beep continuously |
+
+Where it says “does not beep continuously”, a short beep when you touch is normal. **If a single one fails, plug nothing in.**
+Find the joint that fails and measure again. If you cannot find it, take a photo and ask.
+
+3. Plug in the USB-C. **If anything gets hot or smells, unplug at once.** With the black probe on `GND`, measure `20` and `21`:
+   about 3.3 V each. **If either goes above 3.6 V, unplug and go no further.**
+4. Look at the “# …” line ([step 2 of the first-day guide](../../firmware-p4/README.md#paso-2-la-línea--), in Spanish). It must say
+   `giroscopio: bien (BMI160)`. What to do about anything else it says:
+   [step 13](../../firmware-p4/README.md#paso-13-el-giroscopio) (in Spanish).
+5. In the app: “Movement” → “Gyroscope” → “How it is mounted” (in a Spanish app: “Movimiento” → “Giroscopio” → “Cómo está
+   puesto”). It is a two-step wizard.
+
+**Where to put it in the mask:**
+- **Flat**, and **stuck to something rigid** that moves with your head. If it wobbles, the readings are false.
+- **Away from the fans:** they vibrate.
+- Stick it with the mask off, and repeat “How it is mounted” every time it changes place.
 
 ## 4. Power: a single plug
 
@@ -250,6 +309,9 @@ In all of them, if one of the two is `5V`, the red probe goes there.
 **If just one of them is wrong, plug nothing in.** Find the bad joint and measure again. If you cannot find it, take a photo and
 ask.
 
+**Insulate each joint of the socket on its own,** with tubing. `D−` and `D+` take 3.3 V: if one touches the 5 V, the board can be
+damaged.
+
 6. **The USB-C of both boards, empty.** Plug the charger into the socket. **If anything gets hot or smells, unplug it at once.**
    Repeat the measurement of point 6 of step A: if it does not read that, unplug it and ask.
 7. Unplug the charger, plug the computer into the socket and open the panel with “Add by cable”. In the browser's list it is
@@ -272,7 +334,8 @@ main board, from a computer, perhaps can, but it is not tested on a board: use i
 
 ## 5. What is not soldered yet
 
-- **The infrared LEDs**, until you have checked the camera, first with its filter and then without it
+- **The infrared LEDs**, until you have checked the camera: with the BerryBase, which has no filter, seeing its image is enough;
+  with one that has a filter, first with the filter and then without it
   ([step 8](../../firmware-p4/README.md#paso-8-la-cámara), in Spanish). They sit very close to the eye and their light is
   invisible:
   - **3 cm or more from the eye**. **2 LEDs per camera to start with, and 4 at most.**
@@ -294,8 +357,22 @@ the same.
 The camera part is written, but not tested on a board. If the “# …” line of yours does not say “cámara:”, it runs an older
 firmware.
 
-Data through the separate socket, and the WiFi, are there from version 0.24.1 on. Data through the socket is not tested on a board.
-With an earlier version, the socket gives power but no data.
+### Touching the eyes and photo mode
+
+There is nothing to solder or plug in: the touch is in the display itself, through its ribbon. **Not tested on a board.** From
+firmware 0.25.0 on, on either eye (left and right, seen from outside):
+
+- **Slide one finger to the left:** the next expression, on both eyes. **To the right:** the previous one.
+- **Leave your finger or your hand on it:** that eye closes, and opens when you let go.
+- **A short tap with two fingers:** enters or leaves **photo mode**: eyes open, no blinking, looking straight ahead.
+
+Each gesture is turned off on its own in the app, “Movement” tab → “Touching the eyes” (in Spanish: “Movimiento” → “Tocar los
+ojos”). Photo mode also has its own button in “Eyes” (“Ojos”). The touch feels skin, not a plush paw. How to test it and what to do if something fails:
+[step 14 of the first-day guide](../../firmware-p4/README.md#paso-14-tocar-los-ojos-y-el-modo-foto) (in Spanish). If the “# …”
+line of yours does not say “táctil:”, it runs an older firmware.
+
+Data through the separate socket, and the WiFi, are there from version 0.24.1 on. Data through the socket has been seen on a real
+board with a computer (2026-12-30). With an earlier version, the socket gives power but no data.
 
 With a VPN on the phone (Tailscale, for example), the app may not reach the mask over WiFi: turn it off, or leave Chameleon Eyes out
 of it. In Tailscale: tap your photo → “App split tunneling” → exclude mode → tick Chameleon Eyes. Checked on a phone:
